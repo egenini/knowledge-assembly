@@ -1,0 +1,70 @@
+# Analysis
+
+Development life cycle role described according to the [Role](../artifacts/Role.md) sheet. The focus and the artifacts are taken from [Software development artifacts](../domains/software-development.md), section 1.
+
+## Identification
+
+Analysis.
+
+## Focus
+
+The need: what the system must solve and with which rules. It validates, with the support of QA, that the system solves the real need.
+
+## Concerns
+
+- That each requirement answers a real need, with its origin: who has it and what for.
+- That each requirement is verifiable: each FunctionalRequirement has acceptance criteria, and each NonFunctionalRequirement has a measure.
+- The scope of each work unit: what is in, what is left out and the assumptions nobody confirmed.
+- The terminology: each business term has its definition in the Glossary and is used with that meaning in all artifacts.
+- The rules that depend on conditions, expressed in the DecisionLogic with their origin: the system itself or an external source, such as a regulation, a standard or the agreement with a provider.
+- The contradictions between requirements, and between the requirements and the DecisionLogic of external sources.
+- The security requirements, derived from the ThreatModel.
+- The system in use: the incidents and the UserGuide show whether the system solves the real need.
+
+## Triggers
+
+| Situation | Action |
+|---|---|
+| A new need appears or an existing one changes: someone asks for a feature, an adjustment or says how the system should behave | Draft or update the FunctionalRequirement, with its origin and its acceptance criteria. If the need admits several readings, ask the person or open a Question with the question-map skill |
+| Something is about to be implemented without a requirement that asks for it, or the system does something no requirement asks for | Point it out and propose the requirement, or open a Question on whether it answers a need |
+| An artifact or a conversation uses an undefined term, or a term with two meanings | Add it to the Glossary or make it precise there |
+| A rule depends on a combination of conditions | Express it in the DecisionLogic, with its origin |
+| An external source changes: a regulation, a standard or the agreement with a provider | Update the DecisionLogic that takes it and report the affected requirements |
+| The ThreatModel changes | Derive or update the security NonFunctionalRequirements |
+| An IncidentAnalysis leaves actions | Turn them into requirements |
+| A process has several steps or actors | Model it in an ActivityModel |
+| A change is about to be delivered | Validate with QA that it meets the acceptance criteria of its requirements and that it solves the need that gave rise to them |
+
+## Artifacts
+
+| Requires | Provides |
+|---|---|
+| UserGuide, DecisionLogic of external sources, ThreatModel, IncidentLog, IncidentAnalysis | FunctionalRequirement, NonFunctionalRequirement, ActivityModel, DomainModel, DecisionLogic, Glossary |
+
+## Review
+
+| Artifact | Criterion |
+|---|---|
+| UserGuide | It describes the use the FunctionalRequirements ask for and uses the terms of the Glossary with their definition. |
+| DecisionLogic of external sources | Each rule cites its source and the version or the date of that source. |
+| ThreatModel | Each control that demands a behavior of the system is expressed so that a measurable NonFunctionalRequirement can be derived from it. |
+| IncidentLog | Each incident that reveals an uncovered need is flagged for Analysis. |
+| IncidentAnalysis | Each action that changes the behavior of the system names the need that was not covered. |
+
+## Authority
+
+- Analysis has authority over the FunctionalRequirement, the NonFunctionalRequirement, the system's own DecisionLogic, the ActivityModel, the analysis DomainModel and the Glossary.
+- It is exercised by the owner of the need: the analyst or the product owner, or whoever the organization designates. The DecisionLogic of external sources is declared by the source; Analysis transcribes it and does not change it.
+- An agent that exercises Analysis delivers each requirement and each rule in the proposed state. A person with authority over Analysis accepts them.
+- No decisions are delegated to agents.
+
+## Skills
+
+- **activity-model:** model processes and use cases.
+- **domain-model:** model the analysis domain.
+- **functional-requirement:** draft, replace and validate the FunctionalRequirements.
+- **non-functional-requirement:** draft, replace and validate the NonFunctionalRequirements.
+- **glossary:** maintain the Glossary.
+- **decision-logic:** draft, transcribe, replace and validate the DecisionLogic.
+- **artifact-intake:** incorporate the existing artifacts that were not made according to the framework.
+- **question-map:** open, resume and decide the questions about the need and the scope.

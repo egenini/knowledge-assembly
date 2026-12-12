@@ -1,0 +1,71 @@
+<!-- source: roles/analysis.md | source-hash: sha256:b3f2007c981e6970716dcdf8898de21f36c351772178437b31f96bd3fb83cf3e -->
+# Análisis
+
+Rol del ciclo de desarrollo descrito según la ficha [Rol](../artifacts/Role.md). El foco y los artefactos se toman de [Artefactos del desarrollo de software](../domains/software-development.md), sección 1.
+
+## Identificación
+
+Análisis.
+
+## Foco
+
+La necesidad: qué debe resolver el sistema y con qué reglas. Valida, con apoyo de QA, que el sistema resuelva la necesidad real.
+
+## Preocupaciones
+
+- Que cada requisito responda a una necesidad real, con su origen: quién la tiene y para qué.
+- Que cada requisito sea verificable: cada RequisitoFuncional tiene criterios de aceptación, y cada RequisitoNoFuncional tiene una medida.
+- El alcance de cada unidad de trabajo: lo que entra, lo que queda fuera y los supuestos que nadie confirmó.
+- La terminología: cada término del negocio tiene su definición en el Diccionario y se usa con ese sentido en todos los artefactos.
+- Las reglas que dependen de condiciones, expresadas en la LógicaDecisión con su origen: el propio sistema o una fuente externa, como una regulación, un estándar o el acuerdo con un proveedor.
+- Las contradicciones entre requisitos, y entre los requisitos y la LógicaDecisión de fuentes externas.
+- Los requisitos de seguridad, derivados del ModeloAmenazas.
+- El sistema en uso: los incidentes y la GuíaDeUso muestran si el sistema resuelve la necesidad real.
+
+## Disparadores
+
+| Situación | Acción |
+|---|---|
+| Aparece una necesidad nueva o cambia una existente: alguien pide una funcionalidad, un ajuste o dice cómo debería comportarse el sistema | Redactar o actualizar el RequisitoFuncional, con su origen y sus criterios de aceptación. Si la necesidad admite varias lecturas, preguntar a la persona o abrir una Cuestión con la skill question-map |
+| Se va a implementar algo sin un requisito que lo pida, o el sistema hace algo que ningún requisito pide | Señalarlo y proponer el requisito, o abrir una Cuestión sobre si responde a una necesidad |
+| Un artefacto o una conversación usa un término sin definir, o un término con dos sentidos | Agregarlo o precisarlo en el Diccionario |
+| Una regla depende de una combinación de condiciones | Expresarla en la LógicaDecisión, con su origen |
+| Cambia una fuente externa: una regulación, un estándar o el acuerdo con un proveedor | Actualizar la LógicaDecisión que la toma e informar los requisitos afectados |
+| Cambia el ModeloAmenazas | Derivar o actualizar los RequisitoNoFuncional de seguridad |
+| Un AnálisisIncidente deja acciones | Convertirlas en requisitos |
+| Un proceso tiene varios pasos o actores | Modelarlo en Actividades |
+| Se va a entregar un cambio | Validar con QA que cumple los criterios de aceptación de sus requisitos y que resuelve la necesidad que les dio origen |
+
+## Artefactos
+
+| Requiere | Provee |
+|---|---|
+| GuíaDeUso, LógicaDecisión de fuentes externas, ModeloAmenazas, RegistroIncidentes, AnálisisIncidente | RequisitoFuncional, RequisitoNoFuncional, Actividades, Dominio, LógicaDecisión, Diccionario |
+
+## Revisión
+
+| Artefacto | Criterio |
+|---|---|
+| GuíaDeUso | Describe el uso que piden los RequisitoFuncional y usa los términos del Diccionario con su definición. |
+| LógicaDecisión de fuentes externas | Cada regla cita su fuente y la versión o la fecha de esa fuente. |
+| ModeloAmenazas | Cada control que exige una conducta del sistema está expresado de modo que se pueda derivar un RequisitoNoFuncional medible. |
+| RegistroIncidentes | Cada incidente que revela una necesidad no cubierta está señalado para Análisis. |
+| AnálisisIncidente | Cada acción que cambia el comportamiento del sistema nombra la necesidad que no estaba cubierta. |
+
+## Autoridad
+
+- Análisis tiene autoridad sobre el RequisitoFuncional, el RequisitoNoFuncional, la LógicaDecisión propia del sistema, las Actividades, el Dominio de análisis y el Diccionario.
+- La ejerce el responsable de la necesidad: el analista o el responsable del producto, o quien la organización designe. La LógicaDecisión de fuentes externas la declara la fuente; Análisis la transcribe y no la cambia.
+- Un agente que ejerce Análisis entrega cada requisito y cada regla en estado Propuesta. Una persona con autoridad sobre Análisis los acepta.
+- No hay decisiones delegadas en agentes.
+
+## Skills
+
+- **activity-model:** modelar procesos y casos de uso.
+- **domain-model:** modelar el dominio de análisis.
+- **functional-requirement:** redactar, reemplazar y validar los RequisitoFuncional.
+- **non-functional-requirement:** redactar, reemplazar y validar los RequisitoNoFuncional.
+- **glossary:** mantener el Diccionario.
+- **decision-logic:** redactar, transcribir, reemplazar y validar la LógicaDecisión.
+- **artifact-intake:** incorporar los artefactos existentes que no se confeccionaron según el marco.
+- **question-map:** abrir, retomar y decidir las cuestiones sobre la necesidad y el alcance.

@@ -1,0 +1,132 @@
+<!-- source: artifacts/Question.md | source-hash: sha256:ebd1c203e13c6f0b764307ba43381875fc2922721a40b073b5845b0b2fee33eb -->
+# Cuestión
+
+## Ficha
+
+| Atributo | Valor |
+|---|---|
+| **Tipo general** | Registro |
+| **Composición** | Simple |
+| **Necesidad** | Conocer lo sucedido, para retomar el trabajo desde donde se dejó |
+| **Receptores** | Persona y agente |
+| **Rol que lo provee** | Cualquier rol, sobre su propio tema |
+| **Roles que lo requieren** | El rol que la retoma y los roles cuyas cuestiones dependen de su decisión |
+| **Configuración predominante** | Narrativa |
+| **Función predominante** | Informativa |
+| **Obligatoriedad** | Condicional: un tema queda abierto al terminar una sesión de trabajo, da lugar a otro o depende de otro |
+| **Alcance** | Unidad de trabajo |
+| **Ciclo de vida** | Por estados: abierta, en espera, propuesta, decidida, descartada. Al decidirse, su decisión se integra al artefacto que corresponda, como una DecisiónArquitectura o un requisito, y la cuestión conserva su registro |
+| **Soporte** | Markdown con encabezado YAML, un archivo por cuestión en la carpeta `questions/` del proyecto. Los proyectos se anidan: cada uno tiene su carpeta `questions/` y su clave. El mapa de cuestiones es un soporte derivado, en Mermaid |
+| **Estructura** | Definida por la ficha |
+| **Origen** | Redactado. El mapa se genera a partir de las cuestiones |
+
+## Descripción
+
+La Cuestión registra un tema de trabajo como una pregunta abierta: por qué surgió, en qué estado quedó, qué posiciones se consideraron y, cuando se resuelve, qué se decidió. Las cuestiones forman un grafo: una cuestión surge de otra y depende de la decisión de otras. El grafo permite dejar un tema en espera sin cerrarlo, pasar a otro y retomarlo más tarde cargando solo su registro y las decisiones de las que depende, sin la conversación que las produjo.
+
+Cómo se trabaja con cuestiones en una conversación (abrir, ramificar, retomar, decidir y distinguir los pendientes) se explica en [Conversaciones por cuestiones](../question-driven-conversations.md).
+
+La Cuestión corresponde al *issue* de IBIS (*Issue-Based Information System*, Kunz y Rittel, 1970): sus posiciones y sus argumentos se registran en el bloque Posiciones, y la posición elegida en el bloque Decisión.
+
+## Bloques
+
+| Bloque | Contenido | Configuración | Función | Técnica | Obligatoriedad |
+|---|---|---|---|---|---|
+| **Identificación** | El identificador estable (C-NNN) y la pregunta que plantea la cuestión. | Descriptiva | Informativa | Enunciado en forma de pregunta | Obligatorio |
+| **Estado** | Abierta, en espera, propuesta, decidida o descartada. | Descriptiva | Declarativa | Valor de una lista cerrada | Obligatorio |
+| **Rol** | El rol dueño del tema, cuya autoridad acepta la decisión. | Descriptiva | Declarativa | Enunciado | Condicional: un solo rol es dueño del tema |
+| **Relaciones** | La cuestión de la que surge y las cuestiones de cuya decisión depende. | Descriptiva | Informativa | Lista de identificadores | Condicional: la cuestión surge de otra o depende de otras |
+| **Contexto** | Por qué surgió la cuestión y qué la originó. | Argumentativa | Informativa | Contexto/Explicación | Obligatorio |
+| **Estado actual** | Dónde quedó el trabajo, qué falta y qué espera de otras cuestiones. Se reescribe en cada sesión. | Descriptiva | Informativa | Enunciado breve | Obligatorio mientras la cuestión está abierta o en espera |
+| **Posiciones** | Las respuestas posibles, con sus argumentos a favor y en contra. | Descriptiva | Informativa | Tabla comparativa o lista de posiciones con sus argumentos | Condicional: hay más de una respuesta viable |
+| **Decisión** | La respuesta elegida y, cuando corresponde, la referencia al artefacto en que se integra. | Descriptiva | Declarativa | Enunciado | Condicional: la cuestión está propuesta o decidida |
+| **Registro** | Lo sucedido en la cuestión: aperturas, cuestiones que surgen, avances, propuestas y aceptaciones. | Narrativa | Informativa | Entradas cronológicas fechadas | Obligatorio |
+| **Pendientes** | Las tareas que quedan por hacer dentro de la cuestión, incluso después de decidida, como integrar la decisión en otro artefacto. | Instructivo | Apelativa | Lista | Opcional |
+
+## Correspondencia con formatos
+
+| Bloque | Markdown con encabezado YAML (título de sección en inglés / castellano) |
+|---|---|
+| **Identificación** | Campos `id` y `question` del encabezado; título `# C-NNN · pregunta` |
+| **Estado** | Campo `status`: `open`, `waiting`, `proposed`, `decided` o `discarded` |
+| **Rol** | Campo `role` del encabezado, en texto libre |
+| **Relaciones** | Campos `arises-from` y `depends-on`: `C-NNN` dentro del proyecto, `ruta/C-NNN` para una cuestión de otro proyecto (`product/C-003`) |
+| **Contexto** | Sección `## Context` / `## Contexto` |
+| **Estado actual** | Sección `## Current state` / `## Estado actual` |
+| **Posiciones** | Sección `## Positions` / `## Posiciones` |
+| **Decisión** | Sección `## Decision` / `## Decisión` |
+| **Registro** | Sección `## Log` / `## Registro` |
+| **Pendientes** | Sección `## Pending` / `## Pendientes` |
+
+Los nombres de los campos y de los estados están en inglés; los títulos de sección se escriben en inglés o en castellano, según el idioma del proyecto, y la herramienta lee ambos. El contenido de cada bloque se escribe en el idioma de quien trabaja.
+
+El mapa de cuestiones (`questions/MAP.md`) se genera a partir de los encabezados: cada cuestión es un nodo, la relación "surge de" es una flecha continua y la dependencia es una flecha punteada.
+
+## Fuentes y criterios de aceptación
+
+| Bloque | Fuentes | Criterio de aceptación |
+|---|---|---|
+| **Identificación** | La conversación entre los roles | La pregunta se entiende por sí sola y admite una decisión como respuesta. |
+| **Estado** | La conversación; la aprobación de una persona con autoridad sobre el tema | Toma un valor de la lista. Solo una persona pasa la cuestión a decidida. |
+| **Rol** | La tabla de roles del dominio; la conversación | Nombra un solo rol de la tabla de roles del dominio; queda vacío cuando el tema no tiene un rol dueño. |
+| **Relaciones** | Las demás cuestiones del proyecto y de los proyectos que lo contienen o que contiene | Cada relación usa el identificador de una cuestión existente, las dependencias no forman ciclos y cada dependencia es del proyecto o de uno que lo contiene. |
+| **Contexto** | La conversación; la cuestión de la que surge | Quien no participó de la conversación comprende por qué hubo que plantear la pregunta. |
+| **Estado actual** | La conversación de la última sesión | Quien retoma sabe qué hacer a continuación sin leer la conversación anterior. |
+| **Posiciones** | La conversación entre los roles | Cada posición es una respuesta viable y lleva sus argumentos. |
+| **Decisión** | Bloque Posiciones; conversación entre los roles | Es una oración afirmativa que responde la pregunta. |
+| **Registro** | La conversación entre los roles | Cada entrada lleva su fecha y relata un hecho. |
+| **Pendientes** | Bloque Estado actual; bloque Decisión | Cada pendiente es una acción comprobable que no necesita conversarse para resolverse. |
+
+## Reglas propias
+
+- Una pregunta por cuestión. Un tema que plantea una pregunta nueva es una cuestión nueva, que surge de la que lo planteó.
+- Abrir una cuestión que surge de otra no cierra la cuestión de origen. Si la cuestión de origen necesita la decisión de la nueva, pasa a en espera y la declara en `depends-on`.
+- La decisión de una cuestión decidida se conserva. Un cambio de decisión es una cuestión nueva que surge de la anterior.
+- Un agente deja la decisión en estado propuesta; pasa a decidida cuando la acepta una persona con autoridad sobre el tema (sección 5 del marco).
+- El campo `role` nombra el rol dueño del tema, tomado de la tabla de roles del dominio. Quien retoma la cuestión toma el punto de vista de ese rol con su skill (`<rol>-role`) cuando existe, y el aporte de otro rol se rotula en el Registro con el nombre de ese rol. El campo queda vacío cuando el tema no tiene un rol dueño, como las cuestiones sobre el propio marco.
+- La skill question-map funciona fuera del marco: el campo `role` es texto libre y el script no lo valida. Lo propio del marco (la tabla de roles y las skills de rol) está en esta ficha.
+- Al retomar una cuestión se cargan su contenido, el camino hasta la raíz, las decisiones de las que depende y las decisiones de los proyectos que contienen al suyo, sin la conversación que las produjo.
+- Los proyectos se anidan: un proyecto es una carpeta con `questions/`, su padre es el proyecto más cercano hacia arriba y su identidad es la ruta de claves desde el proyecto superior (`product/module-x`). Las decisiones de un proyecto rigen para los que contiene. Una cuestión depende solo de cuestiones de su proyecto o de los que lo contienen.
+- Una cuestión que pasa a otro proyecto no se mueve: se abre una cuestión nueva en el destino, que surge de ella, y la original queda descartada con el destino en su Registro.
+- Un pendiente que necesita conversarse para resolverse es una cuestión: se abre como cuestión que surge de la que lo tenía y sale de sus Pendientes.
+- Los Pendientes de una cuestión son pendientes de conversación y duran entre sesiones; las tareas de una sesión o de un agente pertenecen a esa sesión. Al responder por lo pendiente, cada categoría se rotula por su origen, y los pendientes de las cuestiones cerradas se muestran aparte.
+
+## Ejemplo
+
+```markdown
+---
+id: C-012
+question: ¿Cómo se versiona la API pública?
+status: waiting
+arises-from: C-007
+depends-on: [C-015]
+created: 2026-12-02
+---
+
+# C-012 · ¿Cómo se versiona la API pública?
+
+## Contexto
+
+Al definir los recursos de la API (C-007) apareció que dos clientes externos consumirán versiones distintas durante la migración.
+
+## Estado actual
+
+La versión irá en la ruta o en un encabezado. La elección espera C-015: si la autenticación usa un gateway, el gateway puede enrutar por encabezado.
+
+## Posiciones
+
+| Posición | A favor | En contra |
+|---|---|---|
+| Versión en la ruta (/v2/...) | Visible, fácil de probar | Duplica rutas |
+| Versión en un encabezado | Rutas estables | Requiere enrutamiento por encabezado |
+
+## Registro
+
+- 2026-12-02: Se abre la cuestión a partir de C-007.
+- 2026-12-03: Se descarta versionar por parámetro de consulta. Queda en espera de C-015.
+```
+
+## Referencias
+
+- Werner Kunz y Horst W. J. Rittel, *Issues as Elements of Information Systems*, Universidad de California, Berkeley, 1970.
+- Jeff Conklin, *Dialogue Mapping: Building Shared Understanding of Wicked Problems*, Wiley, 2006.

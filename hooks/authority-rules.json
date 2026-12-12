@@ -1,0 +1,59 @@
+{
+  "$comment": "Authority markers: changes that only a person may accept. Each rule names the artifact sheet, the files it applies to (regular expression over the path with forward slashes), the pattern whose first group is the state, and the states that carry authority.",
+  "rules": [
+    {
+      "artifact": "Question",
+      "sheet": "artifacts/Question.md",
+      "path": "(^|/)questions/C-\\d+[^/]*\\.md$",
+      "pattern": "^status:[ \\t]*([A-Za-z-]+)",
+      "authority_states": [
+        "decided",
+        "discarded"
+      ]
+    },
+    {
+      "artifact": "ArchitectureDecision",
+      "sheet": "artifacts/ArchitectureDecision.md",
+      "path": "(^|/)architecture-decisions/DA-\\d+[^/]*\\.md$",
+      "pattern": "^status:[ \\t]*([A-Za-z-]+)",
+      "authority_states": [
+        "accepted",
+        "deprecated",
+        "superseded"
+      ]
+    },
+    {
+      "artifact": "FunctionalRequirement",
+      "sheet": "artifacts/FunctionalRequirement.md",
+      "path": "(^|/)requirements/RF-\\d+[^/]*\\.md$",
+      "pattern": "^status:[ \\t]*([A-Za-z-]+)",
+      "authority_states": [
+        "accepted",
+        "superseded",
+        "discarded"
+      ]
+    },
+    {
+      "artifact": "NonFunctionalRequirement",
+      "sheet": "artifacts/NonFunctionalRequirement.md",
+      "path": "(^|/)requirements/RNF-\\d+[^/]*\\.md$",
+      "pattern": "^status:[ \\t]*([A-Za-z-]+)",
+      "authority_states": [
+        "accepted",
+        "superseded",
+        "discarded"
+      ]
+    },
+    {
+      "artifact": "DecisionLogic",
+      "sheet": "artifacts/DecisionLogic.md",
+      "path": "(^|/)decision-logic/LD-\\d+[^/]*\\.md$",
+      "pattern": "^status:[ \\t]*([A-Za-z-]+)",
+      "authority_states": [
+        "accepted",
+        "superseded",
+        "discarded"
+      ]
+    }
+  ]
+}
