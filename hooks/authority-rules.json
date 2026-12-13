@@ -1,5 +1,8 @@
 {
-  "$comment": "Authority markers: changes that only a person may accept. Each rule names the artifact sheet, the files it applies to (regular expression over the path with forward slashes), the pattern whose first group is the state, and the states that carry authority.",
+  "$comment": "Authority markers: changes that only a person may accept. Each rule names the artifact sheet, the files it applies to (regular expression over the path with forward slashes), the pattern whose first group is the state, and the states that carry authority. The exclude list holds regular expressions over the path of files that no rule covers, such as the example projects that tests use.",
+  "exclude": [
+    "(^|/)tests/fixtures/"
+  ],
   "rules": [
     {
       "artifact": "Question",

@@ -42,7 +42,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from authority_rules import authority_changes, load_rules, normalize_path
+from authority_rules import authority_changes, covers, load_rules, normalize_path
 
 SHELL_TOOLS = ("Bash", "PowerShell")
 SKIPPED_DIRS = {"node_modules", "__pycache__", "venv", "env", "dist", "build", "target", "bin", "obj"}
@@ -130,7 +130,7 @@ def guarded_files(rules, root):
         for name in files:
             path = os.path.join(directory, name)
             normalized = normalize_path(path)
-            if any(rule.path.search(normalized) for rule in rules):
+            if any(covers(rule, normalized) for rule in rules):
                 yield normalized
 
 

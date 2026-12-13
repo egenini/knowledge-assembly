@@ -22,6 +22,12 @@ class AuthorityRule:
     path: "re.Pattern"
     pattern: "re.Pattern"
     authority_states: frozenset
+    exclude: tuple = ()  # paths the rule does not cover, such as test fixtures
+
+
+def covers(rule: AuthorityRule, path: str) -> bool:
+    """True when the rule applies to the path (forward slashes) and no exclusion matches it."""
+    return bool(rule.path.search(path)) and not any(pattern.search(path) for pattern in rule.exclude)
 
 
 @dataclass(frozen=True)
@@ -34,6 +40,7 @@ class AuthorityChange:
 
 def load_rules(rules_path: Path) -> List[AuthorityRule]:
     data = json.loads(rules_path.read_text(encoding="utf-8"))
+    exclude = tuple(re.compile(pattern) for pattern in data.get("exclude", []))
     rules = []
     for entry in data.get("rules", []):
         rules.append(AuthorityRule(
@@ -42,6 +49,7 @@ def load_rules(rules_path: Path) -> List[AuthorityRule]:
             path=re.compile(entry["path"]),
             pattern=re.compile(entry["pattern"], re.MULTILINE),
             authority_states=frozenset(state.lower() for state in entry["authority_states"]),
+            exclude=exclude,
         ))
     return rules
 
@@ -62,7 +70,7 @@ def authority_changes(rules: List[AuthorityRule], path: str, old_text: Optional[
     normalized = normalize_path(path)
     changes = []
     for rule in rules:
-        if not rule.path.search(normalized):
+        if not covers(rule, normalized):
             continue
         new_state = first_state(rule, new_text)
         if new_state is None or new_state.lower() not in rule.authority_states:
