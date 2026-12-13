@@ -43,6 +43,10 @@ class Artifact:
     locations: list = field(default_factory=list)  # Location
     content: str = ""  # text shown with --content
     obsolete_in_catalog: bool = False  # listed in the Obsolete block of the catalog
+    kind: str = "file"  # file, row, fixed, component or catalog: how the store found it
+    fields: dict = field(default_factory=dict)  # header fields as written; empty when there is no header
+    headings: list = field(default_factory=list)  # (level, title) of the headings of the body
+    type_key: str = ""  # prefix, fixed id or type name of the configuration entry that defined it
 
 
 @dataclass

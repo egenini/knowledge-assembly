@@ -100,6 +100,19 @@ def clean(text):
     return text.replace("**", "").replace("`", "").strip()
 
 
+def headings_of(body):
+    """(level, title) of each heading of a Markdown body, outside code blocks."""
+    found, in_fence = [], False
+    for line in body.splitlines():
+        if FENCE.match(line):
+            in_fence = not in_fence
+        elif not in_fence:
+            match = HEADING.match(line)
+            if match:
+                found.append((len(match.group(1)), clean(match.group(2))))
+    return found
+
+
 def table_cells(line):
     match = TABLE_ROW.match(line)
     if not match or SEPARATOR_ROW.match(line):
@@ -121,6 +134,7 @@ class FileStore:
         self._artifacts, self._relations, self._issues = {}, [], []
         self._targets = defaultdict(set)  # source -> targets of its typed relations
         self._component_folders = {}  # folder relative to the root -> id of its implementation specification
+        self._catalog = {"configured": False, "found": False, "ref": "", "entries": [], "obsolete": []}
 
     def describe(self):
         return f"folder: {self.root}"
@@ -190,6 +204,7 @@ class FileStore:
         self._artifacts, self._relations, self._issues = {}, [], []
         self._targets = defaultdict(set)
         self._component_folders = {}
+        self._catalog = {"configured": False, "found": False, "ref": "", "entries": [], "obsolete": []}
         for spec in self.types:
             if spec.get("external"):
                 continue
@@ -257,7 +272,9 @@ class FileStore:
                 self._add(Artifact(
                     id=artifact_id, type=type_name, title=self._title(data, body, path, text),
                     status=status if isinstance(status, str) else "",
-                    content=body.strip() if markdown else text.strip()), Location(relative))
+                    content=body.strip() if markdown else text.strip(),
+                    kind="file", fields=data or {}, headings=headings_of(body) if markdown else [],
+                    type_key=prefix), Location(relative))
                 if data:
                     self._header_relations(artifact_id, (prefix, type_name), data, relative)
                 if markdown:
@@ -273,7 +290,8 @@ class FileStore:
                 data, body, body_line = split_front_matter(text)
                 relative = self._relative(path)
                 self._add(Artifact(id=artifact_id, type=type_name, title=self._title(data, body, path, text) or type_name,
-                                   content=body.strip()), Location(relative))
+                                   content=body.strip(), kind="fixed", fields=data or {}, headings=headings_of(body),
+                                   type_key=artifact_id), Location(relative))
                 if data:
                     self._header_relations(artifact_id, (artifact_id, type_name), data, relative)
                 self._body_relations(artifact_id, (artifact_id, type_name), body, body_line, relative)
@@ -301,7 +319,7 @@ class FileStore:
                     artifact_id = cells[0]
                     location = Location(relative, heading, number)
                     self._add(Artifact(id=artifact_id, type=type_name, title=cells[1] if len(cells) > 1 else "",
-                                       content=line.strip()), location)
+                                       content=line.strip(), kind="row", type_key=prefix), location)
                     for target in self._ids("|".join(cells[1:])):
                         source, destination = (target, artifact_id) if reverse else (artifact_id, target)
                         self._relate(source, destination, name, location)
@@ -370,7 +388,8 @@ class FileStore:
             folder = "." if folder in ("", ".") else folder
             relative = self._relative(path)
             self._add(Artifact(id=folder, type=type_name, title=self._title(data, body, path, text) or folder,
-                               content=body.strip()), Location(relative))
+                               content=body.strip(), kind="component", fields=data or {}, headings=headings_of(body),
+                               type_key=type_name), Location(relative))
             self._component_folders[folder] = folder
             if data:
                 self._header_relations(folder, (type_name,), data, relative)
@@ -382,12 +401,14 @@ class FileStore:
         if not catalog.get("path"):
             return
         path = self.root / catalog["path"]
+        self._catalog.update(configured=True, ref=catalog["path"])
         if not path.is_file():
             return
         text = self._read(path)
         if text is None:
             return
         relative = self._relative(path)
+        self._catalog["found"] = True
         columns = {key: {title.lower() for title in titles(value)} for key, value in (catalog.get("columns") or {}).items()}
         sections = {
             "entries": {title.lower() for title in titles(catalog.get("entries"))},
@@ -424,21 +445,34 @@ class FileStore:
             location = Location(relative, heading, number)
             if section == "entries":
                 place = cell("location")
+                self._catalog["entries"].append({"id": artifact_id, "location": place, "currency": cell("currency"),
+                                                 "at": location})
                 existing = self._artifacts.get(artifact_id)
                 if existing:
                     existing.title = existing.title or cell("title")
                     existing.status = existing.status or cell("currency")
                 else:
                     self._add(Artifact(id=artifact_id, type=cell("type"), title=cell("title"), status=cell("currency"),
-                                       content=line.strip()), Location(place) if place else location)
+                                       content=line.strip(), kind="catalog"), Location(place) if place else location)
             else:
-                artifact = self._artifacts.get(artifact_id) or self._add(
-                    Artifact(id=artifact_id, type="", content=line.strip()), location) or self._artifacts[artifact_id]
+                self._catalog["obsolete"].append({"id": artifact_id, "replacement": cell("replacement"),
+                                                  "date": cell("date"), "at": location})
+                if artifact_id not in self._artifacts:
+                    self._add(Artifact(id=artifact_id, type="", content=line.strip(), kind="catalog"), location)
+                artifact = self._artifacts[artifact_id]
                 artifact.obsolete_in_catalog = True
                 for replacement in self._ids(cell("replacement")):
                     self._relate(replacement, artifact_id, self.replacement, location)
 
     # Queries the rules ask the store
+
+    def catalog(self):
+        """What the catalog says: its entries and its obsolete rows, each with where it is written."""
+        return self._catalog
+
+    def exists(self, ref):
+        """Whether a location names a file or folder of the project."""
+        return (self.root / ref).exists()
 
     def owners_of_path(self, path):
         """Artifacts kept in a file, and the component whose folder contains it."""

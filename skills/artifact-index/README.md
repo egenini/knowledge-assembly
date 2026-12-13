@@ -7,6 +7,8 @@ An [Agent Skill](https://agentskills.io/) that indexes the artifacts of a projec
 
 Both show only what is current and report the referenced identifiers that do not exist.
 
+A third command, **check**, validates the artifacts: broken references, currency (obsolete artifacts without replacement, invalid or passed dates), the artifact catalog, the header fields, statuses and mandatory blocks of each type, and the requirements that no test case verifies. It exits with 1 when it finds errors, for continuous integration or a hook.
+
 ## What it reads
 
 - **YAML headers**: fields such as `related`, `replaces`, `replaced-by`, `depends-on`, `covers`.
@@ -46,6 +48,8 @@ Then ask the agent ("what do I need to work on RF-112?", "what breaks if API-03 
 python <skill folder>/scripts/artifact_index.py context RF-112
 python <skill folder>/scripts/artifact_index.py context services/notes/src/handler.py --depth 2 --content
 python <skill folder>/scripts/artifact_index.py --lang es impact API-03
+python <skill folder>/scripts/artifact_index.py check
+python <skill folder>/scripts/artifact_index.py check RF-112 API-03
 python <skill folder>/scripts/artifact_index.py summary
 ```
 

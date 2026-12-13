@@ -95,7 +95,7 @@ The needs and the cross-cutting properties that the framework adds for the agent
 | Know the limits | ArchitectureDecision, DecisionLogic, NonFunctionalRequirement, ServiceObjectives |
 | Verify the result | TestExecutionGuide, which for an agent accompanies each task with the criteria that allow checking its result |
 
-The configuration of the artifact-index skill for this domain is [`software-development.index.json`](software-development.index.json), next to this document: the identifier prefixes, the location of the artifacts of each type, the status values and the relations that the index reads to answer the context of an element and the impact of changing it. A project extends it with its own paths and its consumer registry.
+The configuration of the artifact-index skill for this domain is [`software-development.index.json`](software-development.index.json), next to this document: the identifier prefixes, the location of the artifacts of each type, the status values and the relations that the index reads to answer the context of an element and the impact of changing it, and the header fields, statuses and mandatory blocks of each type that its check command validates, taken from the sheets. A project extends it with its own paths and its consumer registry.
 
 ### Blocks of each artifact
 

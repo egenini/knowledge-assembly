@@ -16,6 +16,7 @@ Format `artifact-index/1`. The configuration is a JSON file. Its format is a con
 | `mentions` | `true` to read the identifiers written loose in the text as `mentions`. Default `true`. |
 | `code` | Links with the code: the file name of the implementation specification of a component. |
 | `catalog` | Location and columns of the artifact catalog, when the project has one. |
+| `coverage` | Which types the check command expects to be verified, with which statuses and through which relations. |
 | `registry` | Folder of the consumer registry and the component identifier of this project. |
 
 Every path inside `types`, `catalog` and `registry` is relative to the project root.
@@ -37,6 +38,34 @@ Each element of `types` is one of these:
 - An external identifier is never reported as missing.
 - A type with an empty `paths` list reads nothing; a project uses it to switch off a type of the configuration it extends.
 
+### Structure rules for the check command
+
+A type can declare what the check command verifies in each of its artifacts. Every field is optional.
+
+| Field | Content |
+|---|---|
+| `required-fields` | Header fields that must be present and not empty, in Markdown artifacts. |
+| `statuses` | Valid values of the status field. |
+| `required-blocks` | Blocks that must appear as a heading, each with its title per language; `when-status` limits a block to some statuses. |
+| `date-fields` | Header fields that must be dates in YYYY-MM-DD format. |
+| `id-in-file-name` | `false` when the file name does not have to start with the identifier. Default `true`. |
+
+```json
+{
+  "prefix": "C", "type": "Question", "paths": ["questions/C-*.md"],
+  "required-fields": ["id", "question", "status"],
+  "statuses": ["open", "waiting", "proposed", "decided", "discarded"],
+  "date-fields": ["created"],
+  "required-blocks": [
+    { "en": "Context", "es": "Contexto" },
+    { "en": "Current state", "es": "Estado actual", "when-status": ["open", "waiting"] },
+    { "en": "Log", "es": "Registro" }
+  ]
+}
+```
+
+The implementation specifications of the components take the same rules from `code.component-rules`.
+
 ## Status
 
 ```json
@@ -46,6 +75,8 @@ Each element of `types` is one of these:
   "obsolete": ["superseded", "deprecated", "discarded"]
 }
 ```
+
+Two optional fields serve the check command: `needs-replacement`, the statuses whose artifacts must name a replacement (`superseded`, but not `discarded`), and `retirement-field`, the header field with the retirement date of an artifact, which is an error when it has passed and current artifacts still reference the artifact.
 
 An artifact is obsolete when its status is one of `obsolete` (case-insensitive) or when the catalog lists it among the obsolete ones. Every other artifact is current, also one without status; `current` lists the known values for whoever reads the configuration. The replacement of an obsolete artifact comes from the relation named by `replacement`, written in either direction (`replaces` in the new one, `replaced-by` in the old one, as `inverse-field`), or from the catalog.
 
@@ -83,12 +114,21 @@ Each file with the name `component-spec` is the artifact of its component; its i
   "columns": {
     "id": { "en": "Id", "es": "Id" }, "type": { "en": "Type", "es": "Tipo" },
     "title": { "en": "Title", "es": "Título" }, "location": { "en": "Location", "es": "Ubicación" },
-    "currency": { "en": "Currency", "es": "Vigencia" }, "replacement": { "en": "Replacement", "es": "Reemplazo" }
+    "currency": { "en": "Currency", "es": "Vigencia" }, "replacement": { "en": "Replacement", "es": "Reemplazo" },
+    "date": { "en": "Date", "es": "Fecha" }
   }
 }
 ```
 
-An entry of an artifact that the paths did not find (one that lives in a tool or a wiki) is added with the location the catalog gives. An entry of an artifact that was found completes its title and, when its header has no status, its currency. A row of the obsolete block marks the artifact obsolete and gives its replacement.
+An entry of an artifact that the paths did not find (one that lives in a tool or a wiki) is added with the location the catalog gives. An entry of an artifact that was found completes its title and, when its header has no status, its currency. A row of the obsolete block marks the artifact obsolete and gives its replacement; a row whose replacement cell is empty or a dash is an error of the check command, and any other text (such as "none") says that it has none.
+
+## Coverage
+
+```json
+"coverage": { "types": ["RF", "RNF"], "statuses": ["accepted"], "relations": ["verifies"] }
+```
+
+The check command warns about each current artifact of those types (prefixes or type names), with one of those statuses when `statuses` is given, that no current artifact reaches through one of those relations.
 
 ## Registry
 
@@ -100,4 +140,4 @@ An entry of an artifact that the paths did not find (one that lives in a tool or
 
 ## Merging
 
-A configuration with `extends` starts from the one it names and overrides it: the elements of `types` replace the ones with the same prefix (or fixed id), the elements of `relations` replace the ones with the same name, the mappings (`status`, `code`, `catalog`, `registry`) are merged by key, and the rest is replaced.
+A configuration with `extends` starts from the one it names and overrides it: the elements of `types` replace the ones with the same prefix (or fixed id), the elements of `relations` replace the ones with the same name, the mappings (`status`, `code`, `catalog`, `registry`, `coverage`) are merged by key, and the rest is replaced.

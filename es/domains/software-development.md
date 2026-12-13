@@ -96,7 +96,7 @@ Las necesidades y las propiedades transversales que el marco agrega para el agen
 | Conocer los límites | DecisiónArquitectura, LógicaDecisión, RequisitoNoFuncional, ObjetivosServicio |
 | Verificar el resultado | GuíaEjecuciónCasos, que para un agente acompaña cada tarea con los criterios que permiten comprobar su resultado |
 
-La configuración de la skill artifact-index para este dominio es [`software-development.index.json`](../../domains/software-development.index.json): los prefijos de identificador, la ubicación de los artefactos de cada tipo, los valores de estado y las relaciones que el índice lee para responder el contexto de un elemento y el impacto de cambiarlo. Cada proyecto la extiende con sus rutas y su registro de consumidores.
+La configuración de la skill artifact-index para este dominio es [`software-development.index.json`](../../domains/software-development.index.json): los prefijos de identificador, la ubicación de los artefactos de cada tipo, los valores de estado y las relaciones que el índice lee para responder el contexto de un elemento y el impacto de cambiarlo, y los campos de encabezado, estados y bloques obligatorios de cada tipo que valida su comando check, tomados de las fichas. Cada proyecto la extiende con sus rutas y su registro de consumidores.
 
 ### Bloques de cada artefacto
 

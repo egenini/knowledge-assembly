@@ -23,7 +23,12 @@ Spanish: --lang, then ARTIFACT_INDEX_LANG, then English.
 Commands:
     context ID|PATH [ID|PATH ...] [--depth N] [--content] [--json]
     impact ID|PATH [--depth N] [--content] [--json]
+    check [ID|PATH ...] [--json]
     summary [--json]
+
+check validates the graph, the currency, the catalog, the structure against
+the rules of each type and the gross coverage; it exits with 1 when it finds
+errors, so it can run in continuous integration or in a hook.
 """
 
 import argparse
@@ -34,6 +39,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from file_store import FileStore
+from index_checks import CHECK_TEXTS, ERROR, Checker
 from index_model import MENTIONS, ConfigError, load_config, prefix_of
 
 CONFIG_FILENAME = "artifact-index.json"
@@ -128,6 +134,10 @@ TEXTS = {
         "error.no_config": "No hay configuración: crear {file} en la raíz del proyecto (puede extender la configuración de un dominio con \"extends\"), definir {env} o pasar --config.",
     },
 }
+
+
+for _language, _texts in CHECK_TEXTS.items():
+    TEXTS[_language].update(_texts)
 
 
 class Texts:
@@ -506,6 +516,48 @@ def summary_data(index):
     }
 
 
+def check_scope(index, refs):
+    """The artifacts named and what they reference directly; None for the whole project."""
+    if not refs:
+        return None, []
+    scope, unresolved = set(), []
+    for ref in refs:
+        artifact_ids = index.resolve(ref)
+        if not artifact_ids:
+            unresolved.append(ref)
+        for artifact_id in artifact_ids:
+            scope.add(artifact_id)
+            scope.update(relation.target for relation in index.outgoing[artifact_id]
+                         if relation.name not in (MENTIONS, index.replacement) and relation.target in index.artifacts)
+    return scope, unresolved
+
+
+def render_check(findings, texts, refs, scope, total, unresolved):
+    lines = [f"# {texts.get('check.title')}", ""]
+    if scope is None:
+        lines += [texts.get("check.all", n=total), ""]
+    else:
+        lines += [texts.get("check.scope", refs=", ".join(refs), n=len(scope)), ""]
+    errors = [finding for finding in findings if finding["severity"] == ERROR]
+    warnings = [finding for finding in findings if finding["severity"] != ERROR]
+    if not findings:
+        lines += [texts.get("check.none"), ""]
+    for title, group in ((texts.get("check.errors"), errors), (texts.get("check.warnings"), warnings)):
+        if not group:
+            continue
+        lines += [f"## {title} ({len(group)})", ""]
+        for finding in group:
+            message = texts.get(finding["code"], **finding["values"])
+            where = format_location(finding["location"], texts)
+            subject = f"**{finding['id']}**: " if finding["id"] else ""
+            lines.append(f"- {subject}{message}{' — ' + where if where else ''}")
+        lines.append("")
+    lines += [texts.get("check.totals", errors=len(errors), warnings=len(warnings)), ""]
+    if unresolved:
+        lines += [texts.get("unresolved", refs=", ".join(unresolved)), ""]
+    return "\n".join(lines).rstrip() + "\n"
+
+
 def find_config(root, given):
     if given:
         return Path(given)
@@ -532,6 +584,9 @@ def main(argv=None):
     for command in (context, impact):
         command.add_argument("--content", action="store_true", help="include the text of each artifact reached")
         command.add_argument("--json", action="store_true", help="JSON output for other tools")
+    check = commands.add_parser("check", help="validate the artifacts of the project, or the ones named and what they reference")
+    check.add_argument("refs", nargs="*", metavar="ID|PATH")
+    check.add_argument("--json", action="store_true", help="JSON output for other tools")
     summary = commands.add_parser("summary", help="what the index read, with its warnings")
     summary.add_argument("--json", action="store_true", help="JSON output for other tools")
     args = parser.parse_args(argv)
@@ -549,6 +604,15 @@ def main(argv=None):
         return 2
     index = Index(FileStore(args.root, config), config)
 
+    if args.command == "check":
+        scope, unresolved = check_scope(index, args.refs)
+        findings = Checker(index, config).run(texts, scope)
+        if args.json:
+            print(json.dumps({"query": "check", "refs": args.refs, "scope": sorted(scope) if scope is not None else None,
+                              "findings": findings, "unresolved": unresolved}, ensure_ascii=False, indent=2))
+        else:
+            print(render_check(findings, texts, args.refs, scope, len(index.artifacts), unresolved), end="")
+        return 1 if any(finding["severity"] == ERROR for finding in findings) else 0
     if args.command == "summary":
         print(json.dumps(summary_data(index), ensure_ascii=False, indent=2) if args.json else render_summary(index, texts))
         return 0
