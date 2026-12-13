@@ -58,6 +58,8 @@ Trabajar con el agente como siempre; las skills se aplican cuando el trabajo lo 
 
 [question-map](https://github.com/egenini/question-map) — la skill que mantiene el mapa de cuestiones de un proyecto — forma parte de este marco (`skills/question-map/`) y también se publica sola, porque no depende del marco.
 
+artifact-index — la skill que responde el contexto que necesita un artefacto y el impacto de cambiarlo — forma parte de este marco (`skills/artifact-index/`) y tampoco depende de él: el marco publica la configuración de su dominio de desarrollo de software en [`domains/software-development.index.json`](../domains/software-development.index.json).
+
 ## Licencia
 
 - Scripts (`*.py`): [MIT](../LICENSE).

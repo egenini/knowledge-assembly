@@ -96,6 +96,8 @@ Las necesidades y las propiedades transversales que el marco agrega para el agen
 | Conocer los límites | DecisiónArquitectura, LógicaDecisión, RequisitoNoFuncional, ObjetivosServicio |
 | Verificar el resultado | GuíaEjecuciónCasos, que para un agente acompaña cada tarea con los criterios que permiten comprobar su resultado |
 
+La configuración de la skill artifact-index para este dominio es [`software-development.index.json`](../../domains/software-development.index.json): los prefijos de identificador, la ubicación de los artefactos de cada tipo, los valores de estado y las relaciones que el índice lee para responder el contexto de un elemento y el impacto de cambiarlo. Cada proyecto la extiende con sus rutas y su registro de consumidores.
+
 ### Bloques de cada artefacto
 
 En el desarrollo de software, muchos artefactos tienen soportes con formato propio: especificaciones OpenAPI, AsyncAPI y Protocol Buffers, colecciones de herramientas de prueba de interfaces como Postman o Bruno, descripciones de herramientas de servidores MCP, tarjetas de agentes A2A y skills de agentes. Otros se generan a partir de una fuente, como los esqueletos de componentes y las pruebas que se generan desde una especificación de interfaz. Para estos artefactos, la ficha establece la correspondencia entre sus bloques lógicos y los elementos de cada formato, como lo indica el marco en su sección 6.

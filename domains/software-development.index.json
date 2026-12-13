@@ -1,0 +1,366 @@
+{
+  "format": "artifact-index/1",
+  "types": [
+    {
+      "prefix": "RF",
+      "type": "FunctionalRequirement",
+      "paths": [
+        "requirements/RF-*.md"
+      ]
+    },
+    {
+      "prefix": "RNF",
+      "type": "NonFunctionalRequirement",
+      "paths": [
+        "requirements/RNF-*.md"
+      ]
+    },
+    {
+      "prefix": "LD",
+      "type": "DecisionLogic",
+      "paths": [
+        "decision-logic/LD-*.md",
+        "decision-logic/LD-*.dmn"
+      ]
+    },
+    {
+      "prefix": "DA",
+      "type": "ArchitectureDecision",
+      "paths": [
+        "architecture-decisions/DA-*.md"
+      ]
+    },
+    {
+      "prefix": "ACT",
+      "type": "ActivityModel",
+      "paths": [
+        "models/ACT-*.md"
+      ]
+    },
+    {
+      "prefix": "DOM",
+      "type": "DomainModel",
+      "paths": [
+        "models/DOM-*.md"
+      ]
+    },
+    {
+      "prefix": "EST",
+      "type": "StateModel",
+      "paths": [
+        "models/EST-*.md"
+      ]
+    },
+    {
+      "prefix": "DAT",
+      "type": "DataModel",
+      "paths": [
+        "models/DAT-*.md"
+      ]
+    },
+    {
+      "prefix": "UI",
+      "type": "UIModel",
+      "paths": [
+        "models/UI-*.md"
+      ]
+    },
+    {
+      "prefix": "SEC",
+      "type": "SequenceModel",
+      "paths": [
+        "models/SEC-*.md"
+      ]
+    },
+    {
+      "prefix": "CLA",
+      "type": "ClassModel",
+      "paths": [
+        "models/CLA-*.md"
+      ]
+    },
+    {
+      "prefix": "DM",
+      "type": "DeploymentModel",
+      "paths": [
+        "models/DM-*.md"
+      ]
+    },
+    {
+      "prefix": "API",
+      "type": "API",
+      "paths": [
+        "**/openapi*.yaml",
+        "**/openapi*.yml",
+        "**/openapi*.json",
+        "**/asyncapi*.yaml",
+        "**/asyncapi*.yml",
+        "**/*.proto"
+      ],
+      "id-in": "x-artifact-id"
+    },
+    {
+      "prefix": "RC",
+      "type": "SharedResource",
+      "paths": [
+        "shared-resources/RC-*.md"
+      ]
+    },
+    {
+      "prefix": "GEC",
+      "type": "TestExecutionGuide",
+      "paths": [
+        "test-cases/GEC-*.md"
+      ]
+    },
+    {
+      "prefix": "GO",
+      "type": "OperationsGuide",
+      "paths": [
+        "runbooks/GO-*.md"
+      ]
+    },
+    {
+      "prefix": "INC",
+      "type": "IncidentLog",
+      "paths": [
+        "incidents/INC-*.md"
+      ]
+    },
+    {
+      "prefix": "AI",
+      "type": "IncidentAnalysis",
+      "paths": [
+        "incidents/AI-*.md"
+      ]
+    },
+    {
+      "prefix": "INT",
+      "type": "IntakeReport",
+      "paths": [
+        "docs/intake/INT-*.md"
+      ]
+    },
+    {
+      "prefix": "C",
+      "type": "Question",
+      "paths": [
+        "questions/C-*.md"
+      ]
+    },
+    {
+      "prefix": "OS",
+      "type": "ServiceObjectives",
+      "paths": [
+        "docs/service-objectives.md"
+      ],
+      "rows": true
+    },
+    {
+      "prefix": "ALR",
+      "type": "MonitoringCatalog",
+      "paths": [
+        "docs/monitoring-catalog.md"
+      ],
+      "rows": true,
+      "row-relation": {
+        "name": "procedure"
+      }
+    },
+    {
+      "prefix": "EXT",
+      "type": "ExternalSource",
+      "paths": [
+        "docs/artifact-catalog.md"
+      ],
+      "rows": true,
+      "row-relation": {
+        "name": "relies-on",
+        "reverse": true
+      }
+    },
+    {
+      "prefix": "CMP",
+      "type": "Component",
+      "external": true
+    },
+    {
+      "id": "CHANGELOG",
+      "type": "Changelog",
+      "paths": [
+        "CHANGELOG.md"
+      ]
+    },
+    {
+      "id": "THREAT-MODEL",
+      "type": "ThreatModel",
+      "paths": [
+        "security/threat-model.md"
+      ]
+    }
+  ],
+  "status": {
+    "field": "status",
+    "current": [
+      "proposed",
+      "accepted",
+      "open",
+      "waiting",
+      "decided",
+      "resolved",
+      "analyzed",
+      "Current",
+      "Vigente"
+    ],
+    "obsolete": [
+      "superseded",
+      "deprecated",
+      "discarded",
+      "Obsolete",
+      "Obsoleto"
+    ]
+  },
+  "replacement": "replaces",
+  "relations": [
+    {
+      "name": "related",
+      "field": "related"
+    },
+    {
+      "name": "replaces",
+      "field": "replaces",
+      "inverse-field": "replaced-by"
+    },
+    {
+      "name": "arises-from",
+      "field": "arises-from",
+      "in-types": [
+        "C"
+      ]
+    },
+    {
+      "name": "depends-on",
+      "field": "depends-on",
+      "in-types": [
+        "C"
+      ]
+    },
+    {
+      "name": "origin",
+      "field": "source",
+      "block": {
+        "en": "Origin",
+        "es": "Origen"
+      },
+      "in-types": [
+        "RF",
+        "RNF",
+        "LD"
+      ]
+    },
+    {
+      "name": "applies-rule",
+      "block": {
+        "en": "Rules",
+        "es": "Reglas"
+      },
+      "in-types": [
+        "RF"
+      ]
+    },
+    {
+      "name": "decided-by",
+      "block": {
+        "en": "Decisions",
+        "es": "Decisiones"
+      },
+      "in-types": [
+        "ACT"
+      ]
+    },
+    {
+      "name": "verifies",
+      "field": "covers",
+      "block": {
+        "en": "Coverage",
+        "es": "Cobertura"
+      },
+      "in-types": [
+        "GEC"
+      ]
+    },
+    {
+      "name": "uses-interface",
+      "block": {
+        "en": "Messages",
+        "es": "Mensajes"
+      },
+      "in-types": [
+        "SEC"
+      ]
+    },
+    {
+      "name": "recorded-in",
+      "block": {
+        "en": "Decision",
+        "es": "Decisión"
+      },
+      "in-types": [
+        "C"
+      ]
+    }
+  ],
+  "constraints": [
+    "DA",
+    "RNF"
+  ],
+  "mentions": true,
+  "code": {
+    "component-spec": "implementation-spec.md",
+    "component-type": "ImplementationSpecification",
+    "component-relation": "gathers"
+  },
+  "catalog": {
+    "path": "docs/artifact-catalog.md",
+    "entries": {
+      "en": "Entries",
+      "es": "Entradas"
+    },
+    "obsolete": {
+      "en": "Obsolete",
+      "es": "Obsoletos"
+    },
+    "columns": {
+      "id": {
+        "en": "Id",
+        "es": "Id"
+      },
+      "type": {
+        "en": "Type",
+        "es": "Tipo"
+      },
+      "title": {
+        "en": "Title",
+        "es": "Título"
+      },
+      "location": {
+        "en": "Location",
+        "es": "Ubicación"
+      },
+      "currency": {
+        "en": "Currency",
+        "es": "Vigencia"
+      },
+      "replacement": {
+        "en": "Replacement",
+        "es": "Reemplazo"
+      }
+    }
+  },
+  "registry": {
+    "interfaces": [
+      "API",
+      "RC"
+    ]
+  }
+}

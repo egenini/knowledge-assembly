@@ -57,6 +57,8 @@ Work with the agent as usual; the skills apply when the work calls for them: a n
 
 [question-map](https://github.com/egenini/question-map) — the skill that keeps a project's question map — is part of this framework (`skills/question-map/`) and is also published on its own, because it does not depend on the framework.
 
+artifact-index — the skill that answers the context an artifact needs and the impact of changing it — is part of this framework (`skills/artifact-index/`) and does not depend on it either: the framework publishes the configuration of its software development domain in [`domains/software-development.index.json`](domains/software-development.index.json).
+
 ## License
 
 - Scripts (`*.py`): [MIT](LICENSE).

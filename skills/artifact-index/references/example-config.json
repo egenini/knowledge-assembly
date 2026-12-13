@@ -1,0 +1,77 @@
+{
+  "format": "artifact-index/1",
+  "types": [
+    {
+      "prefix": "POL",
+      "type": "Policy",
+      "paths": [
+        "policies/POL-*.md"
+      ]
+    },
+    {
+      "prefix": "PRC",
+      "type": "Procedure",
+      "paths": [
+        "procedures/PRC-*.md"
+      ]
+    },
+    {
+      "prefix": "FRM",
+      "type": "Form",
+      "paths": [
+        "forms/FRM-*.md"
+      ]
+    },
+    {
+      "prefix": "Q",
+      "type": "Question",
+      "paths": [
+        "questions/Q-*.md"
+      ]
+    }
+  ],
+  "status": {
+    "field": "status",
+    "current": [
+      "draft",
+      "approved"
+    ],
+    "obsolete": [
+      "withdrawn",
+      "replaced"
+    ]
+  },
+  "replacement": "replaces",
+  "relations": [
+    {
+      "name": "replaces",
+      "field": "replaces",
+      "inverse-field": "replaced-by"
+    },
+    {
+      "name": "implements",
+      "field": "policy",
+      "in-types": [
+        "PRC"
+      ]
+    },
+    {
+      "name": "uses-form",
+      "block": {
+        "en": "Forms",
+        "es": "Formularios"
+      },
+      "in-types": [
+        "PRC"
+      ]
+    },
+    {
+      "name": "related",
+      "field": "related"
+    }
+  ],
+  "constraints": [
+    "POL"
+  ],
+  "mentions": true
+}

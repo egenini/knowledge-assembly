@@ -95,6 +95,8 @@ The needs and the cross-cutting properties that the framework adds for the agent
 | Know the limits | ArchitectureDecision, DecisionLogic, NonFunctionalRequirement, ServiceObjectives |
 | Verify the result | TestExecutionGuide, which for an agent accompanies each task with the criteria that allow checking its result |
 
+The configuration of the artifact-index skill for this domain is [`software-development.index.json`](software-development.index.json), next to this document: the identifier prefixes, the location of the artifacts of each type, the status values and the relations that the index reads to answer the context of an element and the impact of changing it. A project extends it with its own paths and its consumer registry.
+
 ### Blocks of each artifact
 
 In software development, many artifacts have media with their own format: OpenAPI, AsyncAPI and Protocol Buffers specifications, collections of interface testing tools such as Postman or Bruno, tool descriptions of MCP servers, A2A agent cards and agent skills. Others are generated from a source, such as the component skeletons and the tests generated from an interface specification. For these artifacts, the sheet sets the correspondence between their logical blocks and the elements of each format, as the framework states in its section 6.
