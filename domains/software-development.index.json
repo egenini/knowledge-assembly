@@ -454,6 +454,10 @@
           "en": "Actions",
           "es": "Acciones"
         }
+      ],
+      "statuses": [
+        "in-analysis",
+        "closed"
       ]
     },
     {
@@ -489,6 +493,10 @@
           "en": "Log",
           "es": "Registro"
         }
+      ],
+      "statuses": [
+        "in-progress",
+        "closed"
       ]
     },
     {
@@ -601,7 +609,10 @@
       "resolved",
       "analyzed",
       "Current",
-      "Vigente"
+      "Vigente",
+      "in-analysis",
+      "closed",
+      "in-progress"
     ],
     "obsolete": [
       "superseded",

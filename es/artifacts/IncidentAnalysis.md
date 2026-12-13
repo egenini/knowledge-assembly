@@ -1,4 +1,4 @@
-<!-- source: artifacts/IncidentAnalysis.md | source-hash: sha256:f6ec0338c07275e4017e9cd4622129895677aa13eac20233a619d7c53bd7f9d1 -->
+<!-- source: artifacts/IncidentAnalysis.md | source-hash: sha256:5813c0907a034af9dabe16fa8f6b07a13450503397d5ef59f5432db477f51c2c -->
 # AnálisisIncidente
 
 ## Ficha
@@ -49,6 +49,7 @@ El AnálisisIncidente, conocido como *postmortem*, explica por qué ocurrió un 
 - **Sin culpables.** El análisis busca condiciones que cambiar, no personas que señalar.
 - **Cada acción llega a su rol.** Las que cambian el comportamiento del sistema van a Análisis como requisitos; las de procedimientos y alertas, a Operación; las de otros artefactos, al rol que los provee.
 - **Se cierra cuando sus acciones tienen dueño.** El análisis pasa a cerrado cuando cada acción tiene rol y estado.
+- **El estado se escribe en inglés.** El campo `status` del encabezado toma `in-analysis` o `closed`, en cualquier idioma del proyecto, para que las herramientas lo lean igual.
 
 ## Ejemplo
 
@@ -57,7 +58,7 @@ El AnálisisIncidente, conocido como *postmortem*, explica por qué ocurrió un 
 id: AI-012
 title: Análisis de INC-031, errores en la consulta de remitos
 incident: INC-031
-status: cerrado
+status: closed
 ---
 
 ## Resumen

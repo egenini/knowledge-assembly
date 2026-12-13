@@ -2,7 +2,7 @@
 name: incident-log
 description: Records incidents in the incident log (IncidentLog) while they happen - one file per incident in incidents/INC-NNN-title.md, or in the organization's incident tool - with severity and status, detection (the alert or report), impact on users and error budget, a timestamped timeline of facts and actions, and the resolution. Use when an incident starts or is reported, while it is being handled, when it is resolved, or when the incident log must be checked.
 metadata:
-  version: "1.0"
+  version: "1.1"
   derived-from: artifacts/IncidentLog.md
 ---
 
@@ -29,7 +29,7 @@ Acting on production to resolve an incident needs the explicit authorization of 
 
 | Block | In the file | Acceptance criterion | Required |
 |---|---|---|---|
-| Identification | `id`, `title`, `severity`, `status` (`open`, `resolved`, `analyzed`) | The severity follows the organization's scale. | Yes |
+| Identification | `id`, `title`, `severity`, `status` (`open`, `resolved`, `analyzed`, in English in every language) | The severity follows the organization's scale. | Yes |
 | Detection | `## Detección` / `## Detection` | Names the alert by its id, or who reported it and when. | Yes |
 | Impact | `## Impacto` / `## Impact` | States who was affected, what they could not do and how long it lasted; says whether it consumed error budget. | Yes |
 | Timeline | `## Línea de tiempo` / `## Timeline` | Each entry has its time and a single fact, and names the procedure used. | Yes |

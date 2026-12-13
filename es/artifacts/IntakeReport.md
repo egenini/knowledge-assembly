@@ -1,4 +1,4 @@
-<!-- source: artifacts/IntakeReport.md | source-hash: sha256:6652546941c5c01dc6dcbc7b63890e7695065f86434e9a004cd48626162c8196 -->
+<!-- source: artifacts/IntakeReport.md | source-hash: sha256:aed1db5df8c8e2200b74f5f8fb739df12b29fc5c25bb410a556e61cfbee2398d -->
 # InformeIncorporación
 
 ## Ficha
@@ -54,6 +54,7 @@ El InformeIncorporación registra una incorporación de artefactos existentes qu
 - **La confirmación es de una persona.** El agente lista lo que necesita confirmación; la persona confirma, y el informe registra quién y cuándo.
 - **El catálogo remite al informe.** Cada artefacto incorporado figura en el CatálogoArtefactos con su fuente original y el identificador del informe.
 - **Los datos sensibles quedan fuera.** Lo que expone secretos o identifica personas no se copia al informe.
+- **El estado se escribe en inglés.** El campo `status` del encabezado toma `in-progress` o `closed`, en cualquier idioma del proyecto, para que las herramientas lo lean igual.
 
 ## Ejemplo
 
@@ -63,7 +64,7 @@ id: INT-01
 title: Documentación existente de remitos
 date: 2026-12-12
 role: Análisis
-status: cerrado
+status: closed
 ---
 
 ## Alcance

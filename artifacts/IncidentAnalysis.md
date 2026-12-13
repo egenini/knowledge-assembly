@@ -48,6 +48,7 @@ The IncidentAnalysis, known as a *postmortem*, explains why an incident happened
 - **Blameless.** The analysis looks for conditions to change, not for people to point at.
 - **Each action reaches its role.** The actions that change the behavior of the system go to Analysis as requirements; those about procedures and alerts, to Operations; those about other artifacts, to the role that provides them.
 - **It closes when its actions have an owner.** The analysis moves to closed when each action has a role and a status.
+- **The status is written in English.** The `status` field of the header takes `in-analysis` or `closed`, in every language of the project, so tools read it the same way.
 
 ## Example
 

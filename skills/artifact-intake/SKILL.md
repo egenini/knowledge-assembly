@@ -2,7 +2,7 @@
 name: artifact-intake
 description: Incorporates existing artifacts that were not made according to the framework - requirement documents, specifications, wiki pages, diagrams, guides - by classifying each one under the framework's artifact types (splitting mixed documents by blocks), evaluating each block against the sheet of its type (solved, solved in another format, missing, not current), deciding whether to incorporate it as is, keep it in its format with a correspondence, incorporate it with its gaps, use it as a source, mark it obsolete, or register it as an external source when the person decides it has another owner, and recording it in a stored intake report (docs/intake/INT-NN) and in the artifact catalog with each artifact's original source. Use when a project starts using the framework with documentation it already has, when an existing document, wiki or model is found, or when an artifact made outside the framework must be assessed.
 metadata:
-  version: "1.3"
+  version: "1.4"
   derived-from: knowledge-assembly.md
 ---
 
@@ -45,7 +45,7 @@ Each role incorporates the artifacts it provides; act in that role, with its rol
 
 ## Intake report
 
-The report is an IntakeReport; its sheet is `artifacts/IntakeReport.md` in Knowledge Assembly. A Markdown file with a YAML header (`id: INT-NN`, `title`, `date`, `role`, `status: in progress | closed`) and these sections. It is a record: it is not rewritten, and later changes go as dated entries.
+The report is an IntakeReport; its sheet is `artifacts/IntakeReport.md` in Knowledge Assembly. A Markdown file with a YAML header (`id: INT-NN`, `title`, `date`, `role`, `status: in-progress | closed`, in English in every language) and these sections. It is a record: it is not rewritten, and later changes go as dated entries.
 
 | Section | Content | Acceptance criterion | Required |
 |---|---|---|---|

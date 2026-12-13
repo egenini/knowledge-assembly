@@ -2,7 +2,7 @@
 name: incident-analysis
 description: Writes the blameless incident analysis (IncidentAnalysis, postmortem) of an incident with significant impact - summary, timeline taken from the incident log, the chain of causes down to conditions that can change, what worked and what did not, and actions each with the artifact or system it changes, its role and status - and routes each action to its role. Use after a significant incident is resolved, when an incident log is marked for analysis, or when the actions of an analysis must be followed up.
 metadata:
-  version: "1.0"
+  version: "1.1"
   derived-from: artifacts/IncidentAnalysis.md
 ---
 
@@ -16,18 +16,20 @@ Whoever drafts acts in the Operations role; the operations-role skill says when 
 
 ## Write the analysis
 
-1. Gather the sources: the incident record (IncidentLog), the deployment model, the runbook procedures used and what the participants say.
-2. Copy the timeline from the record and write the summary: what happened, its impact and its cause.
-3. Build the chain of causes, each one backed by a fact of the timeline, down to conditions that can change (five whys or a cause diagram). No cause is a person.
-4. List what helped and what hindered detection and resolution.
-5. Give each cause at least one action, naming the artifact or system it changes and the role that does it: behavior of the system to Analysis as requirements, procedures and alerts to Operations, other artifacts to the role that provides them.
-6. Close the analysis when every action has a role and a status; set the record to `analyzed`.
-7. Apply `references/writing-rules.md` and deliver it as a proposal.
+1. Open the analysis as `incidents/AI-NNN-title.md` with `id`, `title`, `incident` (the INC-NNN it analyzes) and `status: in-analysis`.
+2. Gather the sources: the incident record (IncidentLog), the deployment model, the runbook procedures used and what the participants say.
+3. Copy the timeline from the record and write the summary: what happened, its impact and its cause.
+4. Build the chain of causes, each one backed by a fact of the timeline, down to conditions that can change (five whys or a cause diagram). No cause is a person.
+5. List what helped and what hindered detection and resolution.
+6. Give each cause at least one action, naming the artifact or system it changes and the role that does it: behavior of the system to Analysis as requirements, procedures and alerts to Operations, other artifacts to the role that provides them.
+7. Close the analysis when every action has a role and a status: set its `status` to `closed` and the record to `analyzed`.
+8. Apply `references/writing-rules.md` and deliver it as a proposal.
 
 ## Structure
 
 | Block | In the file | Acceptance criterion | Required |
 |---|---|---|---|
+| Identification | `id`, `title`, `incident`, `status` (`in-analysis`, `closed`, in English in every language) | The incident exists in the IncidentLog. | Yes |
 | Summary | `## Resumen` / `## Summary` | Someone who was not there understands what happened, its impact and its cause. | Yes |
 | Timeline | `## Línea de tiempo` / `## Timeline` | Matches the IncidentLog. | Yes |
 | Causes | `## Causas` / `## Causes` | Each cause rests on a fact of the timeline, the chain reaches conditions that can change, and no cause is a person. | Yes |

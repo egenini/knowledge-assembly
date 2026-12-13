@@ -53,6 +53,7 @@ The IntakeReport records an intake of existing artifacts that were not made acco
 - **Confirmation comes from a person.** The agent lists what needs confirmation; the person confirms, and the report records who and when.
 - **The catalog refers to the report.** Each incorporated artifact appears in the ArtifactCatalog with its original source and the identifier of the report.
 - **Sensitive data stays out.** What exposes secrets or identifies people is not copied into the report.
+- **The status is written in English.** The `status` field of the header takes `in-progress` or `closed`, in every language of the project, so tools read it the same way.
 
 ## Example
 

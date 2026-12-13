@@ -48,6 +48,7 @@ The IncidentLog tells each incident in order: how it was detected, its impact, w
 - **It is written while it happens.** The timeline is filled in during the incident, not from memory.
 - **Facts, not blame.** Each entry tells what happened and what was done, without judging people.
 - **Sensitive data stays out.** Whatever identifies customers or exposes secrets is not copied into the record.
+- **The status is written in English.** The `status` field of the header takes `open`, `resolved` or `analyzed`, in every language of the project, so tools read it the same way.
 
 ## Example
 

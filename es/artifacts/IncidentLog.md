@@ -1,4 +1,4 @@
-<!-- source: artifacts/IncidentLog.md | source-hash: sha256:6726598e0d102b7824b184d6a6dfbea42a0d6d819ecc1d5d39fc8b5831a2a938 -->
+<!-- source: artifacts/IncidentLog.md | source-hash: sha256:b3c620599b9afe5fba27e479f05ebdb1e1648ae587c7ab66eed85d5c439a56c9 -->
 # RegistroIncidentes
 
 ## Ficha
@@ -49,6 +49,7 @@ El RegistroIncidentes relata en orden cada incidente: cómo se detectó, su impa
 - **Se escribe mientras ocurre.** La línea de tiempo se llena durante el incidente, no de memoria.
 - **Hechos, no culpas.** Cada entrada relata lo que pasó y lo que se hizo, sin juzgar a las personas.
 - **Los datos sensibles quedan fuera.** Lo que identifica a clientes o expone secretos no se copia al registro.
+- **El estado se escribe en inglés.** El campo `status` del encabezado toma `open`, `resolved` o `analyzed`, en cualquier idioma del proyecto, para que las herramientas lo lean igual.
 
 ## Ejemplo
 
@@ -57,7 +58,7 @@ El RegistroIncidentes relata en orden cada incidente: cómo se detectó, su impa
 id: INC-031
 title: La consulta de remitos responde con errores
 severity: Alta
-status: resuelto
+status: resolved
 ---
 
 ## Detección
