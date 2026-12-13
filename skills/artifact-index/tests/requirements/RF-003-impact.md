@@ -1,0 +1,58 @@
+---
+id: RF-003
+title: Show the impact of changing an element
+status: proposed
+source: C-032, C-038
+related: [RF-001]
+---
+
+# RF-003 · Show the impact of changing an element
+
+## Need
+
+As a person or an agent about to change an artifact, an API or a shared resource, I want to know what references it so that I review what the change reaches before delivering it.
+
+## Behavior
+
+1. `impact` receives identifiers or paths and walks the incoming relations transitively, without limit or up to `--depth`, grouped by distance, each artifact with the relation through which it was reached.
+2. Loose mentions appear apart, as a weaker signal.
+3. An obsolete artifact that references the element is left out.
+4. When the element is an API or a shared resource and the consumer registry is configured, it lists the components of other systems that consume it, with the operations or resources they use; when the registry is not configured, it says the consumers of other systems are unknown.
+5. A cycle of relations ends the walk at the artifacts already visited.
+
+## Acceptance criteria
+
+### Transitive by distance
+
+Given RF-112 applies LD-04 and RNF-007 is related to RF-112
+When impact LD-04 runs
+Then RF-112 appears at distance 1 through applies-rule and RNF-007 at distance 2 through related
+
+### Mentions apart
+
+Given RF-120 names LD-03 in its text
+When impact LD-03 runs
+Then RF-120 appears under loose mentions and not in a distance
+
+### Consumers of an API
+
+Given the registry says CMP-07 uses getNote and listNotes of API-03
+When impact API-03 runs
+Then CMP-07 appears among the consumers in other systems with getNote and listNotes
+
+### Registry not configured
+
+Given a project without registry in its configuration
+When impact API-03 runs
+Then the answer says the consumers of API-03 in other systems are unknown
+
+### Limited depth
+
+Given RF-112 is referenced at distance 1 by RNF-007, DA-12, GEC-05, C-001 and services/notes
+When impact RF-112 --depth 1 runs
+Then no distance 2 appears
+
+## Scope
+
+- Open: what the answer says when the element itself is obsolete. Today it walks it as any other, without pointing to its replacement (finding of C-041).
+- Open: the walk follows related in both kinds of artifact, so a change of a rule reaches the architecture decisions related to the requirements that apply it. It is to be seen on a real project whether that is signal or noise.

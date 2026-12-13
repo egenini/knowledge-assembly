@@ -4,7 +4,7 @@ description: Indexes the artifacts of a project (requirements, decisions, rules,
 license: MIT (scripts) and CC-BY-4.0 (text); see LICENSE and LICENSE-CC-BY-4.0.txt
 compatibility: Requires Python 3.8 or later (standard library only).
 metadata:
-  version: "0.2"
+  version: "0.2.1"
 ---
 
 # Artifact index

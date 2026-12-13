@@ -30,7 +30,7 @@ CHECK_TEXTS = {
         "check.none": "No findings.",
         "check.totals": "Errors: {errors}. Warnings: {warnings}.",
         "broken-reference": "{relation} to {target}, which does not exist",
-        "broken-source": "{source} declares {relation} to it, and {source} does not exist",
+        "broken-source": "names {source} in {field}, and {source} does not exist",
         "duplicate-id": "is {first} in {first_ref} and {second} in {second_ref}",
         "no-id": "{file}: no identifier of {type} found",
         "unreadable": "{file}: cannot be read ({error})",
@@ -64,7 +64,7 @@ CHECK_TEXTS = {
         "check.none": "Sin hallazgos.",
         "check.totals": "Errores: {errors}. Avisos: {warnings}.",
         "broken-reference": "{relation} hacia {target}, que no existe",
-        "broken-source": "{source} declara {relation} hacia él, y {source} no existe",
+        "broken-source": "nombra a {source} en {field}, y {source} no existe",
         "duplicate-id": "es {first} en {first_ref} y {second} en {second_ref}",
         "no-id": "{file}: no se encontró un identificador de {type}",
         "unreadable": "{file}: no se puede leer ({error})",
@@ -174,7 +174,7 @@ class Checker:
                              relation=relation.name, target=relation.target)
             elif not source_known and not index.is_external(relation.source):
                 self.add(ERROR, "broken-source", relation.target, relation.location,
-                         relation=relation.name, source=relation.source)
+                         field=relation.location.block or relation.name, source=relation.source)
             elif (relation.name != index.replacement and source_known and target_known
                   and index.is_obsolete(relation.target) and not index.is_obsolete(relation.source)):
                 self.add(WARNING, "reference-to-obsolete", relation.source, relation.location, relation=relation.name,

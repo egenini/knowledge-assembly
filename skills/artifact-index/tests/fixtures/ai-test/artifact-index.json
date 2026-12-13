@@ -1,0 +1,8 @@
+{
+  "format": "artifact-index/1",
+  "extends": "E:/tools/knowledge-assembly/domains/software-development.index.json",
+  "registry": {
+    "path": "registry/components",
+    "component": "CMP-04"
+  }
+}
