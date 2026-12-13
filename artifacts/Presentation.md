@@ -49,7 +49,7 @@ It speaks in the terms of the reader's situation, not in those of the mechanism.
 | **Limits** | FunctionalRequirement (scope) | Each limit states what the system leaves out, so that the reader does not expect it. |
 | **Getting started** | UserGuide | Whoever follows it gets to the result of the Example. |
 | **Combinations** | FunctionalRequirement | Each combination names the other system and what the reader gains by using both. |
-| **Reference** | The rest of the Documentation | Each link leads to an existing artifact. |
+| **Reference** | The rest of the knowledge assembly | Each link leads to an existing artifact. |
 
 ## Own rules
 

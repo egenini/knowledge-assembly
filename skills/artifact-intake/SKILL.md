@@ -1,6 +1,6 @@
 ---
 name: artifact-intake
-description: Incorporates existing artifacts that were not made according to the framework - requirement documents, specifications, wiki pages, diagrams, guides - by classifying each one under the framework's artifact types (splitting mixed documents by blocks), evaluating each block against the sheet of its type (solved, solved in another format, missing, not current), deciding whether to incorporate it as is, keep it in its format with a correspondence, incorporate it with its gaps, use it as a source, mark it obsolete, or register it as an external source when the person decides it has another owner, and recording it in a stored intake report (docs/intake/INT-NN) and in the artifact catalog with each artifact's original source. Use when a project starts using the framework with documentation it already has, when an existing document, wiki or model is found, or when an artifact made outside the framework must be assessed.
+description: Incorporates existing artifacts that were not made according to the framework - requirement documents, specifications, wiki pages, diagrams, guides - by classifying each one under the framework's artifact types (splitting mixed artifacts by blocks), evaluating each block against the sheet of its type (solved, solved in another format, missing, not current), deciding whether to incorporate it as is, keep it in its format with a correspondence, incorporate it with its gaps, use it as a source, mark it obsolete, or register it as an external source when the person decides it has another owner, and recording it in a stored intake report (docs/intake/INT-NN) and in the artifact catalog with each artifact's original source. Use when a project starts using the framework with artifacts it already has, when an existing document, wiki or model is found, or when an artifact made outside the framework must be assessed.
 metadata:
   version: "1.4"
   derived-from: knowledge-assembly.md
@@ -17,8 +17,8 @@ Each role incorporates the artifacts it provides; act in that role, with its rol
 ## Steps
 
 1. **Inventory.** List the existing artifacts in the scope the person gives: folders, wiki spaces, tools. Read only what you can reach; list the rest as not reviewed.
-2. **Own or external.** For each artifact, ask whether it is own (a role of the system provides it) or external (it has another owner: an organization policy, a standard, another system's document). Propose external when it has another owner, even if it could be edited; the person decides. An external artifact is not evaluated against a sheet: register it as an external source with the artifact-catalog skill (Knowledge Assembly, section 5, Fuentes externas) and record the decision "External source" with its EXT-NN id in the report.
-3. **Classify.** Assign each artifact to the framework type it corresponds to, with the domain table (`domains/software-development.md`) and the sheets in `artifacts/`. A document that mixes types is split by blocks among several types; note which part goes to which type.
+2. **Own or external.** For each artifact, ask whether it is own (a role of the system provides it) or external (it has another owner: an organization policy, a standard, another system's artifact). Propose external when it has another owner, even if it could be edited; the person decides. An external artifact is not evaluated against a sheet: register it as an external source with the artifact-catalog skill (Knowledge Assembly, section 5, Fuentes externas) and record the decision "External source" with its EXT-NN id in the report.
+3. **Classify.** Assign each artifact to the framework type it corresponds to, with the domain table (`domains/software-development.md`) and the sheets in `artifacts/`. An artifact that mixes types is split by blocks among several types; note which part goes to which type.
 4. **Evaluate against the sheet.** For each block of the sheet, give its status:
 
    | Status | Meaning |
@@ -66,7 +66,7 @@ The report is an IntakeReport; its sheet is `artifacts/IntakeReport.md` in Knowl
 | The artifact lives in a tool you cannot read (a closed wiki, a modeling tool without access) | List it as not reviewed and ask for access or an export. |
 | Two existing artifacts say different things about the same block | Report the contradiction to the role that provides the type; do not choose. |
 | The artifact contains secrets or sensitive data | Do not copy them; tell Security. |
-| A large body of documentation | Agree the scope and order with the person first, by system or by type. |
+| A large body of existing artifacts | Agree the scope and order with the person first, by system or by type. |
 
 ## Writing rules
 

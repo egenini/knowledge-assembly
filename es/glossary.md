@@ -1,4 +1,4 @@
-<!-- source: glossary.md | source-hash: sha256:28a681b8a32c029fdf1fddeda6310bf233038b225c21bebd3d3150366d446484 -->
+<!-- source: glossary.md | source-hash: sha256:f5e934f4b63cb4d4eb4dcbca9459718b16321911893fbbd65f9c94d43aaaa8ee -->
 # Diccionario
 
 Los términos de Knowledge Assembly, con su nombre en inglés. Es el Diccionario (Glossary) propio del marco: cada traducción, ficha, rol y skill usa estos términos. Los nombres en castellano surgen de la decisión de traducción registrada en la cuestión C-009 del marco.
@@ -11,7 +11,7 @@ Los términos de Knowledge Assembly, con su nombre en inglés. Es el Diccionario
 | AnálisisIncidente | Incident analysis | Explicación sin culpables de por qué ocurrió un incidente y qué se cambia para evitarlo. | Postmortem (como nombre del artefacto) | Tabla del dominio | RegistroIncidentes |
 | API | API | Especificación de una interfaz que el sistema expone a otros sistemas, como OpenAPI, AsyncAPI o Protocol Buffers. | Contrato (solo) | Tabla del dominio | RecursoCompartido, RegistroConsumidores |
 | Arquitectura | Architecture | Rol responsable de la estructura del sistema, sus límites y su relación con otros sistemas. |  | Tabla del dominio, sección 1 |  |
-| Artefacto | Artifact | Unidad de comunicación que lleva conocimiento de quien lo produce a un receptor, una persona o un agente, para una necesidad. | Documento (como sinónimo) | Knowledge Assembly, sección 1 | Ficha, Receptor, Necesidad |
+| Artefacto | Artifact | Artefacto de comunicación: unidad que lleva conocimiento de quien lo produce a un receptor, una persona o un agente, para una necesidad, en el soporte que sea. |  | Knowledge Assembly, sección 1 | Ficha, Receptor, Necesidad, Soporte |
 | Autoridad | Authority | Potestad de una persona en un rol para aceptar, reemplazar o descartar el contenido declarativo de un artefacto; un agente propone y nunca acepta. | Aprobación (sola) | Knowledge Assembly, sección 5 | Rol, Cuestión |
 | Bloque | Block | Parte de un artefacto con contenido propio, configuración textual, función textual y técnica. | Sección (como sinónimo) | Knowledge Assembly, sección 3 | Ficha, Técnica |
 | CatálogoArtefactos | Artifact catalog | Tipo general y artefacto concreto que dice qué artefactos tiene un sistema, dónde está cada uno, quién lo provee y si está vigente; también lista los artefactos incorporados y las fuentes externas. | Índice | Knowledge Assembly, sección 2 | Fuente externa, InformeIncorporación |
@@ -29,6 +29,7 @@ Los términos de Knowledge Assembly, con su nombre en inglés. Es el Diccionario
 | Diseño | Design | Rol responsable de cómo se resuelve por dentro cada parte del sistema. |  | Tabla del dominio, sección 1 |  |
 | Dominio | Domain model | Modelo de los conceptos de negocio que maneja el sistema, sus atributos y relaciones, con los términos del diccionario. |  | Tabla del dominio | Diccionario |
 | Ejemplo | Example | Tipo general: una instancia completa y real de un artefacto que muestra cómo se escribe. | Muestra | Knowledge Assembly, sección 2 | Ficha |
+| Ensamble de conocimiento | Knowledge assembly | Artefacto compuesto raíz que reúne los artefactos de comunicación sobre un sistema, de los tipos que cubren cada necesidad, para comunicar a cada receptor lo que necesita para actuar. El marco, Knowledge Assembly, es el método para construirlo. | Documentación (como su nombre) | Knowledge Assembly, sección 2 | Artefacto, Especificación |
 | Especificación | Specification | Tipo general y artefacto compuesto que reúne lo que se debe cumplir. |  | Knowledge Assembly, sección 2 | GuíaReferencia |
 | EspecificaciónImplementación | Implementation specification | Artefacto compuesto con todo lo que necesita quien codifica un componente, y un bloque de cobertura con lo resuelto y lo que falta. |  | Tabla del dominio | Skill |
 | Estado | State model | Modelo del ciclo de vida de una entidad: estados, eventos y transiciones. |  | Tabla del dominio | Dominio |
@@ -69,7 +70,7 @@ Los términos de Knowledge Assembly, con su nombre en inglés. Es el Diccionario
 | Secuencia | Sequence model | Modelo de una interacción entre componentes o sistemas en el orden de sus mensajes. |  | Tabla del dominio | API |
 | Seguridad | Security | Rol responsable de la gestión de las amenazas y la protección de los datos. |  | Tabla del dominio, sección 1 |  |
 | Skill | Skill | Artefacto compuesto que le dice a un agente cómo realizar una tarea o producir un artefacto, según la especificación Agent Skills. |  | Tabla del dominio | Ficha, Rol |
-| Soporte | Medium | Dónde y en qué formato vive un artefacto: un archivo Markdown, un documento OpenAPI, un modelo en una herramienta de modelado. | Formato (solo) | Knowledge Assembly, sección 6 | Estructura |
+| Soporte | Medium | La forma que toma un artefacto y dónde vive: un documento, una especificación formal como un contrato OpenAPI, un modelo en una herramienta de modelado, un diagrama, un video. | Formato (solo) | Knowledge Assembly, sección 6 | Estructura, Artefacto |
 | Suficiencia | Sufficiency | Si un artefacto contiene todo lo que su receptor necesita para la necesidad a la que sirve. | Completitud | Knowledge Assembly, sección 6 |  |
 | Técnica | Technique | Forma concreta de expresar un bloque: una tabla, un diagrama, un texto paso a paso. |  | Knowledge Assembly, sección 3 | Bloque |
 | Tipo general | General type | Tipo de artefacto según su propósito (tutorial, guía práctica, referencia, especificación, explicación, catálogo de artefactos, diccionario, ejemplo, registro) del que derivan los artefactos concretos. |  | Knowledge Assembly, sección 2 | Necesidad |

@@ -8,7 +8,7 @@ metadata:
 
 # Glossary
 
-The Glossary defines the business terms the system uses, with the meaning they have in it. It is a single Markdown file, `glossary.md`, at the root of the project documentation, with one table row per term in alphabetical order.
+The Glossary defines the business terms the system uses, with the meaning they have in it. It is a single Markdown file, `glossary.md`, at the root of the folder that holds the project's artifacts, with one table row per term in alphabetical order.
 
 ## Authority
 

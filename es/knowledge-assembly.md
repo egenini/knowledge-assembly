@@ -1,7 +1,7 @@
-<!-- source: knowledge-assembly.md | source-hash: sha256:76cc3524f01386d76b8d4a663c86924859134131a602389a074b65391a7df5a1 -->
+<!-- source: knowledge-assembly.md | source-hash: sha256:ff8a924760a5444db40c72c11fa52e0b2818d73c80cf4ee3ed5ad7c83a3bd57f -->
 # Knowledge Assembly
 
-Este marco clasifica los artefactos que comunican el conocimiento sobre un sistema. *Sistema* designa aquí, en sentido amplio, aquello sobre lo que tratan los artefactos: un sistema de software, un proceso de una organización o una normativa. La aplicación del marco al desarrollo de software está en [Artefactos del desarrollo de software](domains/software-development.md).
+Este marco clasifica los artefactos de comunicación que llevan el conocimiento sobre un sistema. Su objetivo es comunicar, no documentar: tiene éxito cuando quien recibe un artefacto, persona o agente, actúa correctamente con él (sección 1, Éxito de la comunicación). *Sistema* designa aquí, en sentido amplio, aquello sobre lo que tratan los artefactos: un sistema de software, un proceso de una organización o una normativa. La aplicación del marco al desarrollo de software está en [Artefactos del desarrollo de software](domains/software-development.md).
 
 Los artefactos se dirigen a dos tipos de receptor: **personas** y **agentes**. El marco clasifica los artefactos según cuatro ejes: su **propósito**, su **configuración textual**, su **función textual** y el **rol** que los origina. Cada artefacto se compone de **bloques**; cada configuración textual prescribe una o más **técnicas**, y cada artefacto privilegia uno o más **soportes**.
 
@@ -10,7 +10,7 @@ flowchart LR
     R[Receptor] --> P[Propósito] --> C[Configuración textual] --> T[Técnica] --> S[Soporte]
 ```
 
-El marco es una aproximación y está en evolución. "Documentación" es el nombre habitual del artefacto compuesto que reúne a todos los demás; el nombre definitivo describirá mejor lo que representa.
+El marco es una aproximación y está en evolución. El artefacto compuesto que reúne a todos los demás es el **ensamble de conocimiento** de un sistema (sección 2); el marco, Knowledge Assembly, es el método para construirlo.
 
 ---
 
@@ -29,6 +29,20 @@ Un artefacto es un acto de comunicación. El marco se apoya en el modelo de la c
 
 Jakobson asocia a cada elemento una función del lenguaje. Tres de ellas se corresponden con funciones textuales de Brinker que usa el marco (sección 4): la referencial con la informativa, la conativa con la apelativa y la fática con la de contacto.
 
+### Éxito de la comunicación
+
+El objetivo del marco es comunicar, no documentar. Documentar se verifica con la existencia de los artefactos; comunicar, con lo que el receptor hace con ellos. La comunicación tiene éxito cuando el receptor, persona o agente, actúa correctamente con lo que recibe, sin preguntar lo que debió estar escrito y sin adivinar. Que el artefacto exista es necesario y no alcanza, y un artefacto que ningún receptor necesita para actuar es un defecto (Suficiencia, sección 6).
+
+El éxito se verifica en tres momentos, cada uno con su mecanismo:
+
+| Momento | Pregunta | Cómo se verifica |
+|---|---|---|
+| **Encuentra** | ¿El receptor llega a lo que necesita, y solo a eso? | El contexto que necesita un elemento, armado con las referencias entre artefactos (sección 7), y el CatálogoArtefactos, que dice qué existe y qué está vigente. |
+| **Puede actuar** | Con el artefacto y su contexto, ¿cada receptor puede hacer su trabajo? | La prueba del receptor, antes de aceptar el artefacto (sección 6). |
+| **Actuó bien** | En el uso, ¿el receptor actuó sin que lo corrijan, sin preguntar y sin adivinar? | La ausencia de las señales de mejora que indican una falla de comunicación (sección 5): la persona corrige al agente, el agente pregunta lo que debería estar escrito, no encuentra lo que necesita. Un cambio hecho para mejorar esto declara su efecto esperado y se comprueba después. |
+
+El marco llama a lo que produce **artefacto de comunicación**, o artefacto a secas. Un documento es una de las formas que puede tomar un artefacto, como una especificación formal, un modelo, un diagrama o un video: la forma es su soporte (sección 6).
+
 ---
 
 ## 2. Receptor y propósito
@@ -40,15 +54,15 @@ El propósito de un artefacto surge de la necesidad de quien lo recibe. Los rece
 
 La clasificación por propósito parte del sistema de Divio ([documentation.divio.com/structure](https://documentation.divio.com/structure/)), que hoy continúa como [Diátaxis](https://diataxis.fr/) (Daniele Procida), y que distingue cuatro necesidades de una persona: aprender, resolver una tarea, consultar y entender. Al considerar al agente como receptor se suma la necesidad de conocer lo sucedido; además, aprender incorpora el Ejemplo y consultar incorpora el CatálogoArtefactos. El agente también necesita conocer los límites y verificar el resultado, que el marco trata como propiedades transversales a todos los tipos de artefacto. Estas incorporaciones corresponden a tipos de contexto para agentes que identifica el paper de Google *The New SDLC With Vibe Coding* (Osmani, Saboo y Kartakis, 2026): conocimiento, ejemplos, memoria y guardarraíles.
 
-La Documentación es el artefacto compuesto raíz (sección 3): reúne los artefactos sobre un sistema, de los tipos que cubren cada necesidad. Tiene el propósito de comunicar entre los roles, y con cada receptor, lo que necesita para actuar.
+El ensamble de conocimiento de un sistema es el artefacto compuesto raíz (sección 3): reúne los artefactos sobre un sistema, de los tipos que cubren cada necesidad. Tiene el propósito de comunicar entre los roles, y con cada receptor, lo que necesita para actuar.
 
-La Especificación y la GuíaReferencia se relacionan de dos maneras. La Especificación reúne las GuíaReferencia que establecen lo que el sistema debe ser y hacer, como los requisitos y los modelos. El CatálogoArtefactos y el Diccionario son GuíaReferencia de consulta que forman parte de la Documentación fuera de la Especificación.
+La Especificación y la GuíaReferencia se relacionan de dos maneras. La Especificación reúne las GuíaReferencia que establecen lo que el sistema debe ser y hacer, como los requisitos y los modelos. El CatálogoArtefactos y el Diccionario son GuíaReferencia de consulta que forman parte del ensamble de conocimiento fuera de la Especificación.
 
 ```mermaid
 classDiagram
     direction TB
     class ArtefactoCompuesto
-    class Documentacion["Documentación"]
+    class EnsambleConocimiento["Ensamble de conocimiento"]
     class Receptor
     class Persona
     class Agente
@@ -64,16 +78,16 @@ classDiagram
 
     Persona --|> Receptor
     Agente --|> Receptor
-    Documentacion --|> ArtefactoCompuesto
+    EnsambleConocimiento --|> ArtefactoCompuesto
     Especificacion --|> ArtefactoCompuesto
-    Documentacion --> "1..*" Receptor : se dirige a
-    Documentacion o-- Tutorial
-    Documentacion o-- GuiaPractica
-    Documentacion o-- GuiaReferencia
-    Documentacion o-- Explicacion
-    Documentacion o-- Ejemplo
-    Documentacion o-- Registro
-    Documentacion o-- Especificacion
+    EnsambleConocimiento --> "1..*" Receptor : se dirige a
+    EnsambleConocimiento o-- Tutorial
+    EnsambleConocimiento o-- GuiaPractica
+    EnsambleConocimiento o-- GuiaReferencia
+    EnsambleConocimiento o-- Explicacion
+    EnsambleConocimiento o-- Ejemplo
+    EnsambleConocimiento o-- Registro
+    EnsambleConocimiento o-- Especificacion
     Tutorial --|> GuiaPractica
     Especificacion o-- "1..*" GuiaReferencia
     CatalogoArtefactos --|> GuiaReferencia
@@ -132,14 +146,14 @@ La configuración textual es la forma de organizar los elementos de un texto, en
 
 Un artefacto se compone de **bloques**. Cada bloque tiene su propia configuración textual, su función textual y su técnica. Una guía de operación, por ejemplo, combina un procedimiento (Instructivo, en texto paso a paso), un proceso de escalamiento (Narrativa, en BPMN), una tabla para decidir a quién escalar (Descriptiva, en DMN) y un ejemplo. La noción de bloque proviene de Information Mapping (Horn), donde cada bloque tiene un tipo de información; DITA aplica la misma idea con sus tópicos tipados.
 
-Diátaxis advierte contra mezclar tipos dentro de un mismo documento. El marco aplica esa disciplina a cada bloque: un bloque tiene una sola configuración y una sola función. El artefacto combina bloques de distinto tipo, y su tipo por propósito expresa la necesidad principal que cubre.
+Diátaxis advierte contra mezclar tipos dentro de un mismo documento, que en el marco es un mismo artefacto. El marco aplica esa disciplina a cada bloque: un bloque tiene una sola configuración y una sola función. El artefacto combina bloques de distinto tipo, y su tipo por propósito expresa la necesidad principal que cubre.
 
 La configuración y la función de un artefacto son las predominantes entre sus bloques. Cada tipo de artefacto por propósito tiene una configuración predominante habitual, y un artefacto concreto puede tener otra: un modelo de secuencia es un tipo de GuíaReferencia, cuya configuración habitual es Descriptiva, y predomina en él la Narrativa porque relata interacciones ordenadas en el tiempo.
 
 Según su composición, los artefactos son de dos tipos:
 
 - **Artefacto simple:** se compone de bloques.
-- **Artefacto compuesto:** reúne otros artefactos y puede tener bloques propios. Sus atributos (sección 6) se refieren al conjunto. La Documentación y la Especificación son artefactos compuestos.
+- **Artefacto compuesto:** reúne otros artefactos y puede tener bloques propios. Sus atributos (sección 6) se refieren al conjunto. El ensamble de conocimiento y la Especificación son artefactos compuestos.
 
 ```mermaid
 classDiagram
@@ -325,7 +339,7 @@ Lo que se aprende en una conversación se escribe en el artefacto que correspond
 
 Un sistema suele tener artefactos que no se confeccionaron según el marco: documentos de requisitos, especificaciones, páginas de una wiki, diagramas o guías. Se incorporan en cuatro pasos, con el mismo análisis de lo que hay que usa la EspecificaciónImplementación:
 
-1. **Clasificación.** Cada artefacto se asigna al tipo del marco que le corresponde. Un documento que mezcla tipos se reparte por bloques entre varios tipos.
+1. **Clasificación.** Cada artefacto se asigna al tipo del marco que le corresponde. Un artefacto que mezcla tipos se reparte por bloques entre varios tipos.
 2. **Evaluación contra la ficha.** Cada bloque de la ficha queda resuelto, resuelto en otro formato, faltante o no vigente.
 3. **Decisión.** El artefacto que cumple se incorpora tal cual, con su identificador. El que cumple en otro formato queda donde está, con una correspondencia en el CatálogoArtefactos que dice dónde está cada bloque, o se migra al soporte del marco cuando conviene. El que cumple en parte se incorpora con sus faltantes listados. El que no encaja en ninguna ficha se usa como fuente para redactar los artefactos del marco y es una señal para Gestión del método. El que no está vigente queda como obsoleto.
 4. **Autoridad.** Lo declarativo que ya estaba aprobado fuera del marco lo confirma una persona con autoridad sobre el rol, que puede hacerlo en bloque.
@@ -336,7 +350,7 @@ Cada rol incorpora los artefactos que provee. La skill artifact-intake realiza e
 
 ### Fuentes externas
 
-Un artefacto externo tiene otro dueño: una política de la organización, una norma, el documento de otro sistema. El agente propone tratarlo como externo cuando tiene otro dueño, aunque se pueda modificar; lo decide la persona. Un artefacto externo se referencia y no se incorpora:
+Un artefacto externo tiene otro dueño: una política de la organización, una norma, un artefacto de otro sistema. El agente propone tratarlo como externo cuando tiene otro dueño, aunque se pueda modificar; lo decide la persona. Un artefacto externo se referencia y no se incorpora:
 
 - **Registro.** Figura en el bloque Fuentes externas del CatálogoArtefactos, con su identificador EXT-NN, su dueño, su ubicación, el hash de su contenido, la fecha de la consulta, su verificación y los artefactos propios que se apoyan en él. Cada artefacto propio cita por identificador las fuentes externas que usa.
 - **Uso.** Lo que impone se transcribe a artefactos propios —un RequisitoNoFuncional, una LógicaDecisión, una regla de la GuíaBuenasPrácticas— con su origen, y lo que se verifica es lo propio; lo que explica se cita desde los bloques que se apoyan en él. Por defecto se referencia; se copia una versión fija solo si la fuente puede desaparecer o su acceso está restringido, como copia de solo lectura con su origen.

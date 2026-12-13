@@ -28,7 +28,7 @@ The implementation.
 | The code is about to change an API or a SharedResource, or to consume one of another system | Notify Design and Architecture before the change: a new consumption is an integration that Architecture registers |
 | The code copies an element of another system: a catalog, a table or a file | Notify Architecture: it is an implicit integration |
 | A step to prepare the development environment is not written down | Write it in the DevelopmentEnvironmentGuide |
-| A new configuration parameter appears | Document it in the ConfigurationGuide |
+| A new configuration parameter appears | Record it in the ConfigurationGuide |
 | An implementation is finished | Check the acceptance criteria that are verified locally and deliver with the list of gaps |
 
 ## Artifacts

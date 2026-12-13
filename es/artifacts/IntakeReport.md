@@ -1,4 +1,4 @@
-<!-- source: artifacts/IntakeReport.md | source-hash: sha256:aed1db5df8c8e2200b74f5f8fb739df12b29fc5c25bb410a556e61cfbee2398d -->
+<!-- source: artifacts/IntakeReport.md | source-hash: sha256:90ae01f8a69ca97ffa20343d43cd45c0510fcf0132308b16c3bbad07b9dd4572 -->
 # InformeIncorporación
 
 ## Ficha
@@ -61,7 +61,7 @@ El InformeIncorporación registra una incorporación de artefactos existentes qu
 ```markdown
 ---
 id: INT-01
-title: Documentación existente de remitos
+title: Artefactos existentes sobre remitos
 date: 2026-12-12
 role: Análisis
 status: closed

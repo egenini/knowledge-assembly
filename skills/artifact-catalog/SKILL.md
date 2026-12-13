@@ -1,6 +1,6 @@
 ---
 name: artifact-catalog
-description: Keeps the artifact catalog of the system (ArtifactCatalog) in docs/artifact-catalog.md - one entry per artifact with id, type, title, location, providing role, currency and origin (made per the framework or incorporated, with the original source and the intake report INT-NN), the block correspondence of incorporated artifacts in other formats, the obsolete ones with their replacement, and the external sources the system uses but does not own, with a content hash checked before use - and the AGENTS.md or llms.txt that points to it. Use when an artifact is created, moved, incorporated or retired, when someone or an agent needs to find the artifacts of a system, or when an external source (a policy, a standard, another system's document) is used or must be verified, or when the catalog must be checked against the repository.
+description: Keeps the artifact catalog of the system (ArtifactCatalog) in docs/artifact-catalog.md - one entry per artifact with id, type, title, location, providing role, currency and origin (made per the framework or incorporated, with the original source and the intake report INT-NN), the block correspondence of incorporated artifacts in other formats, the obsolete ones with their replacement, and the external sources the system uses but does not own, with a content hash checked before use - and the AGENTS.md or llms.txt that points to it. Use when an artifact is created, moved, incorporated or retired, when someone or an agent needs to find the artifacts of a system, or when an external source (a policy, a standard, another system's artifact) is used or must be verified, or when the catalog must be checked against the repository.
 metadata:
   version: "1.2"
   derived-from: artifacts/ArtifactCatalog.md
@@ -24,7 +24,7 @@ Whoever drafts acts in the Configuration and change management role; the configu
 
 ## External sources
 
-An external artifact has another owner: an organization policy, a standard, another system's document (Knowledge Assembly, section 5, Fuentes externas; decided in its question C-030). You propose treating an artifact as external when it has another owner, even if it could be edited; the person decides. External sources are referenced, never corrected or completed.
+An external artifact has another owner: an organization policy, a standard, another system's artifact (Knowledge Assembly, section 5, Fuentes externas; decided in its question C-030). You propose treating an artifact as external when it has another owner, even if it could be edited; the person decides. External sources are referenced, never corrected or completed.
 
 1. **Register.** Add a row to the external sources block: next id EXT-NN, title, owner, location (path or URL), the hash from `python scripts/external_sources.py hash LOCATION`, the query date, verification `Antes de usar` / `Before use`, and the own artifacts that rely on it. Each own artifact cites the source by its id.
 2. **Use.** Transcribe what the source imposes into own artifacts (a non-functional requirement, decision logic, a good-practice rule) with its origin; cite what it explains. Reference it by default; keep a fixed read-only copy, with its origin, only when the source may disappear or access is restricted.

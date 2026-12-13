@@ -1,6 +1,6 @@
 # Knowledge Assembly
 
-This framework classifies the artifacts that communicate knowledge about a system. *System* designates here, in a broad sense, what the artifacts are about: a software system, a process of an organization or a regulation. The application of the framework to software development is in [Software development artifacts](domains/software-development.md).
+This framework classifies the communication artifacts that carry knowledge about a system. Its goal is to communicate, not to document: it succeeds when whoever receives an artifact, a person or an agent, acts correctly with it (section 1, Success of communication). *System* designates here, in a broad sense, what the artifacts are about: a software system, a process of an organization or a regulation. The application of the framework to software development is in [Software development artifacts](domains/software-development.md).
 
 Artifacts address two kinds of recipient: **people** and **agents**. The framework classifies artifacts along four axes: their **purpose**, their **text type**, their **text function** and the **role** that originates them. Each artifact is made of **blocks**; each text type prescribes one or more **techniques**, and each artifact favors one or more **media**.
 
@@ -9,7 +9,7 @@ flowchart LR
     R[Recipient] --> P[Purpose] --> C[Text type] --> T[Technique] --> S[Medium]
 ```
 
-The framework is an approximation and is evolving. "Documentation" is the usual name of the composite artifact that gathers all the others; the final name will better describe what it represents.
+The framework is an approximation and is evolving. The composite artifact that gathers all the others is the **knowledge assembly** of a system (section 2); the framework, Knowledge Assembly, is the method to build it.
 
 ---
 
@@ -28,6 +28,20 @@ An artifact is an act of communication. The framework rests on Roman Jakobson's 
 
 Jakobson associates a function of language with each element. Three of them correspond to Brinker's text functions that the framework uses (section 4): the referential with the informative, the conative with the appellative and the phatic with the contact function.
 
+### Success of communication
+
+The goal of the framework is to communicate, not to document. Documenting is verified by the existence of the artifacts; communicating, by what the recipient does with them. Communication succeeds when the recipient, a person or an agent, acts correctly with what it receives, without asking for what should have been written and without guessing. An artifact that exists is necessary and not enough, and an artifact that no recipient needs to act is a defect (Sufficiency, section 6).
+
+Success is verified at three moments, each with its mechanism:
+
+| Moment | Question | How it is verified |
+|---|---|---|
+| **It finds** | Does the recipient reach what it needs, and only that? | The context an element needs, assembled from the references between artifacts (section 7), and the ArtifactCatalog, which says what exists and what is current. |
+| **It can act** | With the artifact and its context, can each recipient do its work? | The recipient check, before the artifact is accepted (section 6). |
+| **It acted correctly** | In use, did the recipient act without being corrected, without asking and without guessing? | The absence of the improvement signals of communication failure (section 5): the person corrects the agent, the agent asks what should be written, it does not find what it needs. A change made to improve this states its expected effect and is checked later. |
+
+The framework calls what it produces a **communication artifact**, or artifact for short. A document is one of the forms an artifact can take, as are a formal specification, a model, a diagram or a video: the form is its medium (section 6).
+
 ---
 
 ## 2. Recipient and purpose
@@ -39,15 +53,15 @@ The purpose of an artifact arises from the need of whoever receives it. Recipien
 
 The classification by purpose starts from the Divio system ([documentation.divio.com/structure](https://documentation.divio.com/structure/)), which today continues as [Diátaxis](https://diataxis.fr/) (Daniele Procida), and which distinguishes four needs of a person: learn, accomplish a task, look up and understand. Considering the agent as a recipient adds the need to know what happened; in addition, learning includes the Example and looking up includes the ArtifactCatalog. The agent also needs to know the limits and to verify the result, which the framework treats as properties that cut across all artifact types. These additions correspond to kinds of context for agents that Google's paper *The New SDLC With Vibe Coding* (Osmani, Saboo and Kartakis, 2026) identifies: knowledge, examples, memory and guardrails.
 
-The Documentation is the root composite artifact (section 3): it gathers the artifacts about a system, of the types that cover each need. Its purpose is to communicate among the roles, and to each recipient, what that recipient needs to act.
+The knowledge assembly of a system is the root composite artifact (section 3): it gathers the artifacts about a system, of the types that cover each need. Its purpose is to communicate among the roles, and to each recipient, what that recipient needs to act.
 
-The Specification and the Reference relate in two ways. The Specification gathers the References that set what the system must be and do, such as the requirements and the models. The ArtifactCatalog and the Glossary are lookup References that are part of the Documentation outside the Specification.
+The Specification and the Reference relate in two ways. The Specification gathers the References that set what the system must be and do, such as the requirements and the models. The ArtifactCatalog and the Glossary are lookup References that are part of the knowledge assembly outside the Specification.
 
 ```mermaid
 classDiagram
     direction TB
     class CompositeArtifact
-    class Documentation
+    class KnowledgeAssembly
     class Recipient
     class Person
     class Agent
@@ -63,16 +77,16 @@ classDiagram
 
     Person --|> Recipient
     Agent --|> Recipient
-    Documentation --|> CompositeArtifact
+    KnowledgeAssembly --|> CompositeArtifact
     Specification --|> CompositeArtifact
-    Documentation --> "1..*" Recipient : addresses
-    Documentation o-- Tutorial
-    Documentation o-- HowToGuide
-    Documentation o-- Reference
-    Documentation o-- Explanation
-    Documentation o-- Example
-    Documentation o-- Record
-    Documentation o-- Specification
+    KnowledgeAssembly --> "1..*" Recipient : addresses
+    KnowledgeAssembly o-- Tutorial
+    KnowledgeAssembly o-- HowToGuide
+    KnowledgeAssembly o-- Reference
+    KnowledgeAssembly o-- Explanation
+    KnowledgeAssembly o-- Example
+    KnowledgeAssembly o-- Record
+    KnowledgeAssembly o-- Specification
     Tutorial --|> HowToGuide
     Specification o-- "1..*" Reference
     ArtifactCatalog --|> Reference
@@ -131,14 +145,14 @@ The text type is the way of organizing the elements of a text, understood in a b
 
 An artifact is made of **blocks**. Each block has its own text type, its text function and its technique. An operations guide, for example, combines a procedure (Instructive, in step-by-step text), an escalation process (Narrative, in BPMN), a table to decide whom to escalate to (Descriptive, in DMN) and an example. The notion of block comes from Information Mapping (Horn), where each block has an information type; DITA applies the same idea with its typed topics.
 
-Diátaxis warns against mixing types within the same document. The framework applies that discipline to each block: a block has a single text type and a single function. The artifact combines blocks of different types, and its type by purpose expresses the main need it covers.
+Diátaxis warns against mixing types within the same document, which in the framework is the same artifact. The framework applies that discipline to each block: a block has a single text type and a single function. The artifact combines blocks of different types, and its type by purpose expresses the main need it covers.
 
 The text type and the function of an artifact are the predominant ones among its blocks. Each artifact type by purpose has a usual predominant text type, and a concrete artifact can have another: a sequence model is a kind of Reference, whose usual text type is Descriptive, and the Narrative predominates in it because it tells interactions ordered in time.
 
 By their composition, artifacts are of two kinds:
 
 - **Simple artifact:** it is made of blocks.
-- **Composite artifact:** it gathers other artifacts and can have its own blocks. Its attributes (section 6) refer to the whole. The Documentation and the Specification are composite artifacts.
+- **Composite artifact:** it gathers other artifacts and can have its own blocks. Its attributes (section 6) refer to the whole. The knowledge assembly and the Specification are composite artifacts.
 
 ```mermaid
 classDiagram
@@ -324,7 +338,7 @@ What is learned in a conversation is written in the corresponding artifact. Only
 
 A system usually has artifacts that were not made according to the framework: requirement documents, specifications, wiki pages, diagrams or guides. They are incorporated in four steps, with the same analysis of what exists that the ImplementationSpecification uses:
 
-1. **Classification.** Each artifact is assigned to the framework type that corresponds to it. A document that mixes types is split by blocks among several types.
+1. **Classification.** Each artifact is assigned to the framework type that corresponds to it. An artifact that mixes types is split by blocks among several types.
 2. **Evaluation against the sheet.** Each block of the sheet ends up solved, solved in another format, missing or not current.
 3. **Decision.** The artifact that complies is incorporated as is, with its identifier. The one that complies in another format stays where it is, with a correspondence in the ArtifactCatalog that says where each block is, or is migrated to the framework's medium when it is worth it. The one that complies in part is incorporated with its gaps listed. The one that fits no sheet is used as a source to draft the framework's artifacts and is a signal for Method Management. The one that is not current stays as obsolete.
 4. **Authority.** A person with authority over the role confirms the declarative content that was already approved outside the framework, and can do it in bulk.
@@ -335,7 +349,7 @@ Each role incorporates the artifacts it provides. The artifact-intake skill carr
 
 ### External sources
 
-An external artifact has another owner: a policy of the organization, a regulation, the document of another system. The agent proposes treating it as external when it has another owner, even if it can be modified; the person decides. An external artifact is referenced and not incorporated:
+An external artifact has another owner: a policy of the organization, a regulation, an artifact of another system. The agent proposes treating it as external when it has another owner, even if it can be modified; the person decides. An external artifact is referenced and not incorporated:
 
 - **Registration.** It appears in the External sources block of the ArtifactCatalog, with its identifier EXT-NN, its owner, its location, the hash of its content, the date it was consulted, its verification and the own artifacts that rely on it. Each own artifact cites by identifier the external sources it uses.
 - **Use.** What it imposes is transcribed into own artifacts (a NonFunctionalRequirement, a DecisionLogic, a rule of the GoodPracticesGuide) with their origin, and what is verified is the own artifact; what it explains is cited from the blocks that rely on it. By default it is referenced; a fixed version is copied only if the source can disappear or its access is restricted, as a read-only copy with its origin.

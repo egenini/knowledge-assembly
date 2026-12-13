@@ -43,7 +43,7 @@ Each element of `types` is one of these:
 |---|---|---|
 | One file per artifact | `prefix`, `type`, `paths` (glob patterns); optional `id-in` | `{"prefix": "RF", "type": "FunctionalRequirement", "paths": ["requirements/RF-*.md"]}` |
 | Rows of a table | `prefix`, `type`, `paths`, `"rows": true`; optional `row-relation` | `{"prefix": "OS", "type": "ServiceObjectives", "paths": ["docs/service-objectives.md"], "rows": true}` |
-| A single document without identifier | `id` (fixed), `type`, `paths` | `{"id": "CHANGELOG", "type": "Changelog", "paths": ["CHANGELOG.md"]}` |
+| A single artifact without identifier | `id` (fixed), `type`, `paths` | `{"id": "CHANGELOG", "type": "Changelog", "paths": ["CHANGELOG.md"]}` |
 | Identifiers of another system | `prefix`, `type`, `"external": true` | `{"prefix": "CMP", "type": "Component", "external": true}` |
 
 - The identifier of a file is, in this order: the `id` field of its YAML header; the identifier written after the key named by `id-in` (`x-artifact-id: API-03` in OpenAPI or AsyncAPI, `// x-artifact-id: API-03` in Protocol Buffers); the identifier at the start of the file name; for a `.dmn` file, the `id` of its `decision`.
@@ -107,7 +107,7 @@ An artifact is obsolete when its status is one of `obsolete` (case-insensitive) 
 - `block`: every identifier inside a section whose heading is one of the titles, with its subsections, is a relation from the artifact to it. The titles are given per language, because the artifacts of a project are written in its language.
 - `in-types`: prefixes, fixed ids or type names where the relation is read; empty or absent means every type.
 - `target-types`: prefixes or type names the relation accepts as its target; absent means every type. A target of another type is read as a mention, with its location, and `check` warns with the type expected, also when the target does not exist.
-- `same-type`: `true` when the target must be of the same type as the source, as in a replacement. The replacements the catalog declares are not restricted: an incorporated document can be replaced by an artifact of another type.
+- `same-type`: `true` when the target must be of the same type as the source, as in a replacement. The replacements the catalog declares are not restricted: an incorporated artifact can be replaced by an artifact of another type.
 - An identifier outside the known blocks is a `mentions` relation, with the heading and the line where it appears, unless the artifact already has a typed relation to it.
 - The relations are stored in the direction they are written; the impact query walks them backwards.
 - When two configurations are merged, a relation replaces the one with the same name.

@@ -1,11 +1,11 @@
-<!-- source: README.md | source-hash: sha256:92e438fb4c0329d2f1b37cded6dde35ddfe0376425da404045bdebd0fa403654 -->
+<!-- source: README.md | source-hash: sha256:9a7b79bbc55a0c3383dcc4cb032207111e94b8bb98108d6b550795e8bab9b625 -->
 # Knowledge Assembly
 
 Permite que personas y agentes de IA trabajen sobre el mismo sistema de software con el mismo conocimiento: cada requisito, decisión, contrato, modelo y guía se escribe para que los dos puedan encontrarlo, entenderlo y actuar con él, y solo las personas toman las decisiones.
 
 ## El problema
 
-Un equipo construye un sistema con ayuda de agentes de IA. El conocimiento del sistema está disperso: una parte en documentos que nadie actualiza, otra en tickets, otra en la cabeza de las personas y otra en conversaciones viejas con un agente. Cada sesión de un agente empieza de cero; el agente supone lo que no encuentra, escribe los documentos cada vez con otra forma y a veces "decide" cosas que nadie aprobó. Las personas, por su lado, no saben qué documentos están vigentes ni qué va a romper un cambio.
+Un equipo construye un sistema con ayuda de agentes de IA. El conocimiento del sistema está disperso: una parte en documentos que nadie actualiza, otra en tickets, otra en la cabeza de las personas y otra en conversaciones viejas con un agente. Cada sesión de un agente empieza de cero; el agente supone lo que no encuentra, escribe lo que produce cada vez con otra forma y a veces "decide" cosas que nadie aprobó. Las personas, por su lado, no saben qué está vigente ni qué va a romper un cambio.
 
 ## Cómo se ve
 
@@ -17,24 +17,24 @@ Un equipo construye un sistema con ayuda de agentes de IA. El conocimiento del s
 >
 > **Agente (como QA):** Escribí los casos de prueba que verifican RF-112, uno por criterio de aceptación.
 
-Cada documento sigue una ficha que dice qué debe contener y cómo verificarlo, así que la persona o el agente que viene después encuentra la misma estructura; el requisito espera tu aceptación antes de que se construya algo sobre él.
+Cada artefacto de comunicación (un requisito, una regla, un contrato, un modelo, una guía, en el soporte que sea: un documento, una especificación formal, un diagrama) sigue una ficha que dice qué debe contener y cómo verificarlo, así que la persona o el agente que viene después encuentra la misma estructura; el requisito espera tu aceptación antes de que se construya algo sobre él.
 
 ## Qué podés hacer
 
-- **Hacer que el agente redacte y revise cada tipo de documento** como lo haría una persona, a partir de una ficha con sus bloques y criterios de aceptación: requisitos, reglas de negocio, decisiones de arquitectura, contratos de API, modelos de datos y de estados, modelos de amenazas, guías de prueba, de despliegue, de configuración y de operación, registros de incidentes, registros de cambios y más.
+- **Hacer que el agente redacte y revise cada tipo de artefacto** como lo haría una persona, a partir de una ficha con sus bloques y criterios de aceptación: requisitos, reglas de negocio, decisiones de arquitectura, contratos de API, modelos de datos y de estados, modelos de amenazas, guías de prueba, de despliegue, de configuración y de operación, registros de incidentes, registros de cambios y más.
 - **Trabajar con un agente en un rol**: Análisis, Arquitectura, Diseño, Construcción, QA, Seguridad, Gestión de configuración y cambios, Despliegue, Operación. Cada rol sabe qué vigila, cuándo interviene y qué revisa de los demás.
-- **Dejar las decisiones en manos de las personas**: un agente propone; un hook le impide llevar un documento a un estado aceptado.
-- **Comprobar, antes de aceptar un documento, que se puede actuar con él**: un agente de cada rol que lo recibe dice qué haría con él y qué le falta, y el hook avisa cuando se acepta un requisito, una regla o una decisión de arquitectura sin esa prueba.
-- **Saber qué documentos necesita un sistema**, quién provee cada uno y quién lo usa.
-- **Incorporar los documentos que ya tenés**, clasificándolos y evaluando cada uno contra su ficha.
-- **Conocer el contexto de un cambio y su impacto** antes de hacerlo, y verificar los documentos en busca de referencias rotas y partes faltantes.
+- **Dejar las decisiones en manos de las personas**: un agente propone; un hook le impide llevar un artefacto a un estado aceptado.
+- **Comprobar, antes de aceptar un artefacto, que se puede actuar con él**: un agente de cada rol que lo recibe dice qué haría con él y qué le falta, y el hook avisa cuando se acepta un requisito, una regla o una decisión de arquitectura sin esa prueba.
+- **Saber qué artefactos necesita un sistema**, quién provee cada uno y quién lo usa.
+- **Incorporar lo que ya tenés** (documentos, páginas de wiki, diagramas), clasificándolo y evaluando cada pieza contra su ficha.
+- **Conocer el contexto de un cambio y su impacto** antes de hacerlo, y verificar los artefactos en busca de referencias rotas y partes faltantes.
 - **Dejar temas y retomarlos** entre sesiones, y llevar como tareas el trabajo que queda.
 - **Mejorar el marco con el uso**: cada cambio a una ficha, un rol o una skill registra la señal que lo disparó y el efecto que debería tener, y ese efecto se comprueba después.
 
 ## Qué no hace
 
-- No impone un proceso ni una metodología: los roles y los documentos se aplican cuando el trabajo los pide.
-- No reemplaza tus herramientas: los gestores de tickets, las herramientas de modelado y las wikis pueden contener los documentos; las fichas dicen qué deben contener.
+- No impone un proceso ni una metodología: los roles y los artefactos se aplican cuando el trabajo los pide.
+- No reemplaza tus herramientas: los gestores de tickets, las herramientas de modelado y las wikis pueden contener los artefactos; las fichas dicen qué deben contener.
 - No decide: los agentes proponen y las personas aceptan.
 - Por ahora cubre el desarrollo de software; el marco en sí es general, y con él se pueden aplicar otros dominios.
 - Es una primera versión (0.1.0), probada en proyectos reales y todavía en evolución.
@@ -50,7 +50,7 @@ Cada documento sigue una ficha que dice qué debe contener y cómo verificarlo, 
    ```
 
 2. Si querés, registrar el hook de autoridad (ver Referencia).
-3. En tu proyecto, contale al agente una necesidad: *"Los clientes necesitan consultar un remito por su número."* Para los documentos que ya tenés: *"Incorporá los documentos de docs/."*
+3. En tu proyecto, contale al agente una necesidad: *"Los clientes necesitan consultar un remito por su número."* Para lo que ya tenés: *"Incorporá lo que hay en docs/."*
 
 ## Funciona con
 
@@ -58,13 +58,13 @@ Estas skills forman parte del marco y también se publican solas, porque no depe
 
 - **[question-map](https://github.com/egenini/question-map)**: lleva los temas de la conversación, para dejarlos y retomarlos sin perder lo decidido.
 - **[task-map](https://github.com/egenini/task-map)**: lleva el trabajo como tareas con su disparador, su avance y su evidencia.
-- **[artifact-index](https://github.com/egenini/artifact-index)**: responde el contexto que necesita un documento y el impacto de cambiarlo, y verifica los documentos; el marco publica la configuración de su dominio de desarrollo de software en [`domains/software-development.index.json`](../domains/software-development.index.json).
+- **[artifact-index](https://github.com/egenini/artifact-index)**: responde el contexto que necesita un artefacto y el impacto de cambiarlo, y verifica los artefactos; el marco publica la configuración de su dominio de desarrollo de software en [`domains/software-development.index.json`](../domains/software-development.index.json).
 
 ## Referencia
 
 ### Contenido
 
-- **El marco** ([knowledge-assembly.md](knowledge-assembly.md)) clasifica los artefactos según cuatro ejes: su propósito, su configuración textual, su función textual y el rol que los origina. Cada artefacto se compone de bloques; cada configuración textual prescribe técnicas, y cada artefacto privilegia soportes.
+- **El marco** ([knowledge-assembly.md](knowledge-assembly.md)) es el método para construir el ensamble de conocimiento de un sistema, el compuesto de todos sus artefactos de comunicación. Clasifica los artefactos según cuatro ejes: su propósito, su configuración textual, su función textual y el rol que los origina. Cada artefacto se compone de bloques; cada configuración textual prescribe técnicas, y cada artefacto privilegia soportes.
 - **El dominio del desarrollo de software** ([domains/software-development.md](domains/software-development.md)) aplica el marco: qué artefactos necesita un sistema de software, qué rol provee cada uno y qué roles lo requieren.
 - **Fichas de artefacto** ([artifacts/](artifacts/)): una ficha por tipo de artefacto, con sus bloques y el criterio de aceptación de cada bloque.
 - **Roles** ([roles/](roles/)): qué provee, requiere y vigila cada rol.

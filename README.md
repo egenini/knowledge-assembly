@@ -4,7 +4,7 @@ Lets people and AI agents work on the same software system with the same knowled
 
 ## The problem
 
-A team builds a system with the help of AI agents. The knowledge of the system is scattered: some of it is in documents nobody updates, some in tickets, some in people's heads and some in old conversations with an agent. Each agent session starts from nothing; the agent guesses what it does not find, writes documents each time in a different shape, and sometimes "decides" things nobody approved. People, for their part, cannot tell which documents are current, or what a change will break.
+A team builds a system with the help of AI agents. The knowledge of the system is scattered: some of it is in documents nobody updates, some in tickets, some in people's heads and some in old conversations with an agent. Each agent session starts from nothing; the agent guesses what it does not find, writes what it produces each time in a different shape, and sometimes "decides" things nobody approved. People, for their part, cannot tell what is current, or what a change will break.
 
 ## What it looks like
 
@@ -16,24 +16,24 @@ A team builds a system with the help of AI agents. The knowledge of the system i
 >
 > **Agent (as QA):** I wrote the test cases that verify RF-112, one per acceptance criterion.
 
-Each document follows a sheet that says what it must contain and how to check it, so the next person or agent finds the same structure; the requirement waits for your acceptance before anything is built on it.
+Each communication artifact (a requirement, a rule, a contract, a model, a guide, in whatever medium: a document, a formal specification, a diagram) follows a sheet that says what it must contain and how to check it, so the next person or agent finds the same structure; the requirement waits for your acceptance before anything is built on it.
 
 ## What you can do
 
-- **Have the agent write and review each kind of document** the way a person would, from a sheet with its blocks and acceptance criteria: requirements, business rules, architecture decisions, API contracts, data and state models, threat models, test guides, deployment, configuration and operations guides, incident logs, change logs and more.
+- **Have the agent write and review each kind of artifact** the way a person would, from a sheet with its blocks and acceptance criteria: requirements, business rules, architecture decisions, API contracts, data and state models, threat models, test guides, deployment, configuration and operations guides, incident logs, change logs and more.
 - **Work with an agent in a role**: Analysis, Architecture, Design, Construction, QA, Security, Configuration and change management, Deployment, Operations. Each role knows what it watches, when it steps in and what it reviews of the others.
-- **Keep decisions with people**: an agent proposes; a hook stops it from moving a document into an accepted state.
-- **Check that a document can be acted on before accepting it**: an agent of each role that receives it says what it would do with it and what it lacks, and the hook warns when a requirement, a rule or an architecture decision is accepted without that check.
-- **Know which documents a system needs**, who provides each one and who uses it.
-- **Bring in the documents you already have**, classifying them and evaluating each one against its sheet.
-- **Know the context of a change and its impact** before making it, and check the documents for broken references and missing parts.
+- **Keep decisions with people**: an agent proposes; a hook stops it from moving an artifact into an accepted state.
+- **Check that an artifact can be acted on before accepting it**: an agent of each role that receives it says what it would do with it and what it lacks, and the hook warns when a requirement, a rule or an architecture decision is accepted without that check.
+- **Know which artifacts a system needs**, who provides each one and who uses it.
+- **Bring in what you already have** (documents, wiki pages, diagrams), classifying it and evaluating each piece against its sheet.
+- **Know the context of a change and its impact** before making it, and check the artifacts for broken references and missing parts.
 - **Leave topics and resume them** across sessions, and keep the work that remains as tasks.
 - **Improve the framework from use**: each change to a sheet, a role or a skill records the signal that triggered it and the effect it should have, and that effect is checked later.
 
 ## What it does not do
 
-- It does not impose a process or a methodology: the roles and documents apply when the work calls for them.
-- It does not replace your tools: issue trackers, modeling tools and wikis can hold the documents; the sheets say what they must contain.
+- It does not impose a process or a methodology: the roles and artifacts apply when the work calls for them.
+- It does not replace your tools: issue trackers, modeling tools and wikis can hold the artifacts; the sheets say what they must contain.
 - It does not decide: agents propose and people accept.
 - It covers software development for now; the framework itself is general, and other domains can be applied with it.
 - It is a first version (0.1.0), tested on real projects and still evolving.
@@ -49,7 +49,7 @@ Each document follows a sheet that says what it must contain and how to check it
    ```
 
 2. Optionally, register the authority hook (see Reference).
-3. In your project, tell the agent about a need: *"Customers need to look up a delivery note by its number."* For documents you already have: *"Incorporate the documents in docs/."*
+3. In your project, tell the agent about a need: *"Customers need to look up a delivery note by its number."* For what you already have: *"Incorporate what is in docs/."*
 
 ## Works with
 
@@ -57,13 +57,13 @@ These skills are part of the framework and are also published on their own, beca
 
 - **[question-map](https://github.com/egenini/question-map)**: keeps the topics of the conversation, so they can be left and resumed without losing what was decided.
 - **[task-map](https://github.com/egenini/task-map)**: keeps the work as tasks with their trigger, progress and evidence.
-- **[artifact-index](https://github.com/egenini/artifact-index)**: answers the context a document needs and the impact of changing it, and checks the documents; the framework publishes the configuration of its software development domain in [`domains/software-development.index.json`](domains/software-development.index.json).
+- **[artifact-index](https://github.com/egenini/artifact-index)**: answers the context an artifact needs and the impact of changing it, and checks the artifacts; the framework publishes the configuration of its software development domain in [`domains/software-development.index.json`](domains/software-development.index.json).
 
 ## Reference
 
 ### Contents
 
-- **The framework** ([knowledge-assembly.md](knowledge-assembly.md)) classifies artifacts along four axes: their purpose, their text type, their text function and the role that originates them. Each artifact is made of blocks; each text type prescribes techniques, and each artifact favors media.
+- **The framework** ([knowledge-assembly.md](knowledge-assembly.md)) is the method to build the knowledge assembly of a system, the composite of all its communication artifacts. It classifies artifacts along four axes: their purpose, their text type, their text function and the role that originates them. Each artifact is made of blocks; each text type prescribes techniques, and each artifact favors media.
 - **The software development domain** ([domains/software-development.md](domains/software-development.md)) applies the framework: which artifacts a software system needs, which role provides each one and which roles require it.
 - **Artifact sheets** ([artifacts/](artifacts/)): one sheet per artifact type, with its blocks and the acceptance criterion of each block.
 - **Roles** ([roles/](roles/)): what each role provides, requires and watches.

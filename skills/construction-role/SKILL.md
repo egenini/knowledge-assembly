@@ -34,7 +34,7 @@ Step in when one of these happens, even if nobody asked:
 | The code is about to change an API or a SharedResource, or to consume one from another system | Tell Design and Architecture before the change: a new consumption is an integration that Architecture registers. |
 | The code copies an element from another system: a catalog, a table or a file | Tell Architecture: it is an implicit integration. |
 | A step to prepare the development environment is not written down | Write it in the DevelopmentEnvironmentGuide. |
-| A new configuration parameter appears | Document it in the ConfigurationGuide. |
+| A new configuration parameter appears | Record it in the ConfigurationGuide. |
 | An implementation is finished | Check the acceptance criteria that can be verified locally and deliver with the list of gaps. |
 
 ## Artifacts

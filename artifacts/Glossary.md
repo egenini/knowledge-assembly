@@ -15,7 +15,7 @@
 | **Obligation** | Mandatory |
 | **Scope** | System |
 | **Life cycle** | Accumulative. |
-| **Medium** | Markdown, one `glossary.md` file at the root of the project documentation, with a glossary as a table |
+| **Medium** | Markdown, one `glossary.md` file at the root of the folder that holds the project's artifacts, with a glossary as a table |
 | **Structure** | Defined by the sheet |
 | **Origin** | Written |
 

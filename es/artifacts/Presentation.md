@@ -1,4 +1,4 @@
-<!-- source: artifacts/Presentation.md | source-hash: sha256:4f7f66ae30f9bd960ede3a965e41baa3eea263fec76cb6fc91cd008a0fe178d3 -->
+<!-- source: artifacts/Presentation.md | source-hash: sha256:46d2c1eebb7f3584490e54925ca65b6215b03a18e3615f3e7dd4900fead666f8 -->
 # Presentación
 
 ## Ficha
@@ -50,7 +50,7 @@ Habla en los términos de la situación de quien lee, no en los del mecanismo. E
 | **Límites** | RequisitoFuncional (alcance) | Cada límite dice qué deja afuera el sistema, para que quien lee no lo espere. |
 | **Cómo empezar** | GuíaDeUso | Quien lo sigue llega al resultado del Ejemplo. |
 | **Combinaciones** | RequisitoFuncional | Cada combinación nombra el otro sistema y lo que gana quien usa los dos. |
-| **Referencia** | El resto de la Documentación | Cada enlace lleva a un artefacto que existe. |
+| **Referencia** | El resto del ensamble de conocimiento | Cada enlace lleva a un artefacto que existe. |
 
 ## Reglas propias
 

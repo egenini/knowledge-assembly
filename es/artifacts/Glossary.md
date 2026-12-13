@@ -1,4 +1,4 @@
-<!-- source: artifacts/Glossary.md | source-hash: sha256:258b65805590c50bfd875db3b80ce669164556a9c1758feb99f62a8df45f8fca -->
+<!-- source: artifacts/Glossary.md | source-hash: sha256:ea9a0beb4aec78255c8a25a2e8464bd633e242b7c70fe258211e61d6424dd959 -->
 # Diccionario
 
 ## Ficha
@@ -16,7 +16,7 @@
 | **Obligatoriedad** | Obligatorio |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo. |
-| **Soporte** | Markdown, un archivo `glossary.md` en la raíz de la documentación del proyecto, con un glosario en tabla |
+| **Soporte** | Markdown, un archivo `glossary.md` en la raíz de la carpeta que contiene los artefactos del proyecto, con un glosario en tabla |
 | **Estructura** | Definida por la ficha |
 | **Origen** | Redactado |
 

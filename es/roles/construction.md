@@ -1,4 +1,4 @@
-<!-- source: roles/construction.md | source-hash: sha256:c8a1d0f4e689b53afba1a9514be0755dd99b58a16b052d560647e23dd310064d -->
+<!-- source: roles/construction.md | source-hash: sha256:44a1c8d570ca1cb3eff214ab0816a20421a8eba56097d510077603a4ca2ce626 -->
 # Construcción
 
 Rol del ciclo de desarrollo descrito según la ficha [Rol](../artifacts/Role.md). El foco y los artefactos se toman de [Artefactos del desarrollo de software](../domains/software-development.md), sección 1.
@@ -29,7 +29,7 @@ La implementación.
 | El código va a cambiar una API o un RecursoCompartido, o va a consumir uno de otro sistema | Avisar a Diseño y a Arquitectura antes del cambio: un consumo nuevo es una integración que Arquitectura registra |
 | El código copia un elemento de otro sistema: un catálogo, una tabla o un archivo | Avisar a Arquitectura: es una integración implícita |
 | Un paso para preparar el entorno de desarrollo no está escrito | Escribirlo en la GuíaEntornoDesarrollo |
-| Aparece un parámetro de configuración nuevo | Documentarlo en la GuíaConfiguración |
+| Aparece un parámetro de configuración nuevo | Registrarlo en la GuíaConfiguración |
 | Se termina una implementación | Comprobar los criterios de aceptación que se verifican localmente y entregar con la lista de faltantes |
 
 ## Artefactos

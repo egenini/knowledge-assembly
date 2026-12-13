@@ -36,7 +36,7 @@ Write the headings in the language of the project. A complete example is in `ref
 
 ## Tools
 
-When the monitoring tool supports OpenSLO or its own SLO definitions, keep the objectives there; the document references them.
+When the monitoring tool supports OpenSLO or its own SLO definitions, keep the objectives there; the artifact references them.
 
 ## Special cases
 

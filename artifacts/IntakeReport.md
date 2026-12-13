@@ -60,7 +60,7 @@ The IntakeReport records an intake of existing artifacts that were not made acco
 ```markdown
 ---
 id: INT-01
-title: Existing documentation of delivery notes
+title: Existing artifacts about delivery notes
 date: 2026-12-12
 role: Analysis
 status: closed

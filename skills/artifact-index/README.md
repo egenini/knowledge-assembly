@@ -4,7 +4,7 @@ Tells you, before you change something in a project, what it depends on and what
 
 ## The problem
 
-A project accumulates documents: requirements, business rules, architecture decisions, API contracts, test guides. They refer to each other by identifiers, and nobody keeps those references in their head. When a rule changes, nobody is sure which requirements apply it, which tests verify them or which other systems consume the API. An AI agent is worse off: it starts each session knowing nothing and reads too much, or too little. Meanwhile some references point to documents that no longer exist or were replaced long ago.
+A project accumulates communication artifacts: requirements, business rules, architecture decisions, API contracts, test guides, in whatever medium (Markdown files, OpenAPI contracts, models). They refer to each other by identifiers, and nobody keeps those references in their head. When a rule changes, nobody is sure which requirements apply it, which tests verify them or which other systems consume the API. An AI agent is worse off: it starts each session knowing nothing and reads too much, or too little. Meanwhile some references point to artifacts that no longer exist or were replaced long ago.
 
 ## What it looks like
 
@@ -19,12 +19,12 @@ The agent gets this from one query, `impact LD-03`, computed from the files of t
 - **Gather what you need to work on an element**: the rules it applies, where it comes from, what it gathers, its current replacement and the constraints that reach it — also from the path of a code file.
 - **Know what a change affects**: what references the element, step by step, the loose mentions apart, and the components of other systems that consume it.
 - **Find who still uses something obsolete**, and what each one must move to.
-- **Check the documents**: references to things that do not exist or are of the wrong type, obsolete documents without a replacement, missing fields and sections, and requirements no test verifies.
+- **Check the artifacts**: references to things that do not exist or are of the wrong type, obsolete artifacts without a replacement, missing fields and sections, and requirements no test verifies.
 - **Adapt it to your project**: which folders, identifiers, statuses and relations it reads is set in a configuration file.
 
 ## What it does not do
 
-- It does not change any document: it only reads them.
+- It does not change any artifact: it only reads them.
 - It does not understand free text: it reads identifiers, header fields and the sections the configuration names.
 - It does not keep a database or run as a service: each query reads the files again.
 
@@ -50,7 +50,7 @@ The agent gets this from one query, `impact LD-03`, computed from the files of t
 ## Works with
 
 - **[Knowledge Assembly](https://github.com/egenini/knowledge-assembly)**: the framework publishes the configuration of its software development domain, so a project that follows it only names its paths. artifact-index does not depend on it.
-- **[question-map](https://github.com/egenini/question-map)**: questions are indexed like any other document, so a decision can be traced back to the conversation that produced it.
+- **[question-map](https://github.com/egenini/question-map)**: questions are indexed like any other artifact, so a decision can be traced back to the conversation that produced it.
 
 ## Reference
 
@@ -74,7 +74,7 @@ Every command takes `--json`. `check` exits with 1 only when there are errors, f
 - **Loose identifiers** in the text, as a weaker mention with its location.
 - **Contracts**: the `x-artifact-id` of OpenAPI, AsyncAPI and Protocol Buffers specifications.
 - **Code**: the folder of each component with an implementation specification.
-- **The artifact catalog**, for documents outside the repository and obsolete ones, and **the consumer registry**, for the consumers of other systems.
+- **The artifact catalog**, for artifacts outside the repository and obsolete ones, and **the consumer registry**, for the consumers of other systems.
 
 The configuration (format `artifact-index/1`) is described in [`references/configuration.md`](references/configuration.md); the instructions for the agent are in [`SKILL.md`](SKILL.md).
 
@@ -82,7 +82,7 @@ The configuration (format `artifact-index/1`) is described in [`references/confi
 
 - **Rules apart from storage.** `artifact_index.py` holds the rules and the commands; `file_store.py` reads the files. Another support gets its own store with the same methods.
 - **No database.** The index is computed on each query from the files.
-- **Read only.** The index never changes a document.
+- **Read only.** The index never changes an artifact.
 
 ### Tests
 
