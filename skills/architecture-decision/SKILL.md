@@ -3,7 +3,7 @@ name: architecture-decision
 description: Drafts, replaces and checks architecture decisions (ArchitectureDecision, architecture decision records or ADR) - one decision per file with its context, considered options, decision, rationale and consequences, according to Nygard's ADR structure. Use when a decision affects the structure of the system, its boundaries or its relation to other systems and must be recorded, proposed or replaced; when asked which architecture decisions are in force; or when validating the decision records of a project.
 compatibility: Requires Python 3.8 or later (standard library only).
 metadata:
-  version: "1.0"
+  version: "1.1"
   derived-from: artifacts/ArchitectureDecision.md
 ---
 
@@ -31,7 +31,8 @@ Whoever drafts acts in the Architecture role; the architecture-role skill says w
 4. Fill the sections in order, meeting the acceptance criteria below. Cite each source by its identifier.
 5. Apply `references/writing-rules.md`.
 6. Run `check` and fix every error; empty required sections show as warnings.
-7. Deliver it as a proposal, with the sources used. When the person accepts it, set `status: accepted`.
+7. Before the person accepts it, run the recipient check with the recipient-check skill (Architecture, Design, Construction, Security, Configuration and Change Management) and give the person its report with the proposal. The check writes `recipient-check` and `recipient-roles` in the header; the authority hook warns when it moves to `accepted` without them.
+8. Deliver it as a proposal, with the sources used and the report of the check. When the person accepts it, set `status: accepted`.
 
 ## Replace a decision
 
@@ -55,6 +56,7 @@ A decision that stops applying without a replacement becomes `deprecated`, with 
 | Rationale | `## Rationale` / `## Justificación` | Relates the decision to each force of the context. |
 | Consequences | `## Consequences` / `## Consecuencias` | Each consequence names the role it affects (Architecture, Design, Construction, Security, Configuration and Change Management); includes those that restrict, not only those that enable. |
 | Relations | `replaces`, `replaced-by`, `related` | Each relation uses the id of an existing decision (`check`). |
+| Recipient check | `recipient-check` (date), `recipient-roles` | The date of the last check, and the requiring roles that found no open lack (recipient-check skill). Written before `accepted`. |
 
 A complete example is in `references/example.md`.
 

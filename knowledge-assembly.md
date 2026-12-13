@@ -426,6 +426,18 @@ The framework follows a principle of **minimal sufficient artifacts**: an artifa
 
 Obligation applies this principle: conditional and optional artifacts exist when their condition or their value justifies it.
 
+### Recipient check
+
+The acceptance criteria of a sheet check each block on its own. The **recipient check** checks the whole artifact against the purpose that makes it exist: that each role that requires it can act on it.
+
+- **When.** When an artifact with a life cycle by states moves to the state in which it is accepted, and in the triggered review of an accumulative artifact. Like obligation, it grows with what is at stake: the application of the framework to each domain says which artifact types take it.
+- **Who.** For each requiring role of the sheet, an actor of that role who did not write the artifact. An agent receives only the artifact and the context its references give (section 7), so that it does not fill with the conversation what the artifact leaves unsaid.
+- **What it answers.** What it would do with the artifact and what it lacks to do it, each lack with its block. A concrete plan, rather than a yes or a no, shows what the recipient understood.
+- **Result.** Each lack is corrected by the providing role or becomes a question. The artifact records the date of the check and the roles that found no open lack. The check informs the acceptance and does not replace it: the person with authority sees the result and decides, and can accept with open lacks.
+- **A person as recipient.** An agent approximates a person who reads the artifact for the first time. When the recipients are only people, a person takes the check, or the record says that it was not done.
+
+A change to the artifact after the check leaves the check out of date; it is repeated before the next acceptance.
+
 ### Medium
 
 Each artifact favors one or more media, according to its text type, its techniques and its recipients. For an agent, structured and machine-readable media are favored: formal specifications, models in interchange formats and executable scripts.

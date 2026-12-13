@@ -47,6 +47,7 @@ The DecisionLogic sets which result corresponds to each combination of condition
 | **Outputs** | Section `## Outputs` | `output` columns of the table |
 | **Examples** | Section `## Examples` | Test cases of the tool |
 | **Relations** | Field `related` | `informationRequirement` |
+| **Recipient check** | Fields `recipient-check`, with the date, and `recipient-roles`, with the requiring roles that found no open lack | Extension with the fields |
 
 ## Sources and acceptance criteria
 
@@ -67,6 +68,7 @@ The DecisionLogic sets which result corresponds to each combination of condition
 - **The external source rules.** The logic of an external source is transcribed without changes and cites the version of the source; it changes when the source changes.
 - **Text with few conditions.** With one or two conditions, one sentence per rule is enough.
 - **An agent delivers the decision as proposed.** Only a person with authority over Analysis moves it to accepted, superseded or discarded.
+- **Recipient check before acceptance.** Before it moves to `accepted`, one actor of each requiring role, who did not write it, checks that it can act on it (Knowledge Assembly, section 6). The recipient-check skill runs it; the authority hook warns when an artifact moves to `accepted` without `recipient-check`.
 
 ## Example
 

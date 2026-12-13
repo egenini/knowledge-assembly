@@ -30,6 +30,7 @@ CHECK_TEXTS = {
         "check.none": "No findings.",
         "check.totals": "Errors: {errors}. Warnings: {warnings}.",
         "broken-reference": "{relation} to {target}, which does not exist",
+        "wrong-target-type": "{relation} names {target}, which is {actual}; expected {expected} (read as a mention)",
         "broken-source": "names {source} in {field}, and {source} does not exist",
         "duplicate-id": "is {first} in {first_ref} and {second} in {second_ref}",
         "no-id": "{file}: no identifier of {type} found",
@@ -64,6 +65,7 @@ CHECK_TEXTS = {
         "check.none": "Sin hallazgos.",
         "check.totals": "Errores: {errors}. Avisos: {warnings}.",
         "broken-reference": "{relation} hacia {target}, que no existe",
+        "wrong-target-type": "{relation} nombra a {target}, que es {actual}; se espera {expected} (se lee como mención)",
         "broken-source": "nombra a {source} en {field}, y {source} no existe",
         "duplicate-id": "es {first} en {first_ref} y {second} en {second_ref}",
         "no-id": "{file}: no se encontró un identificador de {type}",
@@ -96,6 +98,7 @@ ISSUE_CHECKS = {
     "issue.no_id": (WARNING, "no-id"),
     "issue.unreadable": (WARNING, "unreadable"),
     "issue.no_registry": (WARNING, "no-registry"),
+    "issue.wrong_target": (WARNING, "wrong-target-type"),
 }
 
 
@@ -157,7 +160,8 @@ class Checker:
                 continue
             severity, code = ISSUE_CHECKS[key]
             artifact_id = values.get("id", "")
-            self.add(severity, code, artifact_id, self.first_location(artifact_id) if artifact_id else None, **values)
+            where = values.get("at") or (self.first_location(artifact_id) if artifact_id else None)
+            self.add(severity, code, artifact_id, where, **{name: value for name, value in values.items() if name != "at"})
 
     def check_graph(self, texts):
         index = self.index

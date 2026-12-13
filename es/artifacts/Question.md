@@ -1,4 +1,4 @@
-<!-- source: artifacts/Question.md | source-hash: sha256:ebd1c203e13c6f0b764307ba43381875fc2922721a40b073b5845b0b2fee33eb -->
+<!-- source: artifacts/Question.md | source-hash: sha256:8511298fb476059c57c8829a760c7517b3475e2ed603f607249e05f64dda673d -->
 # Cuestión
 
 ## Ficha
@@ -37,11 +37,12 @@ La Cuestión corresponde al *issue* de IBIS (*Issue-Based Information System*, K
 | **Rol** | El rol dueño del tema, cuya autoridad acepta la decisión. | Descriptiva | Declarativa | Enunciado | Condicional: un solo rol es dueño del tema |
 | **Relaciones** | La cuestión de la que surge y las cuestiones de cuya decisión depende. | Descriptiva | Informativa | Lista de identificadores | Condicional: la cuestión surge de otra o depende de otras |
 | **Contexto** | Por qué surgió la cuestión y qué la originó. | Argumentativa | Informativa | Contexto/Explicación | Obligatorio |
-| **Estado actual** | Dónde quedó el trabajo, qué falta y qué espera de otras cuestiones. Se reescribe en cada sesión. | Descriptiva | Informativa | Enunciado breve | Obligatorio mientras la cuestión está abierta o en espera |
+| **Estado actual** | Dónde quedó el trabajo, qué falta y qué espera de otras cuestiones o, por su id, de una tarea o un artefacto. Se reescribe en cada sesión y al terminar un bloque de trabajo. | Descriptiva | Informativa | Enunciado breve | Obligatorio mientras la cuestión está abierta o en espera |
 | **Posiciones** | Las respuestas posibles, con sus argumentos a favor y en contra. | Descriptiva | Informativa | Tabla comparativa o lista de posiciones con sus argumentos | Condicional: hay más de una respuesta viable |
 | **Decisión** | La respuesta elegida y, cuando corresponde, la referencia al artefacto en que se integra. | Descriptiva | Declarativa | Enunciado | Condicional: la cuestión está propuesta o decidida |
 | **Registro** | Lo sucedido en la cuestión: aperturas, cuestiones que surgen, avances, propuestas y aceptaciones. | Narrativa | Informativa | Entradas cronológicas fechadas | Obligatorio |
-| **Pendientes** | Las tareas que quedan por hacer dentro de la cuestión, incluso después de decidida, como integrar la decisión en otro artefacto. | Instructivo | Apelativa | Lista | Opcional |
+| **Pendientes** | Las tareas que quedan por hacer dentro de la cuestión, incluso después de decidida, como integrar la decisión en otro artefacto. Cuando el proyecto lleva sus tareas en una herramienta de tareas, cada ítem es el id de su tarea, cuyo disparador es la cuestión. | Instructivo | Apelativa | Lista | Opcional |
+| **Efecto esperado** | Lo que se espera que mejore con la decisión: la señal que la disparó con su punto de partida, el cambio, el resultado esperado como una condición observable, cuándo se revisa (una fecha o un hecho) y, una vez revisado, el resultado. | Descriptivo | Declarativa | Lista de líneas rotuladas: Señal, Cambio, Se espera, Se revisa, Resultado | Condicional: la decisión cambia algo cuyo efecto hay que comprobar, como una ficha, un rol o una skill del marco |
 
 ## Correspondencia con formatos
 
@@ -57,6 +58,7 @@ La Cuestión corresponde al *issue* de IBIS (*Issue-Based Information System*, K
 | **Decisión** | Sección `## Decision` / `## Decisión` |
 | **Registro** | Sección `## Log` / `## Registro` |
 | **Pendientes** | Sección `## Pending` / `## Pendientes` |
+| **Efecto esperado** | Sección `## Expected effect` / `## Efecto esperado`, con las líneas `- Señal:`, `- Cambio:`, `- Se espera:`, `- Se revisa:` y `- Resultado:` (`Signal`, `Change`, `Expected`, `Review`, `Result`) |
 
 Los nombres de los campos y de los estados están en inglés; los títulos de sección se escriben en inglés o en castellano, según el idioma del proyecto, y la herramienta lee ambos. El contenido de cada bloque se escribe en el idioma de quien trabaja.
 
@@ -76,6 +78,7 @@ El mapa de cuestiones (`questions/MAP.md`) se genera a partir de los encabezados
 | **Decisión** | Bloque Posiciones; conversación entre los roles | Es una oración afirmativa que responde la pregunta. |
 | **Registro** | La conversación entre los roles | Cada entrada lleva su fecha y relata un hecho. |
 | **Pendientes** | Bloque Estado actual; bloque Decisión | Cada pendiente es una acción comprobable que no necesita conversarse para resolverse. |
+| **Efecto esperado** | La señal que disparó la cuestión; bloque Decisión; la observación después del cambio | El resultado esperado es una condición que alguien puede observar; Se revisa es una fecha AAAA-MM-DD o un hecho nombrable; Resultado queda vacío hasta la revisión y después dice si se cumplió, con la fecha y lo observado. |
 
 ## Reglas propias
 
@@ -88,8 +91,10 @@ El mapa de cuestiones (`questions/MAP.md`) se genera a partir de los encabezados
 - Al retomar una cuestión se cargan su contenido, el camino hasta la raíz, las decisiones de las que depende y las decisiones de los proyectos que contienen al suyo, sin la conversación que las produjo.
 - Los proyectos se anidan: un proyecto es una carpeta con `questions/`, su padre es el proyecto más cercano hacia arriba y su identidad es la ruta de claves desde el proyecto superior (`product/module-x`). Las decisiones de un proyecto rigen para los que contiene. Una cuestión depende solo de cuestiones de su proyecto o de los que lo contienen.
 - Una cuestión que pasa a otro proyecto no se mueve: se abre una cuestión nueva en el destino, que surge de ella, y la original queda descartada con el destino en su Registro.
+- Una decisión con Efecto esperado se comprueba en su revisión: el resumen de question-map lista las cuestiones decididas cuyo efecto no tiene resultado, y su chequeo avisa cuando la fecha de revisión pasó. Un efecto que no se cumplió es una señal nueva: surge una cuestión nueva de la decidida, que conserva su decisión.
 - Un pendiente que necesita conversarse para resolverse es una cuestión: se abre como cuestión que surge de la que lo tenía y sale de sus Pendientes.
-- Los Pendientes de una cuestión son pendientes de conversación y duran entre sesiones; las tareas de una sesión o de un agente pertenecen a esa sesión. Al responder por lo pendiente, cada categoría se rotula por su origen, y los pendientes de las cuestiones cerradas se muestran aparte.
+- Todo lo que queda abierto tiene exactamente un lugar: una cuestión si necesita una decisión, un pendiente si es trabajo, o descartado con el motivo en el Registro. Un hallazgo o una observación no queda solo en Posiciones, en el Registro ni en la conversación.
+- Los Pendientes de una cuestión son pendientes de conversación y duran entre sesiones; las tareas de una sesión o de un agente pertenecen a esa sesión. Al responder por lo pendiente, cada categoría se rotula por su origen, cada ítem dice si es una cuestión (con su estado) o un pendiente (con su cuestión), y se muestran los pendientes de las cuestiones activas y de las cerradas.
 
 ## Ejemplo
 

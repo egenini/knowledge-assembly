@@ -1,4 +1,4 @@
-<!-- source: question-driven-conversations.md | source-hash: sha256:7bb3513da575238792b8031dcfa57466a7038ac853e419ac08e40073ba6c422c -->
+<!-- source: question-driven-conversations.md | source-hash: sha256:2156b89b6df042aae2f19e444c2131c207f1ff6e8590356fdd8964164a25d721 -->
 # Conversaciones por cuestiones
 
 Este documento explica cómo se trabaja con cuestiones en las conversaciones entre personas y agentes: cómo se abre un tema, cómo se deja en espera para atender otro, cómo se retoma en otra sesión y cómo se distinguen los pendientes de una conversación de las tareas de una sesión. El artefacto que lo sostiene es la [Cuestión](artifacts/Question.md); la skill que lo aplica es question-map, cuya fuente está en [`skills/question-map/`](skills/question-map/SKILL.md).
@@ -86,7 +86,11 @@ Lo pendiente tiene dos orígenes, y cada respuesta dice de cuál viene lo que li
 
 - Ante una pregunta general por lo pendiente ("¿qué falta?"), la respuesta tiene dos partes rotuladas: los pendientes de conversación y el resto del trabajo.
 - Ante una pregunta por una categoría ("¿qué falta desarrollar?"), la respuesta va directo a esa categoría y además lista las cuestiones activas, señalando las que pueden afectar ese trabajo: un desarrollo puede depender de una decisión que una conversación todavía no tomó.
-- Una cuestión decidida puede conservar tareas pendientes, como integrar su decisión en un artefacto. El resumen de "¿dónde nos quedamos?" las muestra aparte, para que no queden ocultas.
+- Una cuestión decidida puede conservar tareas pendientes, como integrar su decisión en un artefacto. El resumen de "¿dónde nos quedamos?" muestra las tareas pendientes de todas las cuestiones, activas o cerradas, para que no queden ocultas.
+- Cada ítem de la respuesta dice qué es: una cuestión con su estado, o una tarea pendiente con la cuestión a la que pertenece.
+- Cuando el proyecto lleva sus tareas en una herramienta de tareas (como la skill task-map), cada pendiente de una cuestión es el id de su tarea, cuyo disparador es la cuestión; el estado de la tarea vive en la herramienta de tareas, que da también el resto del trabajo pendiente.
+- Todo lo que queda abierto tiene exactamente un lugar: una cuestión, una tarea pendiente, o descartado con su motivo. Un hallazgo o una observación no queda solo en la discusión de una cuestión, en su registro ni en la conversación.
+- Al terminar un bloque de trabajo, antes de un commit o del cierre de una sesión, el agente revisa lo pendiente, reescribe el estado actual de las cuestiones que tocó y verifica que todo lo abierto tenga su lugar; solo entonces dice que no queda nada.
 - Un pendiente que necesita conversarse para resolverse es una cuestión, no una tarea: se abre como cuestión que surge de la que lo tenía, y sale de sus pendientes.
 
 ## 6. Varios proyectos

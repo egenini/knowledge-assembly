@@ -85,7 +85,11 @@ What is pending has two origins, and each answer says which one the items it lis
 
 - Faced with a general question about what is pending ("¿qué falta?"), the answer has two labeled parts: the conversation pending items and the rest of the work.
 - Faced with a question about one category ("¿qué falta desarrollar?"), the answer goes straight to that category and also lists the active questions, pointing out the ones that can affect that work: a development can depend on a decision that a conversation has not made yet.
-- A decided question can keep pending tasks, such as integrating its decision into an artifact. The "¿dónde nos quedamos?" summary shows them separately, so that they stay visible.
+- A decided question can keep pending tasks, such as integrating its decision into an artifact. The "¿dónde nos quedamos?" summary shows the pending tasks of every question, active or closed, so that they stay visible.
+- Each item of the answer says what it is: a question with its status, or a pending task with the question it belongs to.
+- When the project keeps its tasks in a task tool (such as the task-map skill), each pending item of a question is the id of its task, whose trigger is the question; the status of the task lives in the task tool, which also gives the rest of the pending work.
+- Everything left open has exactly one place: a question, a pending task, or discarded with its reason. A finding or an observation does not stay only in the discussion of a question, in its log or in the conversation.
+- When a block of work ends, before a commit or the end of a session, the agent reviews what is pending, rewrites the current state of the questions it touched and checks that everything open has its place; only then does it say that nothing remains.
 - A pending item that needs a conversation to be resolved is a question, not a task: it is opened as a question that arises from the one that had it, and it leaves that question's pending items.
 
 ## 6. Several projects

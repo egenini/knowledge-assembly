@@ -2,7 +2,7 @@
 name: non-functional-requirement
 description: Drafts, replaces and checks non-functional requirements (NonFunctionalRequirement) - one measurable quality condition per file, classified by ISO/IEC 25010, written as a quality attribute scenario with a measure, a threshold and where it is observed, and with its origin (a request, a norm, a service agreement or a threat of the threat model). Use when a quality condition comes up (performance, availability, security, maintainability, usability), when the threat model changes and security requirements must be derived, when a requirement says 'fast' or 'secure' without a measure, or when the non-functional requirements must be validated.
 metadata:
-  version: "1.0"
+  version: "1.1"
   derived-from: artifacts/NonFunctionalRequirement.md
 ---
 
@@ -24,6 +24,7 @@ Only a person with authority over Analysis moves it to `accepted`, `superseded` 
 5. Write the scenario (source, stimulus, environment, affected part, response) and the measure (measure, threshold, where it is observed). State the condition, not how it is achieved.
 6. For a security requirement, cite the threat or control of the ThreatModel it comes from.
 7. Apply `references/writing-rules.md` and deliver it as a proposal, with the sources.
+8. Before the person accepts it, run the recipient check with the recipient-check skill (Architecture, QA, Security, Operations) and give the person its report with the proposal. The check writes `recipient-check` and `recipient-roles` in the header; the authority hook warns when it moves to `accepted` without them.
 
 ## Change an accepted requirement
 
@@ -40,6 +41,7 @@ The content of an accepted requirement is kept. A change is a new one that repla
 | Measure | `## Medida` / `## Measure` | Has a measure, a threshold and a place to observe it; QA can check it and Operations can observe it. | Yes |
 | Origin | `source`, `## Origen` / `## Origin` | Cites who asked for it, the norm or the threat, by id when there is one. | Yes |
 | Relations | `related` | Each relation uses the id of an artifact that exists. | Optional |
+| Recipient check | `recipient-check` (date), `recipient-roles` | The date of the last check; the requiring roles that found no open lack (recipient-check skill). | Before `accepted` |
 
 Write the headings in the language of the project. A complete example is in `references/example.md`.
 

@@ -41,6 +41,7 @@ Step in when one of these happens, even if nobody asked:
 | A skill or subagent is added, changed or retired | Install it as a link to its source and regenerate the skill catalog. |
 | A project has artifacts that were not made according to the framework | Agree the scope of the intake with the roles, using the artifact-intake skill, and receive what fits no sheet. |
 | A project applies the framework to a new domain | Accompany the application: its roles, its artifacts per role and their attributes. |
+| An expected effect of a question that changed the framework reaches its review (question-map lists it under Effects to check) | Observe the result and write it in the Expected effect; when it was not met, open a question that arises from the decided one. |
 | The periodic review comes due | Review the framework with the accumulated signals and propose the improvements. |
 
 ## Artifacts
@@ -58,7 +59,7 @@ When another role delivers one of these artifacts, check it against its criterio
 | Role | Its focus and artifacts match the tables of the application to the domain, and its skill and subagent are regenerated. |
 | Skill | Declares its source, matches it and complies with the Agent Skills specification. |
 | Artifact sheet proposed by another role | Follows the artifact template and the writing rules, and appears in the domain tables. |
-| Question that affects the framework | Names the sheet, role or skill that changes and the projects where the signal appeared. |
+| Question that affects the framework | Names the sheet, role or skill that changes and the projects where the signal appeared, and, when it is decided, carries its Expected effect: the signal with its starting point, the change, the observable result expected and when it is reviewed. |
 
 ## Improvement
 

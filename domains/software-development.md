@@ -24,7 +24,7 @@ The set of roles takes as reference the technical processes of ISO/IEC/IEEE 1220
 
 | Role | Requires | Provides |
 |---|---|---|
-| **Analysis** | UserGuide, DecisionLogic from external sources, ThreatModel, IncidentLog, IncidentAnalysis | FunctionalRequirement, NonFunctionalRequirement, ActivityModel, DomainModel, DecisionLogic, Glossary |
+| **Analysis** | UserGuide, DecisionLogic from external sources, ThreatModel, IncidentLog, IncidentAnalysis | FunctionalRequirement, NonFunctionalRequirement, ActivityModel, DomainModel, DecisionLogic, Glossary, Presentation |
 | **Architecture** | FunctionalRequirement, NonFunctionalRequirement, DomainModel, ThreatModel, ServiceObjectives, ArchitectureDecision, DeploymentModel, API, SharedResource, ConsumerRegistry, Glossary | ArchitectureDecision, DeploymentModel, GoodPracticesGuide, ConsumerRegistry |
 | **Design** | FunctionalRequirement, ActivityModel, DomainModel, DecisionLogic, ArchitectureDecision, ConsumerRegistry, Glossary | DomainModel, StateModel, DataModel, UIModel, API, SharedResource, SequenceModel, UserGuide, ImplementationSpecification |
 | **Construction** | StateModel, DataModel, UIModel, API, SharedResource, ConsumerRegistry, SequenceModel, ArchitectureDecision, GoodPracticesGuide, RuntimeEnvironmentGuide, ImplementationSpecification, TestExecutionGuide, DevelopmentEnvironmentGuide, Glossary | ClassModel, DevelopmentEnvironmentGuide, ConfigurationGuide |
@@ -60,6 +60,7 @@ Each concrete artifact is a type of artifact of the framework by purpose. The re
 | **SequenceModel** | Reference | *Narrative* | Informative | Sequence model. |
 | **ClassModel** | Reference | Descriptive | Informative | Construction class model. |
 | **UserGuide** | HowToGuide | Instructive | Appellative | The user guide of the system. It is based on the functional requirements and the user interface. |
+| **Presentation** | Explanation | Expository | Informative | Tells a person who does not know the system what problem it solves, how it looks in use, what they can do with it, what it does not do and how to start. It is the README of the repository. |
 | **DevelopmentEnvironmentGuide** | HowToGuide | Instructive | Appellative | One or more guides to create a development environment, local or remote. Examples: installing the IDE, working with GitLab. |
 | **RuntimeEnvironmentGuide** | HowToGuide | Instructive | Appellative | One or more guides to create a runtime environment, local or remote. Examples: installing the database, installing a piece of software. If services or other resources are used, a ConfigurationGuide complements it. |
 | **ConfigurationGuide** | HowToGuide | Instructive | Appellative | Sets the steps to carry out the configuration. |
@@ -123,6 +124,7 @@ Each artifact has its own file, in the `artifacts/` folder, that describes its b
 | **SequenceModel** | Conditional: interactions between several participants | Work unit | Integrated into the Reference when delivered. | Sequence diagram |
 | **ClassModel** | Optional | System | Accumulative. | Class diagram |
 | **UserGuide** | Conditional: the system has end users | System | Accumulative. | Text with images |
+| **Presentation** | Conditional: the system is used or adopted by people who did not build it | System | Accumulative. It is reviewed with each version that adds, changes or removes a capability. | `README.md` at the root of the repository |
 | **DevelopmentEnvironmentGuide** | Mandatory | System | Accumulative. | Step-by-step text; executable script when the procedure can be automated |
 | **RuntimeEnvironmentGuide** | Mandatory | System | Accumulative. | Step-by-step text; executable script when the procedure can be automated |
 | **ConfigurationGuide** | Conditional: the system requires configuration | System | Accumulative. | Step-by-step text; commented configuration file |
@@ -183,6 +185,10 @@ The currency attribute of the framework (section 6) is expressed in this domain 
 The ArtifactCatalog or an extension of the medium itself records the obsolescence data that a medium does not support, such as the replacement or the note. The replacement is always referenced by identifier.
 
 Published interfaces, that is, the APIs that other systems consume, are the most frequent case of obsolescence with a transition period: their consumers need time to move to the replacement, and the retirement date tells them until when they can keep using them.
+
+### Recipient check
+
+The recipient check of the framework (section 6) applies in this domain to the ArchitectureDecision, the FunctionalRequirement, the NonFunctionalRequirement and the DecisionLogic when they move to `accepted`, and to the triggered review of the accumulative artifacts. In the four types by states it is recorded in the header fields `recipient-check`, with the date, and `recipient-roles`, with the requiring roles that found no open lack; in the accumulative artifacts, its result goes with the review. The authority hook (`hooks/authority_guard.py`) warns the person when an artifact moves to `accepted` without `recipient-check`, and does not block the change. The recipient-check skill runs it with one agent of each requiring role.
 
 ---
 

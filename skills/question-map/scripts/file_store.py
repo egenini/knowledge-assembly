@@ -21,7 +21,8 @@ from question_model import SECTIONS, Question, format_id, id_number
 MAP_FILENAME = "MAP.md"
 PROJECT_FILENAME = "PROJECT.md"
 RESERVED_FILENAMES = {MAP_FILENAME, PROJECT_FILENAME}
-# Folders never searched for contained projects: dependencies, builds and caches.
+# Folders not searched for contained projects by default: dependencies, builds and caches, besides the folders
+# that start with a dot. The skip field of PROJECT.md adds names, and !name searches a folder anyway (C-051).
 SKIPPED_FOLDERS = {"node_modules", "__pycache__", "venv", "env", "bin", "obj", "target", "dist", "build", "out"}
 LOCK_FILENAME = ".create.lock"
 LOCK_WAIT_SECONDS = 10  # how long a creation waits for another one to finish
@@ -111,6 +112,30 @@ class FileStore:
         data, _ = parse_front_matter(path.read_text(encoding="utf-8"))
         return (data or {}).get("key") or None
 
+    def project_skip(self):
+        """The skip field of PROJECT.md: (names added to the skipped folders, names searched anyway)."""
+        path = self.folder / PROJECT_FILENAME
+        if not path.is_file():
+            return set(), set()
+        data, _ = parse_front_matter(path.read_text(encoding="utf-8"))
+        names = as_list((data or {}).get("skip"))
+        added = {name for name in names if not name.startswith("!")}
+        kept = {name[1:].strip() for name in names if name.startswith("!") and name[1:].strip()}
+        return added, kept
+
+    def skips(self, folder):
+        """True when the search for contained projects does not enter a folder with this name."""
+        added, kept = self.project_skip()
+        if folder in kept:
+            return False
+        return folder.startswith(".") or folder in SKIPPED_FOLDERS or folder in added
+
+    def skip_summary(self):
+        """The folders the search skips, for the project command: (skipped names, dot folders searched anyway)."""
+        added, kept = self.project_skip()
+        skipped = sorted((SKIPPED_FOLDERS | added) - kept)
+        return skipped, sorted(name for name in kept if name.startswith("."))
+
     def default_project_key(self):
         """Key used while none is declared: the name of the project folder."""
         return slugify(self._project_root().name, limit=40)
@@ -154,7 +179,7 @@ class FileStore:
             current = Path(current)
             kept = []
             for folder in sorted(folders):
-                if folder.startswith(".") or folder in SKIPPED_FOLDERS or (current == root and folder == name):
+                if self.skips(folder) or (current == root and folder == name):
                     continue
                 candidate = current / folder / name
                 if is_project_folder(candidate):

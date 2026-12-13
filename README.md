@@ -1,36 +1,81 @@
 # Knowledge Assembly
 
-A framework that classifies the artifacts that communicate knowledge about a system — requirements, models, contracts, guides, records — for two kinds of recipient: **people** and **agents**. It comes with an application to software development, with its artifact sheets, roles, Agent Skills and subagents.
+Lets people and AI agents work on the same software system with the same knowledge: each requirement, decision, contract, model and guide is written so that both can find it, understand it and act on it, and only people make the decisions.
 
-Version 0.1.0. The framework is evolving: this first public version is an approximation, tested on real projects.
+## The problem
 
-## What it is
+A team builds a system with the help of AI agents. The knowledge of the system is scattered: some of it is in documents nobody updates, some in tickets, some in people's heads and some in old conversations with an agent. Each agent session starts from nothing; the agent guesses what it does not find, writes documents each time in a different shape, and sometimes "decides" things nobody approved. People, for their part, cannot tell which documents are current, or what a change will break.
+
+## What it looks like
+
+> **You:** Customers need to look up a delivery note by its number.
+>
+> **Agent (as Analysis):** I drafted RF-112, *Look up a delivery note by its number*, as proposed: the need and who has it, the behavior, the acceptance criteria, and the visibility rule it applies, LD-04. "Delivery note" is not in the glossary yet; I proposed its definition. Do you accept the requirement?
+>
+> **You:** Yes.
+>
+> **Agent (as QA):** I wrote the test cases that verify RF-112, one per acceptance criterion.
+
+Each document follows a sheet that says what it must contain and how to check it, so the next person or agent finds the same structure; the requirement waits for your acceptance before anything is built on it.
+
+## What you can do
+
+- **Have the agent write and review each kind of document** the way a person would, from a sheet with its blocks and acceptance criteria: requirements, business rules, architecture decisions, API contracts, data and state models, threat models, test guides, deployment, configuration and operations guides, incident logs, change logs and more.
+- **Work with an agent in a role**: Analysis, Architecture, Design, Construction, QA, Security, Configuration and change management, Deployment, Operations. Each role knows what it watches, when it steps in and what it reviews of the others.
+- **Keep decisions with people**: an agent proposes; a hook stops it from moving a document into an accepted state.
+- **Check that a document can be acted on before accepting it**: an agent of each role that receives it says what it would do with it and what it lacks, and the hook warns when a requirement, a rule or an architecture decision is accepted without that check.
+- **Know which documents a system needs**, who provides each one and who uses it.
+- **Bring in the documents you already have**, classifying them and evaluating each one against its sheet.
+- **Know the context of a change and its impact** before making it, and check the documents for broken references and missing parts.
+- **Leave topics and resume them** across sessions, and keep the work that remains as tasks.
+- **Improve the framework from use**: each change to a sheet, a role or a skill records the signal that triggered it and the effect it should have, and that effect is checked later.
+
+## What it does not do
+
+- It does not impose a process or a methodology: the roles and documents apply when the work calls for them.
+- It does not replace your tools: issue trackers, modeling tools and wikis can hold the documents; the sheets say what they must contain.
+- It does not decide: agents propose and people accept.
+- It covers software development for now; the framework itself is general, and other domains can be applied with it.
+- It is a first version (0.1.0), tested on real projects and still evolving.
+
+## Getting started
+
+1. Clone the repository and install the skills and subagents into Claude Code as links to the source (Python 3.8 or later):
+
+   ```
+   git clone https://github.com/egenini/knowledge-assembly
+   cd knowledge-assembly
+   python skills/catalog.py --install
+   ```
+
+2. Optionally, register the authority hook (see Reference).
+3. In your project, tell the agent about a need: *"Customers need to look up a delivery note by its number."* For documents you already have: *"Incorporate the documents in docs/."*
+
+## Works with
+
+These skills are part of the framework and are also published on their own, because they do not depend on it:
+
+- **[question-map](https://github.com/egenini/question-map)**: keeps the topics of the conversation, so they can be left and resumed without losing what was decided.
+- **[task-map](https://github.com/egenini/task-map)**: keeps the work as tasks with their trigger, progress and evidence.
+- **[artifact-index](https://github.com/egenini/artifact-index)**: answers the context a document needs and the impact of changing it, and checks the documents; the framework publishes the configuration of its software development domain in [`domains/software-development.index.json`](domains/software-development.index.json).
+
+## Reference
+
+### Contents
 
 - **The framework** ([knowledge-assembly.md](knowledge-assembly.md)) classifies artifacts along four axes: their purpose, their text type, their text function and the role that originates them. Each artifact is made of blocks; each text type prescribes techniques, and each artifact favors media.
 - **The software development domain** ([domains/software-development.md](domains/software-development.md)) applies the framework: which artifacts a software system needs, which role provides each one and which roles require it.
-- **Artifact sheets** ([artifacts/](artifacts/)): one sheet per artifact type (FunctionalRequirement, DecisionLogic, ArchitectureDecision, API, ThreatModel, OperationsGuide…), with its blocks and the acceptance criterion of each block.
-- **Roles** ([roles/](roles/)): Analysis, Architecture, Design, Construction, QA, Security, Configuration and Change Management, Deployment, Operations and Method Management — what each one provides, requires and watches.
-- **Skills** ([skills/](skills/)): one [Agent Skill](https://agentskills.io/) per artifact and per role, derived from its sheet, so an agent drafts, updates and checks each artifact the same way a person would. The full list is in [skill-catalog.md](skill-catalog.md).
+- **Artifact sheets** ([artifacts/](artifacts/)): one sheet per artifact type, with its blocks and the acceptance criterion of each block.
+- **Roles** ([roles/](roles/)): what each role provides, requires and watches.
+- **Skills** ([skills/](skills/)): one [Agent Skill](https://agentskills.io/) per artifact and per role, derived from its sheet. The full list is in [skill-catalog.md](skill-catalog.md).
 - **Subagents** ([agents/](agents/)): one Claude Code subagent per role, which returns findings and proposals for a person to accept.
-- **Authority hook** ([hooks/](hooks/)): a Claude Code hook that keeps decisions with people — an agent proposes, and only a person moves an artifact into an accepted state.
-- **Supporting explanations**: [question-driven-conversations.md](question-driven-conversations.md) (how conversations are organized by questions so topics can be left and resumed) and [retrieval-and-composition.md](retrieval-and-composition.md) (how an agent retrieves and composes artifacts).
+- **Authority hook** ([hooks/](hooks/)): keeps decisions with people, and warns when an artifact is accepted without its recipient check; `python hooks/tests/run_cases.py` runs its cases.
+- **Supporting explanations**: [question-driven-conversations.md](question-driven-conversations.md) and [retrieval-and-composition.md](retrieval-and-composition.md).
 - **Glossary** ([glossary.md](glossary.md)): the framework's terms in English and Spanish.
 
-## Languages
+### Install details
 
-English is the source. The Spanish translation is in [es/](es/), with the same paths; each translated file records the hash of its source, and `python skills/translation_status.py check` reports which translations are outdated.
-
-## Install
-
-Clone the repository anywhere and install the skills and subagents into Claude Code as links to the source, so there is a single copy:
-
-```
-git clone https://github.com/egenini/knowledge-assembly
-cd knowledge-assembly
-python skills/catalog.py --install
-```
-
-The script links each skill into `~/.claude/skills` and each subagent into `~/.claude/agents` (a directory junction on Windows, a symbolic link elsewhere) and regenerates the catalog. Other agents that support Agent Skills read the same skill folders. Python 3.8 or later, standard library only.
+`python skills/catalog.py --install` links each skill into `~/.claude/skills` and each subagent into `~/.claude/agents` (a directory junction on Windows, a symbolic link elsewhere) and regenerates the catalog. Other agents that support Agent Skills read the same skill folders.
 
 To enforce the authority rules, register the hook in `~/.claude/settings.json`, with the path of your clone:
 
@@ -49,17 +94,13 @@ To enforce the authority rules, register the hook in `~/.claude/settings.json`, 
 }
 ```
 
-## Use
+### Languages
 
-Work with the agent as usual; the skills apply when the work calls for them: a new need becomes a functional requirement, a rule with several conditions becomes decision logic, a structural choice becomes an architecture decision, an incident gets its log and its analysis. Existing documents that were not made with the framework are incorporated with the artifact-intake skill.
+English is the source. The Spanish translation is in [es/](es/), with the same paths; each translated file records the hash of its source, and `python skills/translation_status.py check` reports which translations are outdated.
 
-## Related
+### Version and license
 
-[question-map](https://github.com/egenini/question-map) — the skill that keeps a project's question map — is part of this framework (`skills/question-map/`) and is also published on its own, because it does not depend on the framework.
-
-artifact-index — the skill that answers the context an artifact needs and the impact of changing it — is part of this framework (`skills/artifact-index/`) and does not depend on it either: the framework publishes the configuration of its software development domain in [`domains/software-development.index.json`](domains/software-development.index.json).
-
-## License
+Version 0.1.0.
 
 - Scripts (`*.py`): [MIT](LICENSE).
 - Text (the framework, sheets, roles, skills, subagents, this README): [CC BY 4.0](LICENSE-CC-BY-4.0.txt).

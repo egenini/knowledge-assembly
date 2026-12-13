@@ -36,11 +36,12 @@ The Question corresponds to the *issue* of IBIS (*Issue-Based Information System
 | **Role** | The role that owns the topic, whose authority accepts the decision. | Descriptive | Declarative | Statement | Conditional: a single role owns the topic |
 | **Relations** | The question it arises from and the questions whose decision it depends on. | Descriptive | Informative | List of identifiers | Conditional: the question arises from another or depends on others |
 | **Context** | Why the question arose and what originated it. | Argumentative | Informative | Context/Explanation | Mandatory |
-| **Current state** | Where the work was left, what is missing and what it waits for from other questions. It is rewritten in each session. | Descriptive | Informative | Brief statement | Mandatory while the question is open or waiting |
+| **Current state** | Where the work was left, what is missing and what it waits for from other questions or, by its id, from a task or an artifact. It is rewritten in each session and when a block of work ends. | Descriptive | Informative | Brief statement | Mandatory while the question is open or waiting |
 | **Positions** | The possible answers, with their arguments for and against. | Descriptive | Informative | Comparison table or list of positions with their arguments | Conditional: there is more than one viable answer |
 | **Decision** | The chosen answer and, when applicable, the reference to the artifact into which it is integrated. | Descriptive | Declarative | Statement | Conditional: the question is proposed or decided |
 | **Log** | What happened in the question: openings, questions that arise, progress, proposals and acceptances. | Narrative | Informative | Dated chronological entries | Mandatory |
-| **Pending** | The tasks that remain to be done within the question, even after it is decided, such as integrating the decision into another artifact. | Instructive | Appellative | List | Optional |
+| **Pending** | The tasks that remain to be done within the question, even after it is decided, such as integrating the decision into another artifact. When the project keeps tasks in a task tool, each item is the id of its task, whose trigger is the question. | Instructive | Appellative | List | Optional |
+| **Expected effect** | What the decision is expected to improve: the signal that triggered it with its starting point, the change, the expected result as an observable condition, when it is reviewed (a date or an event) and, once reviewed, the result. | Descriptive | Declarative | List of labeled lines: Signal, Change, Expected, Review, Result | Conditional: the decision changes something whose effect must be checked, such as a sheet, a role or a skill of the framework |
 
 ## Correspondence with formats
 
@@ -56,6 +57,7 @@ The Question corresponds to the *issue* of IBIS (*Issue-Based Information System
 | **Decision** | Section `## Decision` / `## Decisión` |
 | **Log** | Section `## Log` / `## Registro` |
 | **Pending** | Section `## Pending` / `## Pendientes` |
+| **Expected effect** | Section `## Expected effect` / `## Efecto esperado`, with the lines `- Signal:`, `- Change:`, `- Expected:`, `- Review:` and `- Result:` (`Señal`, `Cambio`, `Se espera`, `Se revisa`, `Resultado`) |
 
 The names of the fields and of the states are in English; the section titles are written in English or in Spanish, according to the language of the project, and the tool reads both. The content of each block is written in the language of whoever works.
 
@@ -75,6 +77,7 @@ The question map (`questions/MAP.md`) is generated from the headers: each questi
 | **Decision** | Positions block; conversation between the roles | It is an affirmative sentence that answers the question. |
 | **Log** | The conversation between the roles | Each entry carries its date and tells a fact. |
 | **Pending** | Current state block; Decision block | Each pending item is a verifiable action that needs no conversation to be resolved. |
+| **Expected effect** | The signal that triggered the question; Decision block; the observation after the change | The expected result is a condition someone can observe; Review is a date YYYY-MM-DD or a nameable event; Result stays empty until the review and then says whether it was met, with the date and what was observed. |
 
 ## Own rules
 
@@ -87,8 +90,10 @@ The question map (`questions/MAP.md`) is generated from the headers: each questi
 - When a question is resumed, its content, the path to the root, the decisions it depends on and the decisions of the projects that contain its own are loaded, without the conversation that produced them.
 - Projects nest: a project is a folder with `questions/`, its parent is the nearest project upward and its identity is the path of keys from the top project (`product/module-x`). The decisions of a project hold for the projects it contains. A question depends only on questions of its project or of the projects that contain it.
 - A question that passes to another project is not moved: a new question is opened in the destination, which arises from it, and the original is discarded with the destination in its Log.
+- A decision with an Expected effect is checked at its Review: the question-map overview lists the decided questions whose effect has no result, and its check warns when the review date passed. An effect that was not met is a new signal: a new question arises from the decided one, which keeps its decision.
 - A pending item that needs conversation to be resolved is a question: it is opened as a question that arises from the one that had it, and it leaves that question's Pending.
-- The Pending items of a question are conversation pending items and last across sessions; the tasks of a session or of an agent belong to that session. When answering about what is pending, each category is labeled by its origin, and the pending items of closed questions are shown separately.
+- Everything left open has exactly one place: a question if it needs a decision, a Pending item if it is work, or discarded with the reason in the Log. A finding or an observation does not stay only in Positions, in the Log or in the conversation.
+- The Pending items of a question are conversation pending items and last across sessions; the tasks of a session or of an agent belong to that session. When answering about what is pending, each category is labeled by its origin, each item says whether it is a question (with its status) or a pending item (with its question), and the pending items of active and closed questions are both shown.
 
 ## Example
 

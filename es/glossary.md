@@ -1,4 +1,4 @@
-<!-- source: glossary.md | source-hash: sha256:8ceebda7ddcc3555f7c91416c64a48e8e52a7ad0ab8873c43bc80edac36b66d5 -->
+<!-- source: glossary.md | source-hash: sha256:28a681b8a32c029fdf1fddeda6310bf233038b225c21bebd3d3150366d446484 -->
 # Diccionario
 
 Los términos de Knowledge Assembly, con su nombre en inglés. Es el Diccionario (Glossary) propio del marco: cada traducción, ficha, rol y skill usa estos términos. Los nombres en castellano surgen de la decisión de traducción registrada en la cuestión C-009 del marco.
@@ -54,6 +54,8 @@ Los términos de Knowledge Assembly, con su nombre en inglés. Es el Diccionario
 | ObjetivosServicio | Service objectives | Niveles de servicio comprometidos (SLI, SLO, SLA) con sus metas y presupuestos de error. |  | Tabla del dominio | CatálogoMonitoreo |
 | Obligatoriedad | Obligation | Si un artefacto o bloque es obligatorio, condicional u opcional. |  | Knowledge Assembly, sección 6 |  |
 | Operación | Operations | Rol responsable del funcionamiento diario del sistema, su observación y sus niveles de servicio. |  | Tabla del dominio, sección 1 |  |
+| Presentación | Presentation | Explicación que le cuenta a una persona que no conoce un sistema qué problema resuelve, cómo se ve en uso, qué puede hacer con él, qué no hace y cómo empezar; es el README del repositorio. | README (como nombre del artefacto) | Tabla del dominio | GuíaDeUso, Skill |
+| Prueba del receptor | Recipient check | Comprobación de que cada rol que requiere un artefacto puede actuar con él, hecha por un actor de ese rol que no lo redactó, antes de que el artefacto se acepte. | Revisión (sola) | Knowledge Assembly, sección 6 | Receptor, Autoridad, Suficiencia |
 | QA | QA | Rol responsable del aseguramiento de la calidad: que el sistema cumpla lo especificado. |  | Tabla del dominio, sección 1 |  |
 | Receptor | Recipient | Quien recibe un artefacto: una persona o un agente. | Audiencia | Knowledge Assembly, sección 2 | Necesidad |
 | RecursoCompartido | Shared resource | Descripción de lo que un sistema comparte con otros sin un contrato de interfaz: archivos, tablas o elementos copiados. |  | Tabla del dominio | RegistroConsumidores |

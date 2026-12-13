@@ -1,4 +1,4 @@
-<!-- source: artifacts/ArchitectureDecision.md | source-hash: sha256:64a5976c8533925e46506a443eb985fafa7c1ae47252445052dbd409f7b61987 -->
+<!-- source: artifacts/ArchitectureDecision.md | source-hash: sha256:51ef704707505571f3619b2f43b6e67f6333d15ec6687d51b2ccc92c56123f97 -->
 # DecisiónArquitectura
 
 ## Ficha
@@ -49,6 +49,7 @@ La DecisiónArquitectura registra una decisión que afecta la estructura del sis
 | **Justificación** | Sección `## Justificación` |
 | **Consecuencias** | Sección `## Consecuencias` |
 | **Relaciones** | Campos `replaces`, `replaced-by` y `related` del encabezado |
+| **Prueba del receptor** | Campos `recipient-check`, con la fecha, y `recipient-roles`, con los roles que lo requieren y no encontraron faltas abiertas |
 
 ## Fuentes y criterios de aceptación
 
@@ -69,6 +70,7 @@ La DecisiónArquitectura registra una decisión que afecta la estructura del sis
 - El contenido de una decisión aceptada se conserva. Un cambio se registra en una decisión nueva, que reemplaza a la anterior.
 - La decisión la propone cualquier actor que ejerce el rol Arquitectura, y adquiere autoridad cuando la aprueba una persona con autoridad sobre ese rol. El hook de autoridad del marco (`hooks/authority-rules.json`) pide confirmación a la persona para pasarla a `accepted`, `deprecated` o `superseded`, y se lo niega a los subagentes.
 - La skill architecture-decision crea, lista y valida las decisiones.
+- Antes de pasar a `accepted`, un actor de cada rol que lo requiere, que no lo redactó, comprueba que puede actuar con él (Knowledge Assembly, sección 6). La skill recipient-check la ejecuta; el hook de autoridad avisa cuando un artefacto pasa a `accepted` sin `recipient-check`.
 
 ## Ejemplo
 

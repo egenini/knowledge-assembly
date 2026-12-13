@@ -61,6 +61,7 @@ TEXTS = {
         "ask": "Authority change, only a person accepts it. {changes}. Confirm only if the person accepted it explicitly.",
         "restored": "A shell command cannot accept a decision, so it was undone. {changes}. The file was restored to its previous text; make the change through Edit, where the person confirms it.",
         "created": "A shell command cannot accept a decision. {changes}. The file is new and was left as it is: change it back to a proposal, and make the change through Edit, where the person confirms it.",
+        "no_recipient_check": "Without recipient check: {paths}. No requiring role has checked that it can act on it (Knowledge Assembly, section 6); the recipient-check skill runs the check.",
     },
     "es": {
         "change": "{artifact} {path}: de '{previous}' a '{new}'",
@@ -69,6 +70,7 @@ TEXTS = {
         "ask": "Cambio de autoridad, solo lo acepta una persona. {changes}. Confirmá solo si lo aceptaste explícitamente.",
         "restored": "Un comando de shell no puede aceptar una decisión, así que se deshizo. {changes}. El archivo volvió a su texto anterior; hacé el cambio con Edit, donde la persona lo confirma.",
         "created": "Un comando de shell no puede aceptar una decisión. {changes}. El archivo es nuevo y quedó como está: devolvelo a propuesta y hacé el cambio con Edit, donde la persona lo confirma.",
+        "no_recipient_check": "Sin prueba del receptor: {paths}. Ningún rol que lo requiere comprobó que puede actuar con él (Knowledge Assembly, sección 6); la skill recipient-check hace la prueba.",
     },
 }
 
@@ -118,6 +120,12 @@ def describe(changes, texts, cwd=None):
         texts["change"].format(artifact=change.artifact, path=display_path(change.path, cwd),
                                previous=change.previous_state or texts["new_file"], new=change.new_state)
         for change in changes)
+
+
+def recipient_warning(changes, texts, cwd=None):
+    """The warning for the changes into a state that calls for a recipient check the text does not record."""
+    missing = [display_path(change.path, cwd) for change in changes if change.missing_recipient_check]
+    return " " + texts["no_recipient_check"].format(paths=", ".join(missing)) if missing else ""
 
 
 def guarded_files(rules, root):
@@ -231,10 +239,12 @@ def main():
     changes = authority_changes(load_rules(args.rules), path, old_text, new_text)
     if not changes:
         return 0
+    cwd = data.get("cwd")
+    warning = recipient_warning(changes, texts, cwd)
     if data.get("agent_id"):
-        output = hook_output("deny", texts["deny"].format(changes=describe(changes, texts, data.get("cwd"))))
+        output = hook_output("deny", texts["deny"].format(changes=describe(changes, texts, cwd)) + warning)
     else:
-        output = hook_output("ask", texts["ask"].format(changes=describe(changes, texts, data.get("cwd"))))
+        output = hook_output("ask", texts["ask"].format(changes=describe(changes, texts, cwd)) + warning)
     print(json.dumps(output, ensure_ascii=False))
     return 0
 

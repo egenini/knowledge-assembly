@@ -4,7 +4,7 @@ description: Indexes the artifacts of a project (requirements, decisions, rules,
 license: MIT (scripts) and CC-BY-4.0 (text); see LICENSE and LICENSE-CC-BY-4.0.txt
 compatibility: Requires Python 3.8 or later (standard library only).
 metadata:
-  version: "0.2.1"
+  version: "0.3"
 ---
 
 # Artifact index
@@ -65,6 +65,7 @@ Use it before changing an element, and to answer "what uses this?" or "what brea
 3. Present the loose mentions apart: a mention in a text may need an update of the wording, but it is not a dependency.
 4. When the element is an interface (API or shared resource), the consumers of other systems come from the consumer registry, with the operations or resources they use. If the output says the registry is not configured, say that the consumers of other systems are unknown.
 5. Use `--depth` to limit the distance when the result is too large.
+6. When the element is obsolete, the result says so and names its current replacement: it serves to find who still uses the obsolete one, and each artifact at distance 1 is marked with the replacement it must move to. To change the replacement, ask for its impact.
 
 ### Check
 
@@ -72,7 +73,7 @@ Use it before delivering a change, after adopting the framework in a project, an
 
 1. Run `check` for the whole project, or `check ID|PATH ...` for the artifacts of a change and what they reference directly.
 2. It reports five families of findings:
-   - **graph**: typed references to identifiers that do not exist, replacements that do not exist, replacement cycles, the same identifier in two types, references and mentions of obsolete artifacts from current ones;
+   - **graph**: typed references to identifiers that do not exist, identifiers of a type the relation does not accept (read as mentions), replacements that do not exist, replacement cycles, the same identifier in two types, references and mentions of obsolete artifacts from current ones;
    - **currency**: obsolete artifacts that must name a replacement and do not, chains of replacement that reach no current artifact, invalid dates, retirement dates passed in artifacts still referenced;
    - **catalog**: artifacts that are not in the catalog, catalog locations that do not exist, a currency in the catalog that contradicts the header, obsolete rows without replacement;
    - **structure**: header fields, status values and mandatory blocks that the configuration declares for the type, and the identifier at the start of the file name;
@@ -84,7 +85,7 @@ Use it before delivering a change, after adopting the framework in a project, an
 
 ### Summary
 
-`summary` shows what the index read: artifacts by type, relations by name, every typed reference to an identifier that does not exist, and the warnings (files without an identifier, an identifier used by two types). Run it after writing or changing the configuration, and when a query does not find an artifact that exists.
+`summary` shows what the index read: artifacts by type, relations by name, every typed reference to an identifier that does not exist, the exclusions applied with the files they left out, and the warnings (files without an identifier, an identifier used by two types). Run it after writing or changing the configuration, and when a query does not find an artifact that exists: it may be inside a folder that `exclude` leaves out (see `references/configuration.md`).
 
 ## Reading the output
 

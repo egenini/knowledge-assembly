@@ -22,6 +22,15 @@ SECTIONS = {
     "decision": {"en": "Decision", "es": "Decisión"},
     "log": {"en": "Log", "es": "Registro"},
     "pending": {"en": "Pending", "es": "Pendientes"},
+    "effect": {"en": "Expected effect", "es": "Efecto esperado"},
+}
+# Lines of the Expected effect block (C-056), with their label per language.
+EFFECT_LINES = {
+    "signal": {"en": "Signal", "es": "Señal"},
+    "change": {"en": "Change", "es": "Cambio"},
+    "expected": {"en": "Expected", "es": "Se espera"},
+    "review": {"en": "Review", "es": "Se revisa"},
+    "result": {"en": "Result", "es": "Resultado"},
 }
 
 

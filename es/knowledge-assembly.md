@@ -1,4 +1,4 @@
-<!-- source: knowledge-assembly.md | source-hash: sha256:0ef63fd791c19eb131955ec0ebe2d42894017238974a7cdb6a8a829389d753b4 -->
+<!-- source: knowledge-assembly.md | source-hash: sha256:76cc3524f01386d76b8d4a663c86924859134131a602389a074b65391a7df5a1 -->
 # Knowledge Assembly
 
 Este marco clasifica los artefactos que comunican el conocimiento sobre un sistema. *Sistema* designa aquí, en sentido amplio, aquello sobre lo que tratan los artefactos: un sistema de software, un proceso de una organización o una normativa. La aplicación del marco al desarrollo de software está en [Artefactos del desarrollo de software](domains/software-development.md).
@@ -426,6 +426,18 @@ Los artefactos de alcance evento registran algo que ocurrió y conservan su cont
 El marco sigue un principio de **artefactos mínimos suficientes**: un artefacto existe cuando algún receptor lo necesita para actuar, y se mantiene mientras pueda verificarse que su contenido coincide con el sistema. Un artefacto sin verificación definida pasa a opcional, y deja de existir cuando ningún receptor lo necesita. Un artefacto que no se verifica pierde exactitud con el tiempo y engaña a quien lo lee, sobre todo a un agente. Martraire (*Living Documentation*) plantea este criterio: el conocimiento que se mantiene es el que se verifica, preferentemente de forma automática, contra el sistema.
 
 La obligatoriedad aplica este principio: los artefactos condicionales y opcionales existen cuando su condición o su valor lo justifican.
+
+### Prueba del receptor
+
+Los criterios de aceptación de una ficha comprueban cada bloque por separado. La **prueba del receptor** comprueba el artefacto entero contra el propósito que lo hace existir: que cada rol que lo requiere pueda actuar con él.
+
+- **Cuándo.** Cuando un artefacto con ciclo de vida por estados pasa al estado en que queda aceptado, y en la revisión disparada de un artefacto acumulativo. Como la obligatoriedad, crece con lo que está en juego: la aplicación del marco a cada dominio dice qué tipos de artefacto la llevan.
+- **Quién.** Por cada rol que lo requiere según la ficha, un actor de ese rol que no redactó el artefacto. Un agente recibe solo el artefacto y el contexto que dan sus referencias (sección 7), para que no complete con la conversación lo que el artefacto deja sin decir.
+- **Qué responde.** Qué haría con el artefacto y qué le falta para hacerlo, cada falta con su bloque. Un plan concreto, en lugar de un sí o un no, muestra qué entendió el receptor.
+- **Resultado.** Cada falta la corrige el rol que provee el artefacto o se convierte en una cuestión. El artefacto registra la fecha de la prueba y los roles que no encontraron faltas abiertas. La prueba informa la aceptación y no la reemplaza: la persona con autoridad ve el resultado y decide, y puede aceptar con faltas abiertas.
+- **Una persona como receptor.** Un agente aproxima a una persona que lee el artefacto por primera vez. Cuando los receptores son solo personas, la prueba la hace una persona, o el registro dice que no se hizo.
+
+Un cambio en el artefacto después de la prueba la deja desactualizada; se repite antes de la próxima aceptación.
 
 ### Soporte
 

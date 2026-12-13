@@ -15,7 +15,7 @@ Each artifact of [Software development artifacts](../domains/software-developmen
 | **Need** | The recipient's need it covers (section 2 of the framework) |
 | **Recipients** | Person, agent or both |
 | **Providing role** | The role that provides it according to the table of artifacts by role (section 1 of the application to software development) |
-| **Requiring roles** | The roles that require it according to the same table |
+| **Requiring roles** | The roles that require it according to the same table; each one takes the recipient check (section 6 of the framework) |
 | **Predominant text type** | The text type that predominates among its blocks |
 | **Predominant text function** | The text function that predominates among its blocks |
 | **Obligation** | Mandatory, conditional (with its condition) or optional |
@@ -57,6 +57,8 @@ In addition, a block can take content from other blocks of the same artifact and
 | Block | Sources | Acceptance criterion |
 |---|---|---|
 | **BlockName** | Artifacts, roles or conversations its content comes from | Condition the block meets when it is well written |
+
+Besides the acceptance criterion of each block, the whole artifact passes the recipient check of the framework (section 6) with its requiring roles, when the application to the domain says so for its type. The Correspondence with formats says where the artifact records it.
 
 ## Own rules
 

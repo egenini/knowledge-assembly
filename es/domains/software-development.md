@@ -1,4 +1,4 @@
-<!-- source: domains/software-development.md | source-hash: sha256:8c91afb95bcd8d77bc699e9918e9b6bab708c44a8849e0927c9315e793630d19 -->
+<!-- source: domains/software-development.md | source-hash: sha256:f9ec91a6778f82b1d439477d905ecc8ed42f421495d6e2d2373b57d57484dbd2 -->
 # Artefactos del desarrollo de software
 
 Este documento aplica [Knowledge Assembly](../knowledge-assembly.md) al desarrollo de software. Define los roles del ciclo de desarrollo, los artefactos concretos que proveen y requieren, sus atributos y las técnicas propias del dominio. Los conceptos de receptor, propósito, configuración textual, función textual, bloque, técnica, rol y atributos son los del marco.
@@ -25,7 +25,7 @@ El conjunto de roles toma como referencia los procesos técnicos de ISO/IEC/IEEE
 
 | Rol | Requiere | Provee |
 |---|---|---|
-| **Análisis** | GuíaDeUso, LógicaDecisión de fuentes externas, ModeloAmenazas, RegistroIncidentes, AnálisisIncidente | RequisitoFuncional, RequisitoNoFuncional, Actividades, Dominio, LógicaDecisión, Diccionario |
+| **Análisis** | GuíaDeUso, LógicaDecisión de fuentes externas, ModeloAmenazas, RegistroIncidentes, AnálisisIncidente | RequisitoFuncional, RequisitoNoFuncional, Actividades, Dominio, LógicaDecisión, Diccionario, Presentación |
 | **Arquitectura** | RequisitoFuncional, RequisitoNoFuncional, Dominio, ModeloAmenazas, ObjetivosServicio, DecisiónArquitectura, Despliegue (modelo), API, RecursoCompartido, RegistroConsumidores, Diccionario | DecisiónArquitectura, Despliegue (modelo), GuíaBuenasPrácticas, RegistroConsumidores |
 | **Diseño** | RequisitoFuncional, Actividades, Dominio, LógicaDecisión, DecisiónArquitectura, RegistroConsumidores, Diccionario | Dominio, Estado, Datos, UI, API, RecursoCompartido, Secuencia, GuíaDeUso, EspecificaciónImplementación |
 | **Construcción** | Estado, Datos, UI, API, RecursoCompartido, RegistroConsumidores, Secuencia, DecisiónArquitectura, GuíaBuenasPrácticas, GuíaEntornoEjecución, EspecificaciónImplementación, GuíaEjecuciónCasos, GuíaEntornoDesarrollo, Diccionario | Clase, GuíaEntornoDesarrollo, GuíaConfiguración |
@@ -61,6 +61,7 @@ Cada artefacto concreto es un tipo de artefacto por propósito del marco. Los re
 | **Secuencia** | GuíaReferencia | *Narrativa* | Informativa | Modelo de secuencia. |
 | **Clase** | GuíaReferencia | Descriptiva | Informativa | Modelo de clases de construcción. |
 | **GuíaDeUso** | GuíaPráctica | Instructivo | Apelativa | La guía de uso del sistema. Se basa en los requisitos funcionales y en la interfaz de usuario. |
+| **Presentación** | Explicación | Expositivo | Informativa | Le cuenta a una persona que no conoce el sistema qué problema resuelve, cómo se ve en uso, qué puede hacer con él, qué no hace y cómo empezar. Es el README del repositorio. |
 | **GuíaEntornoDesarrollo** | GuíaPráctica | Instructivo | Apelativa | Una o varias guías para generar un entorno de desarrollo, local o remoto. Ejemplos: instalación del IDE, trabajo con GitLab. |
 | **GuíaEntornoEjecución** | GuíaPráctica | Instructivo | Apelativa | Una o varias guías para generar un entorno de ejecución, local o remoto. Ejemplos: instalación de la base de datos, instalación de un software. Si se usan servicios u otros recursos, se complementa con una GuíaConfiguración. |
 | **GuíaConfiguración** | GuíaPráctica | Instructivo | Apelativa | Establece los pasos para realizar la configuración. |
@@ -124,6 +125,7 @@ Cada artefacto tiene un archivo propio, en la carpeta `artefactos/`, que describ
 | **Secuencia** | Condicional: interacciones entre varios participantes | Unidad de trabajo | Se integra a la GuíaReferencia al entregarse. | Diagrama de secuencia |
 | **Clase** | Opcional | Sistema | Acumulativo. | Diagrama de clases |
 | **GuíaDeUso** | Condicional: el sistema tiene usuarios finales | Sistema | Acumulativo. | Texto con imágenes |
+| **Presentación** | Condicional: el sistema lo usan o lo adoptan personas que no lo construyeron | Sistema | Acumulativo. Se revisa con cada versión que agrega, cambia o quita una capacidad. | `README.md` en la raíz del repositorio |
 | **GuíaEntornoDesarrollo** | Obligatorio | Sistema | Acumulativo. | Texto paso a paso; script ejecutable cuando el procedimiento es automatizable |
 | **GuíaEntornoEjecución** | Obligatorio | Sistema | Acumulativo. | Texto paso a paso; script ejecutable cuando el procedimiento es automatizable |
 | **GuíaConfiguración** | Condicional: el sistema requiere configuración | Sistema | Acumulativo. | Texto paso a paso; archivo de configuración comentado |
@@ -184,6 +186,10 @@ El atributo de vigencia del marco (sección 6) se expresa en este dominio con el
 Los datos de la obsolescencia que un soporte no admite, como el reemplazo o la nota, los registra el CatálogoArtefactos o una extensión del propio soporte. El reemplazo se referencia siempre por identificador.
 
 Las interfaces publicadas, es decir, las API que otros sistemas consumen, son el caso más frecuente de obsolescencia con período de transición: quienes las consumen necesitan tiempo para pasar al reemplazo, y la fecha de retiro les indica hasta cuándo pueden seguir usándolas.
+
+### Prueba del receptor
+
+La prueba del receptor del marco (sección 6) aplica en este dominio a la DecisiónArquitectura, el RequisitoFuncional, el RequisitoNoFuncional y la LógicaDecisión cuando pasan a `accepted`, y a la revisión disparada de los artefactos acumulativos. En los cuatro tipos por estados se registra en los campos del encabezado `recipient-check`, con la fecha, y `recipient-roles`, con los roles que lo requieren y no encontraron faltas abiertas; en los artefactos acumulativos, su resultado acompaña a la revisión. El hook de autoridad (`hooks/authority_guard.py`) le avisa a la persona cuando un artefacto pasa a `accepted` sin `recipient-check`, y no bloquea el cambio. La skill recipient-check la ejecuta con un agente de cada rol que lo requiere.
 
 ---
 

@@ -2,7 +2,7 @@
 name: decision-logic
 description: Drafts, transcribes, replaces and checks decision logic (DecisionLogic) - one decision question per file with its origin (the system itself or an external source such as a regulation, a standard or a provider agreement), inputs, a DMN decision table with its hit policy, outputs and examples. Use when a rule depends on a combination of conditions, when a requirement needs rules, when a regulation, standard or agreement must be transcribed or has changed, when rules may be incomplete or overlap, or when the decision logic must be validated.
 metadata:
-  version: "1.0"
+  version: "1.1"
   derived-from: artifacts/DecisionLogic.md
 ---
 
@@ -25,6 +25,7 @@ Only a person with authority over Analysis moves it to `accepted`, `superseded` 
 6. Check completeness and overlaps: every combination of input values has a result, and the hit policy resolves the rows that overlap. List the combinations without a result as gaps; do not fill them by guessing.
 7. Write examples that cover the edges of each condition, and check that the rules give their result.
 8. Apply `references/writing-rules.md` and deliver it as a proposal, with the sources and the gaps.
+9. Before the person accepts it, run the recipient check with the recipient-check skill (Analysis for the logic of external sources, Design, QA) and give the person its report with the proposal. The check writes `recipient-check` and `recipient-roles` in the header; the authority hook warns when it moves to `accepted` without them.
 
 ## Transcribe an external source
 
@@ -46,6 +47,7 @@ The content of an accepted decision is kept. A change is a new one that replaces
 | Outputs | `## Salidas` / `## Outputs` | Each output declares its possible values, and each rule produces one of them. | Yes |
 | Examples | `## Ejemplos` / `## Examples` | Each example gives the result the rules give, and the examples cover the edges of each condition. | When agents work with it |
 | Relations | `related` | Each relation uses the id of an artifact that exists. | Optional |
+| Recipient check | `recipient-check` (date), `recipient-roles` | The date of the last check; the requiring roles that found no open lack (recipient-check skill). | Before `accepted` |
 
 Write the headings in the language of the project. A complete example is in `references/example.md`.
 

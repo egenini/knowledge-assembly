@@ -45,6 +45,7 @@ The NonFunctionalRequirement states one quality condition the system meets: how 
 | **Measure** | Section `## Measure` |
 | **Origin** | Field `source` and section `## Origin` |
 | **Relations** | Field `related` |
+| **Recipient check** | Fields `recipient-check`, with the date, and `recipient-roles`, with the requiring roles that found no open lack |
 
 ## Sources and acceptance criteria
 
@@ -64,6 +65,7 @@ The NonFunctionalRequirement states one quality condition the system meets: how 
 - **Security requirements are derived from the ThreatModel.** Each one cites the threat or the control it comes from.
 - **Changes do not rewrite an accepted requirement.** A change is a new requirement that supersedes it; the superseded one moves to `superseded` with `replaced-by`.
 - **An agent delivers the requirement as proposed.** Only a person with authority over Analysis moves it to accepted, superseded or discarded.
+- **Recipient check before acceptance.** Before it moves to `accepted`, one actor of each requiring role, who did not write it, checks that it can act on it (Knowledge Assembly, section 6). The recipient-check skill runs it; the authority hook warns when an artifact moves to `accepted` without `recipient-check`.
 
 ## Example
 

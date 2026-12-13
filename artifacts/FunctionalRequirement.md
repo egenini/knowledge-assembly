@@ -47,6 +47,7 @@ The FunctionalRequirement states one capability the system offers: what it does,
 | **Acceptance criteria** | Section `## Acceptance criteria`, one scenario per subsection or a `gherkin` block |
 | **Scope** | Section `## Scope` |
 | **Relations** | Field `related` |
+| **Recipient check** | Fields `recipient-check`, with the date, and `recipient-roles`, with the requiring roles that found no open lack |
 
 ## Sources and acceptance criteria
 
@@ -67,6 +68,7 @@ The FunctionalRequirement states one capability the system offers: what it does,
 - **Verifiable.** A requirement without a verifiable acceptance criterion goes back to Analysis before it is designed.
 - **Changes do not rewrite an accepted requirement.** A change to an accepted requirement is a new requirement that supersedes it; the superseded one moves to `superseded` with `replaced-by`.
 - **An agent delivers the requirement as proposed.** Only a person with authority over Analysis moves it to accepted, superseded or discarded.
+- **Recipient check before acceptance.** Before it moves to `accepted`, one actor of each requiring role, who did not write it, checks that it can act on it (Knowledge Assembly, section 6). The recipient-check skill runs it; the authority hook warns when an artifact moves to `accepted` without `recipient-check`.
 
 ## Example
 

@@ -2,7 +2,7 @@
 name: functional-requirement
 description: Drafts, replaces and checks functional requirements (FunctionalRequirement) - one capability the system offers per file, with its need and origin, behavior, rules by reference to the decision logic, Given/When/Then acceptance criteria, scope and relations. Use when a new or changed need comes up (someone asks for a feature or an adjustment or says how the system should behave), when a requirement must be written, split, replaced or reviewed, when acceptance criteria are missing or not verifiable, or when the requirements of a project must be validated.
 metadata:
-  version: "1.0"
+  version: "1.1"
   derived-from: artifacts/FunctionalRequirement.md
 ---
 
@@ -24,6 +24,7 @@ Only a person with authority over Analysis moves it to `accepted`, `superseded` 
 5. Write acceptance criteria as Given/When/Then scenarios that QA can verify, covering the behavior and its error cases.
 6. Use each term with its definition in the Glossary; add the missing ones with the glossary skill.
 7. Apply `references/writing-rules.md` and deliver it as a proposal, with the sources and the unconfirmed assumptions.
+8. Before the person accepts it, run the recipient check with the recipient-check skill (Architecture, Design, QA) and give the person its report with the proposal. The check writes `recipient-check` and `recipient-roles` in the header; the authority hook warns when it moves to `accepted` without them.
 
 ## Change an accepted requirement
 
@@ -41,6 +42,7 @@ The content of an accepted requirement is kept. A change is a new one that repla
 | Acceptance criteria | `## Criterios de aceptación` / `## Acceptance criteria` | Each criterion is verifiable by QA with an observable result, and together they cover the behavior and the error cases. | Yes |
 | Scope | `## Alcance` / `## Scope` | The reader knows what the requirement does not ask for, and each assumption is confirmed or marked as unconfirmed. | When there are exclusions or assumptions |
 | Relations | `related` | Each relation uses the id of an artifact that exists. | Optional |
+| Recipient check | `recipient-check` (date), `recipient-roles` | The date of the last check; the requiring roles that found no open lack (recipient-check skill). | Before `accepted` |
 
 Write the headings in the language of the project. A complete example is in `references/example.md`.
 

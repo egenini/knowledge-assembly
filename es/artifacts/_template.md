@@ -1,4 +1,4 @@
-<!-- source: artifacts/_template.md | source-hash: sha256:f72b14b2d8146b0746e27433c5ecaa57826b224dbd356548d080e54c33a549ad -->
+<!-- source: artifacts/_template.md | source-hash: sha256:c013074ddaed6715d5ebc7d2208efd52e8722fcc77d3fa720d45c64c53f58160 -->
 # Plantilla de artefacto
 
 Cada artefacto de [Artefactos del desarrollo de software](../domains/software-development.md) tiene un archivo con esta estructura, basada en [Knowledge Assembly](../knowledge-assembly.md). El archivo describe qué contiene el artefacto, cómo se clasifica cada uno de sus bloques, de dónde sale su contenido y cómo se comprueba que está bien. Es la especificación del artefacto: guía a quien lo redacta, sea una persona o un agente, y le dice a quien lo lee qué puede esperar de él. Las reglas comunes a todos los artefactos están en [Reglas de redacción](_writing-rules.md).
@@ -16,7 +16,7 @@ Cada artefacto de [Artefactos del desarrollo de software](../domains/software-de
 | **Necesidad** | La necesidad del receptor que cubre (sección 2 del marco) |
 | **Receptores** | Persona, agente o ambos |
 | **Rol que lo provee** | El rol que lo provee según la tabla de artefactos por rol (sección 1 de la aplicación al desarrollo de software) |
-| **Roles que lo requieren** | Los roles que lo requieren según la misma tabla |
+| **Roles que lo requieren** | Los roles que lo requieren según la misma tabla; cada uno hace la prueba del receptor (sección 6 del marco) |
 | **Configuración predominante** | La configuración textual que predomina entre sus bloques |
 | **Función predominante** | La función textual que predomina entre sus bloques |
 | **Obligatoriedad** | Obligatorio, condicional (con su condición) u opcional |
@@ -58,6 +58,8 @@ Además, un bloque puede tomar contenido de otros bloques del mismo artefacto y 
 | Bloque | Fuentes | Criterio de aceptación |
 |---|---|---|
 | **NombreBloque** | Artefactos, roles o conversaciones de los que sale su contenido | Condición que cumple el bloque cuando está bien redactado |
+
+Además del criterio de aceptación de cada bloque, el artefacto entero pasa la prueba del receptor del marco (sección 6) con los roles que lo requieren, cuando la aplicación al dominio lo dice para su tipo. La Correspondencia con formatos dice dónde la registra el artefacto.
 
 ## Reglas propias
 

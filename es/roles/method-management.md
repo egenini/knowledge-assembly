@@ -1,4 +1,4 @@
-<!-- source: roles/method-management.md | source-hash: sha256:87f2f5770d9de4b37f3143e3ae056475428360c1f1448fab5896173273ad3a59 -->
+<!-- source: roles/method-management.md | source-hash: sha256:aa6f7dbe02f296b24cfda700f6e41400eabb801a399ce978f07856985e9270c7 -->
 # Gestión del método
 
 Rol de todo dominio que aplica el marco, descrito según la ficha [Rol](../artifacts/Role.md). El foco se toma de [Knowledge Assembly](../knowledge-assembly.md), sección 5, Mejora.
@@ -36,6 +36,7 @@ El marco mismo: Knowledge Assembly, su aplicación a cada dominio, las fichas de
 | Se agrega, cambia o retira una skill o un subagente | Instalarlo como enlace a su fuente y regenerar el catálogo de skills |
 | Un proyecto tiene artefactos que no se confeccionaron según el marco | Acordar con los roles el alcance de la incorporación, con la skill artifact-intake, y recibir lo que no encaja en ninguna ficha |
 | Un proyecto aplica el marco a un dominio nuevo | Acompañar la aplicación: sus roles, sus artefactos por rol y sus atributos |
+| Un efecto esperado de una cuestión que cambió el marco llega a su revisión | Observar el resultado y escribirlo en el Efecto esperado; si no se cumplió, abrir una cuestión que surge de la decidida |
 | Pasa el plazo de la revisión periódica | Revisar el marco con las señales acumuladas y proponer las mejoras |
 
 ## Artefactos
@@ -51,7 +52,7 @@ El marco mismo: Knowledge Assembly, su aplicación a cada dominio, las fichas de
 | Rol | Su foco y sus artefactos coinciden con las tablas de la aplicación al dominio, y su skill y su subagente están regenerados. |
 | Skill | Declara su fuente, coincide con ella y cumple la especificación de Agent Skills. |
 | Ficha de artefacto propuesta por otro rol | Sigue la Plantilla de artefacto y las Reglas de redacción, y figura en las tablas del dominio. |
-| Cuestión que afecta al marco | Nombra la ficha, el rol o la skill que cambia y los proyectos donde apareció la señal. |
+| Cuestión que afecta al marco | Nombra la ficha, el rol o la skill que cambia y los proyectos donde apareció la señal, y, cuando se decide, lleva su Efecto esperado: la señal con su punto de partida, el cambio, el resultado observable que se espera y cuándo se revisa. |
 
 ## Autoridad
 

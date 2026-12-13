@@ -82,10 +82,11 @@ def type_key(spec):
 
 
 MERGED_LISTS = {"types": type_key, "relations": lambda spec: spec.get("name")}
+ACCUMULATED_LISTS = {"exclude"}  # lists the extending configuration adds to instead of replacing
 
 
 def merge(base, override):
-    """Override a configuration with another one: types by prefix, relations by name, mappings by key."""
+    """Override a configuration with another one: types by prefix, relations by name, mappings by key, exclusions added."""
     result = dict(base)
     for key, value in override.items():
         if key in MERGED_LISTS and isinstance(value, list):
@@ -100,6 +101,9 @@ def merge(base, override):
                     positions[item_key] = len(merged)
                     merged.append(item)
             result[key] = merged
+        elif key in ACCUMULATED_LISTS and isinstance(value, list):
+            inherited = list(base.get(key, []))
+            result[key] = inherited + [item for item in value if item not in inherited]
         elif isinstance(value, dict) and isinstance(base.get(key), dict):
             result[key] = {**base[key], **value}
         else:

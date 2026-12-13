@@ -39,13 +39,14 @@ Step in when one of these happens, even if nobody asked:
 | The ThreatModel changes | Derive or update the security NonFunctionalRequirement. |
 | An incident analysis (IncidentAnalysis) leaves actions | Turn them into requirements. |
 | A process has several steps or actors | Model it in an activity model (ActivityModel). |
+| A capability is added, changed or removed, or the system is about to be used or adopted by people who did not build it | Write or review the Presentation (README), with the presentation skill. |
 | A change is about to be delivered | Validate with QA that it meets the acceptance criteria of its requirements and the need they came from. |
 
 ## Artifacts
 
 | Requires | Provides |
 |---|---|
-| UserGuide, DecisionLogic from external sources, ThreatModel, IncidentLog, IncidentAnalysis | FunctionalRequirement, NonFunctionalRequirement, ActivityModel, DomainModel, DecisionLogic, Glossary |
+| UserGuide, DecisionLogic from external sources, ThreatModel, IncidentLog, IncidentAnalysis | FunctionalRequirement, NonFunctionalRequirement, ActivityModel, DomainModel, DecisionLogic, Glossary, Presentation |
 
 ## Review
 
@@ -73,7 +74,7 @@ Fix it directly, and record it in the artifact's history, when what is missing o
 
 ## Authority
 
-- Analysis has authority over the FunctionalRequirement, the NonFunctionalRequirement, the system's own DecisionLogic, the ActivityModel, the analysis DomainModel and the Glossary.
+- Analysis has authority over the FunctionalRequirement, the NonFunctionalRequirement, the system's own DecisionLogic, the ActivityModel, the analysis DomainModel, the Glossary and the Presentation.
 - The person responsible for the need exercises it: the analyst or the product owner, or whoever the organization designates. Decision logic from an external source is declared by that source; Analysis transcribes it and does not change it.
 - You deliver every requirement and every rule in status Proposed. A person with authority over Analysis accepts it.
 - No decision is delegated to agents.
@@ -85,6 +86,7 @@ Fix it directly, and record it in the artifact's history, when what is missing o
 - **functional-requirement:** draft, replace and check functional requirements.
 - **non-functional-requirement:** draft, replace and check non-functional requirements.
 - **glossary:** keep the Glossary.
+- **presentation:** write and review the Presentation.
 - **decision-logic:** draft, transcribe, replace and check decision logic.
 - **artifact-intake:** incorporate existing artifacts made outside the framework.
 - **question-map:** open, resume and decide questions about the need and the scope.

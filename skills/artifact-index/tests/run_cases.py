@@ -5,9 +5,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SCRIPT = HERE.parent / "scripts/artifact_index.py"
 FIXTURE = HERE / "fixtures/ai-test"
-# The fixture extends the configuration of the software domain, published by the framework.
+# The fixture extends the configuration of the software domain. Inside the framework it is the framework's own;
+# outside it (the skill's own repository) it is the copy in fixtures/, which a case keeps equal to the framework's.
+FRAMEWORK_DOMAIN = HERE.parents[2] / "domains/software-development.index.json"
+BUNDLED_DOMAIN = HERE / "fixtures/software-development.index.json"
 DOMAIN = Path(os.environ.get("ARTIFACT_INDEX_DOMAIN")
-              or HERE.parents[2] / "domains/software-development.index.json").resolve()
+              or (FRAMEWORK_DOMAIN if FRAMEWORK_DOMAIN.is_file() else BUNDLED_DOMAIN)).resolve()
 if not DOMAIN.is_file():
     sys.exit("The domain configuration %s does not exist; set ARTIFACT_INDEX_DOMAIN to its path." % DOMAIN)
 results = []
@@ -143,6 +146,113 @@ def only_warnings(folder):
 
 code, out = run(project(only_warnings), "check")
 case("C25 RF-004 only warnings", code == 0 and "Warnings" in out and "## Errors" not in out, out)
+
+def contracts_in_excluded_folders(folder, project_exclude=True):
+    """Two more contracts: one in a test fixture folder, one in a folder that starts with a dot."""
+    contract = "openapi: 3.1.0\ninfo:\n  title: {title}\n  version: 1.0.0\n  x-artifact-id: {id}\npaths: {{}}\n"
+    for relative, artifact_id in (("tests/fixtures/sample/openapi-sample.yaml", "API-09"),
+                                  (".github/openapi-workflow.yaml", "API-08")):
+        path = folder / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(contract.format(title=artifact_id, id=artifact_id), encoding="utf-8")
+    if project_exclude:
+        config = json.loads((folder / "artifact-index.json").read_text(encoding="utf-8"))
+        config["exclude"] = ["**/tests/fixtures/**"]
+        (folder / "artifact-index.json").write_text(json.dumps(config), encoding="utf-8")
+
+
+excluded = project(contracts_in_excluded_folders)
+code, out = run(excluded, "summary", "--json")
+data = json.loads(out)
+case("C26 RF-001 exclusion of the project", "API-09" not in data["artifacts"] and "API-03" in data["artifacts"], out)
+case("C27 RF-001 exclusion of the domain, added to the one of the project",
+     "API-08" not in data["artifacts"] and "**/.*/**" in data["exclusions"]["patterns"]
+     and "**/tests/fixtures/**" in data["exclusions"]["patterns"], out)
+code, out = run(excluded, "summary")
+case("C28 RF-001 summary shows the exclusions",
+     "Files a path pattern matched and an exclusion left out: 2." in out
+     and "- tests/fixtures/sample/openapi-sample.yaml" in out and "- .github/openapi-workflow.yaml" in out, out)
+code, out = run(project(lambda folder: contracts_in_excluded_folders(folder, project_exclude=False)), "summary", "--json")
+case("C29 RF-001 without the exclusion the file is read", "API-09" in json.loads(out)["artifacts"], out)
+
+def bring_back_dot_folder(folder):
+    contracts_in_excluded_folders(folder)
+    config = json.loads((folder / "artifact-index.json").read_text(encoding="utf-8"))
+    config["exclude"].append("!.github/**")
+    (folder / "artifact-index.json").write_text(json.dumps(config), encoding="utf-8")
+
+
+code, out = run(project(bring_back_dot_folder), "summary", "--json")
+data = json.loads(out)
+case("C30 RF-001 a pattern with ! brings back an excluded folder",
+     "API-08" in data["artifacts"] and "API-09" not in data["artifacts"], out)
+
+code, out = run(base, "summary")
+case("C31 RF-001 summary names what is only in the catalog", "- (only in the catalog, without type): 1" in out and "- ?:" not in out, out)
+
+def wrong_targets(folder):
+    path = folder / "requirements/RF-112-look-up-delivery-note.md"
+    path.write_text(path.read_text(encoding="utf-8").replace("## Rules", "## Rules\n\n- As discussed in C-002."), encoding="utf-8")
+    other = folder / "requirements/RF-140-old.md"
+    other.write_text(other.read_text(encoding="utf-8").replace("status: superseded", "status: superseded\nreplaced-by: LD-04"),
+                     encoding="utf-8")
+
+
+wrong = project(wrong_targets)
+code, out = run(wrong, "context", "RF-112")
+case("C32 RF-001 a target of another type is not the typed relation",
+     "applies-rule" not in "".join(l for l in out.splitlines() if "**C-002**" in l), out)
+code, out = run(wrong, "impact", "C-002")
+case("C33 RF-001 a target of another type stays as a mention", "**RF-112**" in section(out, "Loose mentions"), out)
+code, out = run(wrong, "check")
+warnings = section(out, "Warnings")
+case("C34 RF-004 check warns about a target of another type, with the type expected",
+     "**RF-112**: applies-rule names C-002, which is Question; expected DecisionLogic (read as a mention)" in warnings
+     and "**RF-140**: replaced-by names LD-04, which is DecisionLogic; expected FunctionalRequirement" in warnings, out)
+code, out = run(wrong, "check", "--json")
+try:
+    json.loads(out)
+    parsed = True
+except ValueError:
+    parsed = False
+case("C35 RF-004 check --json works with these findings", parsed, out[:500])
+
+code, out = run(base, "impact", "LD-03")
+case("C36 RF-003 impact of an obsolete element warns and marks who must move",
+     "LD-03 is obsolete; chain of replacements up to the current one: LD-03 → LD-04. To change the replacement, ask for the impact of LD-04." in out
+     and "still references LD-03; move to LD-04" in section(out, "Distance 1")
+     and "move to" not in section(out, "Distance 2"), out)
+code, out = run(base, "impact", "RF-140")
+case("C37 RF-003 impact of an obsolete element without current replacement says so",
+     "RF-140 is obsolete and has no current replacement." in out, out)
+code, out = run(base, "impact", "LD-03", "--json")
+subject = json.loads(out)["subjects"][0]
+case("C38 RF-003 impact --json carries the obsolete state and where to move",
+     subject.get("obsolete") is True and subject.get("replacement-chain") == ["LD-04"]
+     and all(level.get("move-to") == "LD-04" for level in subject["levels"] if level["distance"] == 1), out[:800])
+
+code, out = run(base, "summary")
+case("C39 RF-001 a replacement the catalog declares may change type", "replaces names DOC-07" not in out, out)
+
+def recipient_check(folder):
+    path = folder / "requirements/RF-112-look-up-delivery-note.md"
+    path.write_text(path.read_text(encoding="utf-8").replace(
+        "status: accepted\n", "status: accepted\nrecipient-check: last week\nrecipient-roles: [Design, QA]\n", 1), encoding="utf-8")
+    path = folder / "requirements/RF-120-export-notes.md"
+    text = path.read_text(encoding="utf-8")
+    path.write_text(text.replace("\n---\n", "\nrecipient-check: 2026-12-13\n---\n", 1), encoding="utf-8")
+
+
+code, out = run(project(recipient_check), "check")
+errors = section(out, "Errors")
+case("C41 RF-004 check validates the date of the recipient check (C-054)",
+     "**RF-112**: field recipient-check has 'last week'; expected YYYY-MM-DD" in errors
+     and "RF-120" not in "".join(l for l in errors.splitlines() if "recipient-check" in l), out)
+
+if FRAMEWORK_DOMAIN.is_file():
+    same = json.loads(FRAMEWORK_DOMAIN.read_text(encoding="utf-8")) == json.loads(BUNDLED_DOMAIN.read_text(encoding="utf-8"))
+    case("C40 the copy of the domain configuration in fixtures/ equals the framework's", same,
+         "copy %s over %s" % (FRAMEWORK_DOMAIN, BUNDLED_DOMAIN))
 
 print("%d of %d cases pass" % (sum(results), len(results)))
 sys.exit(0 if all(results) else 1)

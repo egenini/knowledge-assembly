@@ -33,13 +33,14 @@ The need: what the system must solve and with which rules. It validates, with th
 | The ThreatModel changes | Derive or update the security NonFunctionalRequirements |
 | An IncidentAnalysis leaves actions | Turn them into requirements |
 | A process has several steps or actors | Model it in an ActivityModel |
+| A capability is added, changed or removed, or the system is about to be used or adopted by people who did not build it | Write or review the Presentation, with the presentation skill |
 | A change is about to be delivered | Validate with QA that it meets the acceptance criteria of its requirements and that it solves the need that gave rise to them |
 
 ## Artifacts
 
 | Requires | Provides |
 |---|---|
-| UserGuide, DecisionLogic of external sources, ThreatModel, IncidentLog, IncidentAnalysis | FunctionalRequirement, NonFunctionalRequirement, ActivityModel, DomainModel, DecisionLogic, Glossary |
+| UserGuide, DecisionLogic of external sources, ThreatModel, IncidentLog, IncidentAnalysis | FunctionalRequirement, NonFunctionalRequirement, ActivityModel, DomainModel, DecisionLogic, Glossary, Presentation |
 
 ## Review
 
@@ -53,7 +54,7 @@ The need: what the system must solve and with which rules. It validates, with th
 
 ## Authority
 
-- Analysis has authority over the FunctionalRequirement, the NonFunctionalRequirement, the system's own DecisionLogic, the ActivityModel, the analysis DomainModel and the Glossary.
+- Analysis has authority over the FunctionalRequirement, the NonFunctionalRequirement, the system's own DecisionLogic, the ActivityModel, the analysis DomainModel, the Glossary and the Presentation.
 - It is exercised by the owner of the need: the analyst or the product owner, or whoever the organization designates. The DecisionLogic of external sources is declared by the source; Analysis transcribes it and does not change it.
 - An agent that exercises Analysis delivers each requirement and each rule in the proposed state. A person with authority over Analysis accepts them.
 - No decisions are delegated to agents.
@@ -65,6 +66,7 @@ The need: what the system must solve and with which rules. It validates, with th
 - **functional-requirement:** draft, replace and validate the FunctionalRequirements.
 - **non-functional-requirement:** draft, replace and validate the NonFunctionalRequirements.
 - **glossary:** maintain the Glossary.
+- **presentation:** write and review the Presentation.
 - **decision-logic:** draft, transcribe, replace and validate the DecisionLogic.
 - **artifact-intake:** incorporate the existing artifacts that were not made according to the framework.
 - **question-map:** open, resume and decide the questions about the need and the scope.

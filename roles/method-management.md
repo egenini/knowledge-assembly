@@ -35,6 +35,7 @@ The framework itself: Knowledge Assembly, its application to each domain, the ar
 | A skill or a subagent is added, changed or retired | Install it as a link to its source and regenerate the skill catalog |
 | A project has artifacts that were not made according to the framework | Agree with the roles on the scope of the intake, with the artifact-intake skill, and receive what fits no sheet |
 | A project applies the framework to a new domain | Support the application: its roles, its artifacts by role and its attributes |
+| An expected effect of a question that changed the framework reaches its review | Observe the result and write it in the Expected effect; when it was not met, open a question that arises from the decided one |
 | The period of the periodic review ends | Review the framework with the accumulated signals and propose the improvements |
 
 ## Artifacts
@@ -50,7 +51,7 @@ The framework itself: Knowledge Assembly, its application to each domain, the ar
 | Role | Its focus and its artifacts match the tables of the application to the domain, and its skill and its subagent are regenerated. |
 | Skill | Declares its source, matches it and meets the Agent Skills specification. |
 | Artifact sheet proposed by another role | Follows the Artifact template and the Writing rules, and appears in the domain tables. |
-| Question that affects the framework | Names the sheet, the role or the skill that changes and the projects where the signal appeared. |
+| Question that affects the framework | Names the sheet, the role or the skill that changes and the projects where the signal appeared, and, when it is decided, carries its Expected effect: the signal with its starting point, the change, the observable result expected and when it is reviewed. |
 
 ## Authority
 

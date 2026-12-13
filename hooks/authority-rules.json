@@ -1,5 +1,5 @@
 {
-  "$comment": "Authority markers: changes that only a person may accept. Each rule names the artifact sheet, the files it applies to (regular expression over the path with forward slashes), the pattern whose first group is the state, and the states that carry authority. The exclude list holds regular expressions over the path of files that no rule covers, such as the example projects that tests use.",
+  "$comment": "Authority markers: changes that only a person may accept. Each rule names the artifact sheet, the files it applies to (regular expression over the path with forward slashes), the pattern whose first group is the state, and the states that carry authority. The exclude list holds regular expressions over the path of files that no rule covers, such as the example projects that tests use. A rule can also name, in recipient_check, the header field that records the recipient check (Knowledge Assembly, section 6) and the states that call for it; a change into one of those states without the field carries a warning, and is not blocked.",
   "exclude": [
     "(^|/)tests/fixtures/"
   ],
@@ -23,7 +23,13 @@
         "accepted",
         "deprecated",
         "superseded"
-      ]
+      ],
+      "recipient_check": {
+        "field": "recipient-check",
+        "states": [
+          "accepted"
+        ]
+      }
     },
     {
       "artifact": "FunctionalRequirement",
@@ -34,7 +40,13 @@
         "accepted",
         "superseded",
         "discarded"
-      ]
+      ],
+      "recipient_check": {
+        "field": "recipient-check",
+        "states": [
+          "accepted"
+        ]
+      }
     },
     {
       "artifact": "NonFunctionalRequirement",
@@ -45,7 +57,13 @@
         "accepted",
         "superseded",
         "discarded"
-      ]
+      ],
+      "recipient_check": {
+        "field": "recipient-check",
+        "states": [
+          "accepted"
+        ]
+      }
     },
     {
       "artifact": "DecisionLogic",
@@ -56,6 +74,21 @@
         "accepted",
         "superseded",
         "discarded"
+      ],
+      "recipient_check": {
+        "field": "recipient-check",
+        "states": [
+          "accepted"
+        ]
+      }
+    },
+    {
+      "artifact": "Task",
+      "sheet": "skills/task-map/SKILL.md",
+      "path": "(^|/)tasks/T-\\d+[^/]*\\.md$",
+      "pattern": "^status:[ \\t]*([A-Za-z-]+)",
+      "authority_states": [
+        "cancelled"
       ]
     }
   ]

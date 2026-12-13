@@ -48,9 +48,11 @@ The terms of Knowledge Assembly, with their Spanish name in the working version 
 | Obligation | Obligatoriedad | Whether an artifact or block is mandatory, conditional or optional. |  | Framework, section 6 |  |
 | Operations | Operación | Role that owns the daily running of the system, its observation and its service levels. |  | Domain table, section 1 |  |
 | Operations guide | GuíaOperación | How-to guide with the operations procedures, one per situation (runbook). | Runbook (as the artifact name) | Domain table | Monitoring catalog |
+| Presentation | Presentación | Explanation that tells a person who does not know a system what problem it solves, how it looks in use, what they can do with it, what it does not do and how to start; it is the README of the repository. | README (as the artifact name) | Domain table | User guide, Skill |
 | QA | QA | Role that owns quality assurance: that the system meets what was specified. |  | Domain table, section 1 |  |
 | Question | Cuestión | Record of a topic of work as an open question, with context, current state, positions and decision; questions form a graph (IBIS). | Issue, Topic | Domain table | Authority |
 | Recipient | Receptor | Who receives an artifact: a person or an agent. | Audience | Framework, section 2 | Need |
+| Recipient check | Prueba del receptor | Check that each role that requires an artifact can act on it, done by an actor of that role who did not write it, before the artifact is accepted. | Review (alone) | Framework, section 6 | Recipient, Authority, Sufficiency |
 | Record | Registro | General type that tells what happened, in order. | Log (alone) | Framework, section 2 | Changelog, Incident log |
 | Reference | GuíaReferencia | General type that describes something to look it up (Diátaxis). |  | Framework, section 2 | Specification |
 | Role | Rol | Set of concerns, situations and authority that a person or an agent exercises; also the artifact that describes it and is the source of its role skill. | Actor (as a synonym) | Framework, section 5 | Authority, Skill |

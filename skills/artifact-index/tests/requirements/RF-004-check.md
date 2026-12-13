@@ -2,7 +2,7 @@
 id: RF-004
 title: Check the artifacts of a project
 status: proposed
-source: C-032, C-039
+source: C-032, C-039, C-043
 related: [RF-001, C-040]
 ---
 
@@ -32,6 +32,7 @@ As a person or an agent about to deliver a change or adopting the framework in a
 | Invalid date; invalid status value; missing header field or mandatory block | Error |
 | Catalog location that does not exist; obsolete catalog row without replacement or with an invalid date | Error |
 | Typed reference or mention of an obsolete artifact from a current one | Warning |
+| Identifier of a type the relation does not accept (read as a mention) | Warning |
 | Chain of replacement that reaches no current artifact | Warning |
 | Artifact not in the catalog; catalog currency that contradicts the header; configured catalog that does not exist | Warning |
 | File name that does not start with the identifier; file without identifier; unreadable file | Warning |
@@ -65,6 +66,12 @@ Then it reports an error on RF-121 that names RF-999 in replaced-by and says RF-
 Given RF-112 applies LD-03, which is superseded by LD-04
 When check runs
 Then it reports a warning on RF-112 naming LD-03 and its replacement LD-04
+
+### Target of another type
+
+Given the block Rules of RF-112 names C-002, and RF-140 declares replaced-by LD-04
+When check runs
+Then it warns on RF-112 that applies-rule names C-002, a Question, where DecisionLogic is expected, and on RF-140 that replaced-by names LD-04, a DecisionLogic, where FunctionalRequirement is expected
 
 ### Requirement without case
 

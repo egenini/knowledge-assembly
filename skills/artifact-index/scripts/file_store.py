@@ -15,10 +15,10 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from index_model import MENTIONS, Artifact, Location, Relation, id_pattern, titles
+from index_model import MENTIONS, Artifact, Location, Relation, id_pattern, prefix_of, titles
 
-# Folders never searched: version control, dependencies, builds and caches.
-SKIPPED_FOLDERS = {".git", "node_modules", "__pycache__", ".venv", "venv", "env", "bin", "obj", "target", "dist", "build", "out"}
+# The only folder never searched; every other exclusion is in the "exclude" list of the configuration.
+SKIPPED_FOLDERS = {".git"}
 FRONT_MATTER = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)", re.S)
 HEADING = re.compile(r"^(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$")
 FENCE = re.compile(r"^\s*(```|~~~)")
@@ -32,6 +32,32 @@ MARKDOWN_SUFFIXES = {".md", ".markdown"}
 DEFAULT_COMPONENT_TYPE = "ImplementationSpecification"
 DEFAULT_COMPONENT_RELATION = "gathers"
 DEFAULT_REPLACEMENT = "replaces"
+
+
+def glob_regex(pattern):
+    """Regular expression for a glob over a path relative to the root: ** crosses folders, * and ? do not."""
+    pattern = pattern.replace("\\", "/").lstrip("/")
+    out, i = [], 0
+    while i < len(pattern):
+        if pattern.startswith("**/", i):
+            out.append("(?:.*/)?")
+            i += 3
+        elif pattern.startswith("/**", i) and i + 3 == len(pattern):
+            out.append("(?:/.*)?")
+            i += 3
+        elif pattern.startswith("**", i):
+            out.append(".*")
+            i += 2
+        elif pattern[i] == "*":
+            out.append("[^/]*")
+            i += 1
+        elif pattern[i] == "?":
+            out.append("[^/]")
+            i += 1
+        else:
+            out.append(re.escape(pattern[i]))
+            i += 1
+    return re.compile("".join(out) + r"\Z")
 
 
 def unquote(value):
@@ -129,8 +155,13 @@ class FileStore:
         self.pattern = id_pattern(prefixes) if prefixes else None
         self.status_field = (config.get("status") or {}).get("field", "status")
         self.relations = config.get("relations", [])
+        self._target_rules = self._target_rules_of(self.relations)
         self.mentions = config.get("mentions", True)
         self.replacement = config.get("replacement", DEFAULT_REPLACEMENT)
+        patterns = config.get("exclude", [])
+        self.exclude = [(pattern, glob_regex(pattern)) for pattern in patterns if not pattern.startswith("!")]
+        self.include = [(pattern, glob_regex(pattern[1:])) for pattern in patterns if pattern.startswith("!")]
+        self._excluded = set()  # files a path pattern matched and an exclusion left out
         self._artifacts, self._relations, self._issues = {}, [], []
         self._targets = defaultdict(set)  # source -> targets of its typed relations
         self._component_folders = {}  # folder relative to the root -> id of its implementation specification
@@ -150,10 +181,20 @@ class FileStore:
     def _glob(self, pattern):
         found = []
         for path in sorted(self.root.glob(pattern)):
-            parts = path.relative_to(self.root).parts[:-1]
-            if path.is_file() and not SKIPPED_FOLDERS.intersection(parts) and not any(part.startswith(".") for part in parts):
-                found.append(path)
+            relative = path.relative_to(self.root)
+            if not path.is_file() or SKIPPED_FOLDERS.intersection(relative.parts[:-1]):
+                continue
+            if (any(regex.match(relative.as_posix()) for _, regex in self.exclude)
+                    and not any(regex.match(relative.as_posix()) for _, regex in self.include)):
+                self._excluded.add(relative.as_posix())
+                continue
+            found.append(path)
         return found
+
+    def exclusions(self):
+        """The exclusion patterns (the fixed folders first) and the files they left out."""
+        return {"patterns": sorted(SKIPPED_FOLDERS) + [pattern for pattern, _ in self.exclude + self.include],
+                "excluded": sorted(self._excluded)}
 
     def _read(self, path):
         try:
@@ -192,9 +233,45 @@ class FileStore:
         existing.content = existing.content or artifact.content
         return existing
 
-    def _relate(self, source, target, name, location):
+    def _target_rules_of(self, relations):
+        """For each relation that restricts its target: (allowed prefixes or None, whether it must be the same type)."""
+        prefix_by_type = {spec.get("type"): spec.get("prefix") for spec in self.types if spec.get("prefix")}
+        rules = {}
+        for spec in relations:
+            allowed = spec.get("target-types")
+            if allowed is None and not spec.get("same-type"):
+                continue
+            prefixes = {prefix_by_type.get(value, value) for value in allowed} if allowed is not None else None
+            rules[spec["name"]] = (prefixes, bool(spec.get("same-type")))
+        return rules
+
+    def _type_name(self, prefix):
+        return next((spec.get("type") for spec in self.types if spec.get("prefix") == prefix), prefix or "?")
+
+    def _relate(self, source, target, name, location, written_as=None, typed_check=True):
+        """Add a relation; written_as is (artifact, field) when it was written as the inverse field of the target.
+
+        typed_check is False for the replacements the catalog declares: an incorporated document can be
+        replaced by an artifact of the framework, of another type.
+        """
         if source == target:
             return
+        rule = self._target_rules.get(name) if typed_check else None
+        if rule:
+            prefixes, same_type = rule
+            target_prefix = prefix_of(target)
+            expected = {prefix_of(source)} if same_type else prefixes
+            if target_prefix not in expected:
+                # A target of another type is not that relation: it stays as a mention, and check warns,
+                # naming the artifact and the field where it is written.
+                writer, label, other = (written_as[0], written_as[1], source) if written_as else (source, name, target)
+                wanted = {prefix_of(writer)} if same_type else expected
+                self._issues.append(("issue.wrong_target", {
+                    "id": writer, "relation": label, "target": other, "actual": self._type_name(prefix_of(other)),
+                    "expected": ", ".join(sorted(self._type_name(prefix) for prefix in wanted)), "at": location}))
+                if self.mentions:
+                    self._relations.append(Relation(source, target, MENTIONS, location))
+                return
         self._relations.append(Relation(source, target, name, location))
         if name != MENTIONS:
             self._targets[source].add(target)
@@ -204,6 +281,7 @@ class FileStore:
         self._artifacts, self._relations, self._issues = {}, [], []
         self._targets = defaultdict(set)
         self._component_folders = {}
+        self._excluded = set()
         self._catalog = {"configured": False, "found": False, "ref": "", "entries": [], "obsolete": []}
         for spec in self.types:
             if spec.get("external"):
@@ -333,7 +411,8 @@ class FileStore:
                     continue
                 for target in self._ids(" ".join(flatten(data[field_name]))):
                     origin, destination = (target, source) if inverse else (source, target)
-                    self._relate(origin, destination, spec["name"], Location(relative, field_name))
+                    self._relate(origin, destination, spec["name"], Location(relative, field_name),
+                                 written_as=(source, field_name) if inverse else None)
 
     def _body_relations(self, source, keys, body, first_line, relative, default_relation=None):
         """Typed relations from the blocks of known meaning; the other identifiers are mentions."""
@@ -462,7 +541,7 @@ class FileStore:
                 artifact = self._artifacts[artifact_id]
                 artifact.obsolete_in_catalog = True
                 for replacement in self._ids(cell("replacement")):
-                    self._relate(replacement, artifact_id, self.replacement, location)
+                    self._relate(replacement, artifact_id, self.replacement, location, typed_check=False)
 
     # Queries the rules ask the store
 

@@ -2,7 +2,7 @@
 id: RF-003
 title: Show the impact of changing an element
 status: proposed
-source: C-032, C-038
+source: C-032, C-038, C-044
 related: [RF-001]
 ---
 
@@ -19,6 +19,7 @@ As a person or an agent about to change an artifact, an API or a shared resource
 3. An obsolete artifact that references the element is left out.
 4. When the element is an API or a shared resource and the consumer registry is configured, it lists the components of other systems that consume it, with the operations or resources they use; when the registry is not configured, it says the consumers of other systems are unknown.
 5. A cycle of relations ends the walk at the artifacts already visited.
+6. When the element is obsolete, the answer starts by saying so, with its chain of replacements up to the current one (or that it has none) and the suggestion to ask for the impact of the current one to change it; the walk is the same, and each artifact at distance 1 is marked with the replacement it must move to.
 
 ## Acceptance criteria
 
@@ -52,7 +53,18 @@ Given RF-112 is referenced at distance 1 by RNF-007, DA-12, GEC-05, C-001 and se
 When impact RF-112 --depth 1 runs
 Then no distance 2 appears
 
+### Obsolete element
+
+Given LD-03 is superseded by LD-04 and RF-112 applies LD-03
+When impact LD-03 runs
+Then the answer says LD-03 is obsolete with the chain LD-03 → LD-04, and RF-112 is marked "still references LD-03; move to LD-04"
+
+### Obsolete element without current replacement
+
+Given RF-140 is superseded and names no replacement
+When impact RF-140 runs
+Then the answer says RF-140 is obsolete and has no current replacement
+
 ## Scope
 
-- Open: what the answer says when the element itself is obsolete. Today it walks it as any other, without pointing to its replacement (finding of C-041).
 - Open: the walk follows related in both kinds of artifact, so a change of a rule reaches the architecture decisions related to the requirements that apply it. It is to be seen on a real project whether that is signal or noise.

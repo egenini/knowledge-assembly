@@ -8,6 +8,7 @@ Format `artifact-index/1`. The configuration is a JSON file. Its format is a con
 |---|---|
 | `format` | `artifact-index/1`. Mandatory. |
 | `extends` | Path of another configuration that this one extends, relative to this file. Optional. |
+| `exclude` | Glob patterns, relative to the project root, of files the index does not read. Optional. |
 | `types` | The types of artifact, each with its prefix and where its artifacts are. |
 | `status` | The header field that carries the status and the values that make an artifact obsolete. |
 | `replacement` | Name of the relation that says that an artifact replaces another one (new → old). Default `replaces`. |
@@ -19,7 +20,20 @@ Format `artifact-index/1`. The configuration is a JSON file. Its format is a con
 | `coverage` | Which types the check command expects to be verified, with which statuses and through which relations. |
 | `registry` | Folder of the consumer registry and the component identifier of this project. |
 
-Every path inside `types`, `catalog` and `registry` is relative to the project root.
+Every path inside `types`, `exclude`, `catalog` and `registry` is relative to the project root.
+
+## Exclusions
+
+The index never reads the `.git` folder. Every other exclusion is declared in `exclude`: a file that a pattern of `paths` finds and that matches a pattern of `exclude` is left out, unless a pattern that starts with `!` brings it back. In the patterns, `**` crosses folders and `*` and `?` do not, as in `paths`.
+
+```json
+"exclude": ["**/.*/**", "**/node_modules/**", "**/tests/fixtures/**", "vendor/**"]
+```
+
+- `**/.*/**` leaves out every folder whose name starts with a dot (`.github`, `.vscode`).
+- A pattern that starts with `!` brings back the files it matches, even when another pattern excludes them. A project uses it to read a folder that the configuration it extends excludes, for example `"!.docs/**"` to keep artifacts in `.docs`.
+- A catalog entry that locates an artifact inside an excluded folder is kept, with the location the catalog gives: the catalog registers it on purpose.
+- `summary` lists the patterns applied and the files they left out, so that an exclusion too wide shows.
 
 ## Types
 
@@ -83,8 +97,8 @@ An artifact is obsolete when its status is one of `obsolete` (case-insensitive) 
 ## Relations
 
 ```json
-{ "name": "replaces", "field": "replaces", "inverse-field": "replaced-by" }
-{ "name": "applies-rule", "block": { "en": "Rules", "es": "Reglas" }, "in-types": ["RF"] }
+{ "name": "replaces", "field": "replaces", "inverse-field": "replaced-by", "same-type": true }
+{ "name": "applies-rule", "block": { "en": "Rules", "es": "Reglas" }, "in-types": ["RF"], "target-types": ["LD"] }
 { "name": "verifies", "field": "covers", "block": { "en": "Coverage", "es": "Cobertura" }, "in-types": ["GEC"] }
 ```
 
@@ -92,6 +106,8 @@ An artifact is obsolete when its status is one of `obsolete` (case-insensitive) 
 - `inverse-field`: every identifier in that header field is a relation from it to the artifact.
 - `block`: every identifier inside a section whose heading is one of the titles, with its subsections, is a relation from the artifact to it. The titles are given per language, because the artifacts of a project are written in its language.
 - `in-types`: prefixes, fixed ids or type names where the relation is read; empty or absent means every type.
+- `target-types`: prefixes or type names the relation accepts as its target; absent means every type. A target of another type is read as a mention, with its location, and `check` warns with the type expected, also when the target does not exist.
+- `same-type`: `true` when the target must be of the same type as the source, as in a replacement. The replacements the catalog declares are not restricted: an incorporated document can be replaced by an artifact of another type.
 - An identifier outside the known blocks is a `mentions` relation, with the heading and the line where it appears, unless the artifact already has a typed relation to it.
 - The relations are stored in the direction they are written; the impact query walks them backwards.
 - When two configurations are merged, a relation replaces the one with the same name.
@@ -140,4 +156,4 @@ The check command warns about each current artifact of those types (prefixes or 
 
 ## Merging
 
-A configuration with `extends` starts from the one it names and overrides it: the elements of `types` replace the ones with the same prefix (or fixed id), the elements of `relations` replace the ones with the same name, the mappings (`status`, `code`, `catalog`, `registry`, `coverage`) are merged by key, and the rest is replaced.
+A configuration with `extends` starts from the one it names and overrides it: the elements of `types` replace the ones with the same prefix (or fixed id), the elements of `relations` replace the ones with the same name, the mappings (`status`, `code`, `catalog`, `registry`, `coverage`) are merged by key, the patterns of `exclude` are added to the ones inherited, and the rest is replaced.

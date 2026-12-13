@@ -1,4 +1,4 @@
-<!-- source: roles/analysis.md | source-hash: sha256:b3f2007c981e6970716dcdf8898de21f36c351772178437b31f96bd3fb83cf3e -->
+<!-- source: roles/Analysis.md | source-hash: sha256:ba88f0bf3f01be4d13bcdd79a46521ae29735c3614def7c72d2ebb8438a2efbc -->
 # Análisis
 
 Rol del ciclo de desarrollo descrito según la ficha [Rol](../artifacts/Role.md). El foco y los artefactos se toman de [Artefactos del desarrollo de software](../domains/software-development.md), sección 1.
@@ -34,13 +34,14 @@ La necesidad: qué debe resolver el sistema y con qué reglas. Valida, con apoyo
 | Cambia el ModeloAmenazas | Derivar o actualizar los RequisitoNoFuncional de seguridad |
 | Un AnálisisIncidente deja acciones | Convertirlas en requisitos |
 | Un proceso tiene varios pasos o actores | Modelarlo en Actividades |
+| Se agrega, cambia o quita una capacidad, o el sistema va a ser usado o adoptado por personas que no lo construyeron | Redactar o revisar la Presentación, con la skill presentation |
 | Se va a entregar un cambio | Validar con QA que cumple los criterios de aceptación de sus requisitos y que resuelve la necesidad que les dio origen |
 
 ## Artefactos
 
 | Requiere | Provee |
 |---|---|
-| GuíaDeUso, LógicaDecisión de fuentes externas, ModeloAmenazas, RegistroIncidentes, AnálisisIncidente | RequisitoFuncional, RequisitoNoFuncional, Actividades, Dominio, LógicaDecisión, Diccionario |
+| GuíaDeUso, LógicaDecisión de fuentes externas, ModeloAmenazas, RegistroIncidentes, AnálisisIncidente | RequisitoFuncional, RequisitoNoFuncional, Actividades, Dominio, LógicaDecisión, Diccionario, Presentación |
 
 ## Revisión
 
@@ -54,7 +55,7 @@ La necesidad: qué debe resolver el sistema y con qué reglas. Valida, con apoyo
 
 ## Autoridad
 
-- Análisis tiene autoridad sobre el RequisitoFuncional, el RequisitoNoFuncional, la LógicaDecisión propia del sistema, las Actividades, el Dominio de análisis y el Diccionario.
+- Análisis tiene autoridad sobre el RequisitoFuncional, el RequisitoNoFuncional, la LógicaDecisión propia del sistema, las Actividades, el Dominio de análisis, el Diccionario y la Presentación.
 - La ejerce el responsable de la necesidad: el analista o el responsable del producto, o quien la organización designe. La LógicaDecisión de fuentes externas la declara la fuente; Análisis la transcribe y no la cambia.
 - Un agente que ejerce Análisis entrega cada requisito y cada regla en estado Propuesta. Una persona con autoridad sobre Análisis los acepta.
 - No hay decisiones delegadas en agentes.
@@ -66,6 +67,7 @@ La necesidad: qué debe resolver el sistema y con qué reglas. Valida, con apoyo
 - **functional-requirement:** redactar, reemplazar y validar los RequisitoFuncional.
 - **non-functional-requirement:** redactar, reemplazar y validar los RequisitoNoFuncional.
 - **glossary:** mantener el Diccionario.
+- **presentation:** redactar y revisar la Presentación.
 - **decision-logic:** redactar, transcribir, reemplazar y validar la LógicaDecisión.
 - **artifact-intake:** incorporar los artefactos existentes que no se confeccionaron según el marco.
 - **question-map:** abrir, retomar y decidir las cuestiones sobre la necesidad y el alcance.

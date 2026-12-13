@@ -1,4 +1,4 @@
-<!-- source: artifacts/DecisionLogic.md | source-hash: sha256:ff54e157f5448ee82ba6ee45370c8cad6148cf7ef6e60e682fcbdde71ab989fd -->
+<!-- source: artifacts/DecisionLogic.md | source-hash: sha256:768b0e48241f3cfdb72120271024cddc22eb487c114f1c3cf42c5ef2a483b2b4 -->
 # LógicaDecisión
 
 ## Ficha
@@ -48,6 +48,7 @@ La LógicaDecisión establece qué resultado corresponde a cada combinación de 
 | **Salidas** | Sección `## Salidas` | Columnas `output` de la tabla |
 | **Ejemplos** | Sección `## Ejemplos` | Casos de prueba de la herramienta |
 | **Relaciones** | Campo `related` | `informationRequirement` |
+| **Prueba del receptor** | Campos `recipient-check`, con la fecha, y `recipient-roles`, con los roles que lo requieren y no encontraron faltas abiertas | Extensión con los campos |
 
 ## Fuentes y criterios de aceptación
 
@@ -68,6 +69,7 @@ La LógicaDecisión establece qué resultado corresponde a cada combinación de 
 - **La fuente externa manda.** La lógica de una fuente externa se transcribe sin cambios y cita la versión de la fuente; cambia cuando cambia la fuente.
 - **Texto con pocas condiciones.** Con una o dos condiciones, alcanza una oración por regla.
 - **Un agente entrega la decisión propuesta.** Solo una persona con autoridad sobre Análisis la pasa a aceptada, reemplazada o descartada.
+- **Prueba del receptor antes de aceptar.** Antes de pasar a `accepted`, un actor de cada rol que lo requiere, que no lo redactó, comprueba que puede actuar con él (Knowledge Assembly, sección 6). La skill recipient-check la ejecuta; el hook de autoridad avisa cuando un artefacto pasa a `accepted` sin `recipient-check`.
 
 ## Ejemplo
 

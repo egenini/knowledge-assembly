@@ -1,0 +1,836 @@
+{
+  "format": "artifact-index/1",
+  "exclude": [
+    "**/.*/**",
+    "**/node_modules/**",
+    "**/__pycache__/**",
+    "**/venv/**",
+    "**/env/**",
+    "**/bin/**",
+    "**/obj/**",
+    "**/target/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/out/**"
+  ],
+  "types": [
+    {
+      "prefix": "RF",
+      "type": "FunctionalRequirement",
+      "paths": [
+        "requirements/RF-*.md"
+      ],
+      "required-fields": [
+        "id",
+        "title",
+        "status"
+      ],
+      "statuses": [
+        "proposed",
+        "accepted",
+        "superseded",
+        "discarded"
+      ],
+      "required-blocks": [
+        {
+          "en": "Need",
+          "es": "Necesidad"
+        },
+        {
+          "en": "Behavior",
+          "es": "Comportamiento"
+        },
+        {
+          "en": "Acceptance criteria",
+          "es": "Criterios de aceptación"
+        }
+      ],
+      "date-fields": [
+        "recipient-check"
+      ]
+    },
+    {
+      "prefix": "RNF",
+      "type": "NonFunctionalRequirement",
+      "paths": [
+        "requirements/RNF-*.md"
+      ],
+      "required-fields": [
+        "id",
+        "title",
+        "status",
+        "characteristic",
+        "source"
+      ],
+      "statuses": [
+        "proposed",
+        "accepted",
+        "superseded",
+        "discarded"
+      ],
+      "required-blocks": [
+        {
+          "en": "Scenario",
+          "es": "Escenario"
+        },
+        {
+          "en": "Measure",
+          "es": "Medida"
+        },
+        {
+          "en": "Origin",
+          "es": "Origen"
+        }
+      ],
+      "date-fields": [
+        "recipient-check"
+      ]
+    },
+    {
+      "prefix": "LD",
+      "type": "DecisionLogic",
+      "paths": [
+        "decision-logic/LD-*.md",
+        "decision-logic/LD-*.dmn"
+      ],
+      "required-fields": [
+        "id",
+        "title",
+        "status",
+        "origin"
+      ],
+      "statuses": [
+        "proposed",
+        "accepted",
+        "superseded",
+        "discarded"
+      ],
+      "required-blocks": [
+        {
+          "en": "Inputs",
+          "es": "Entradas"
+        },
+        {
+          "en": "Rules",
+          "es": "Reglas"
+        },
+        {
+          "en": "Outputs",
+          "es": "Salidas"
+        }
+      ],
+      "date-fields": [
+        "recipient-check"
+      ]
+    },
+    {
+      "prefix": "DA",
+      "type": "ArchitectureDecision",
+      "paths": [
+        "architecture-decisions/DA-*.md"
+      ],
+      "required-fields": [
+        "title",
+        "status"
+      ],
+      "statuses": [
+        "proposed",
+        "accepted",
+        "deprecated",
+        "superseded"
+      ],
+      "required-blocks": [
+        {
+          "en": "Context",
+          "es": "Contexto"
+        },
+        {
+          "en": "Decision",
+          "es": "Decisión"
+        },
+        {
+          "en": "Rationale",
+          "es": "Justificación"
+        },
+        {
+          "en": "Consequences",
+          "es": "Consecuencias"
+        }
+      ],
+      "date-fields": [
+        "recipient-check"
+      ]
+    },
+    {
+      "prefix": "ACT",
+      "type": "ActivityModel",
+      "paths": [
+        "models/ACT-*.md"
+      ],
+      "required-fields": [
+        "id",
+        "title",
+        "scope"
+      ],
+      "required-blocks": [
+        {
+          "en": "Steps",
+          "es": "Pasos"
+        }
+      ]
+    },
+    {
+      "prefix": "DOM",
+      "type": "DomainModel",
+      "paths": [
+        "models/DOM-*.md"
+      ],
+      "required-fields": [
+        "id",
+        "title",
+        "scope"
+      ],
+      "required-blocks": [
+        {
+          "en": "Entities",
+          "es": "Entidades"
+        }
+      ]
+    },
+    {
+      "prefix": "EST",
+      "type": "StateModel",
+      "paths": [
+        "models/EST-*.md"
+      ],
+      "required-fields": [
+        "id",
+        "title",
+        "scope"
+      ],
+      "required-blocks": [
+        {
+          "en": "Transitions",
+          "es": "Transiciones"
+        }
+      ]
+    },
+    {
+      "prefix": "DAT",
+      "type": "DataModel",
+      "paths": [
+        "models/DAT-*.md"
+      ],
+      "required-fields": [
+        "id",
+        "title",
+        "scope"
+      ],
+      "required-blocks": [
+        {
+          "en": "Fields",
+          "es": "Campos"
+        }
+      ]
+    },
+    {
+      "prefix": "UI",
+      "type": "UIModel",
+      "paths": [
+        "models/UI-*.md"
+      ],
+      "required-fields": [
+        "id",
+        "title",
+        "scope"
+      ],
+      "required-blocks": [
+        {
+          "en": "Screens",
+          "es": "Pantallas"
+        },
+        {
+          "en": "Messages",
+          "es": "Mensajes"
+        }
+      ]
+    },
+    {
+      "prefix": "SEC",
+      "type": "SequenceModel",
+      "paths": [
+        "models/SEC-*.md"
+      ],
+      "required-fields": [
+        "id",
+        "title",
+        "scope"
+      ]
+    },
+    {
+      "prefix": "CLA",
+      "type": "ClassModel",
+      "paths": [
+        "models/CLA-*.md"
+      ],
+      "required-fields": [
+        "id",
+        "title",
+        "scope"
+      ],
+      "required-blocks": [
+        {
+          "en": "Responsibilities",
+          "es": "Responsabilidades"
+        }
+      ]
+    },
+    {
+      "prefix": "DM",
+      "type": "DeploymentModel",
+      "paths": [
+        "models/DM-*.md"
+      ],
+      "required-fields": [
+        "id",
+        "title",
+        "scope"
+      ],
+      "required-blocks": [
+        {
+          "en": "Nodes",
+          "es": "Nodos"
+        },
+        {
+          "en": "Environments",
+          "es": "Entornos"
+        }
+      ]
+    },
+    {
+      "prefix": "API",
+      "type": "API",
+      "paths": [
+        "**/openapi*.yaml",
+        "**/openapi*.yml",
+        "**/openapi*.json",
+        "**/asyncapi*.yaml",
+        "**/asyncapi*.yml",
+        "**/*.proto"
+      ],
+      "id-in": "x-artifact-id"
+    },
+    {
+      "prefix": "RC",
+      "type": "SharedResource",
+      "paths": [
+        "shared-resources/RC-*.md"
+      ],
+      "required-fields": [
+        "id",
+        "title",
+        "producer",
+        "resources"
+      ],
+      "required-blocks": [
+        {
+          "en": "General description",
+          "es": "Descripción general"
+        },
+        {
+          "en": "Schema or format",
+          "es": "Esquema o formato"
+        },
+        {
+          "en": "Compatibility",
+          "es": "Compatibilidad"
+        }
+      ]
+    },
+    {
+      "prefix": "GEC",
+      "type": "TestExecutionGuide",
+      "paths": [
+        "test-cases/GEC-*.md"
+      ],
+      "required-fields": [
+        "id",
+        "title"
+      ],
+      "required-blocks": [
+        {
+          "en": "Coverage",
+          "es": "Cobertura"
+        },
+        {
+          "en": "Preparation",
+          "es": "Preparación"
+        },
+        {
+          "en": "Cases",
+          "es": "Casos"
+        },
+        {
+          "en": "Execution",
+          "es": "Ejecución"
+        }
+      ]
+    },
+    {
+      "prefix": "GO",
+      "type": "OperationsGuide",
+      "paths": [
+        "runbooks/GO-*.md"
+      ],
+      "required-fields": [
+        "id",
+        "title",
+        "trigger"
+      ],
+      "required-blocks": [
+        {
+          "en": "Trigger",
+          "es": "Disparador"
+        },
+        {
+          "en": "Prerequisites",
+          "es": "Requisitos previos"
+        },
+        {
+          "en": "Procedure",
+          "es": "Procedimiento"
+        },
+        {
+          "en": "Verification",
+          "es": "Verificación"
+        }
+      ]
+    },
+    {
+      "prefix": "INC",
+      "type": "IncidentLog",
+      "paths": [
+        "incidents/INC-*.md"
+      ],
+      "required-fields": [
+        "id",
+        "title",
+        "severity",
+        "status"
+      ],
+      "statuses": [
+        "open",
+        "resolved",
+        "analyzed"
+      ],
+      "required-blocks": [
+        {
+          "en": "Detection",
+          "es": "Detección"
+        },
+        {
+          "en": "Impact",
+          "es": "Impacto"
+        },
+        {
+          "en": "Timeline",
+          "es": "Línea de tiempo"
+        },
+        {
+          "en": "Resolution",
+          "es": "Resolución",
+          "when-status": [
+            "resolved",
+            "analyzed"
+          ]
+        }
+      ]
+    },
+    {
+      "prefix": "AI",
+      "type": "IncidentAnalysis",
+      "paths": [
+        "incidents/AI-*.md"
+      ],
+      "required-fields": [
+        "id",
+        "title",
+        "incident",
+        "status"
+      ],
+      "required-blocks": [
+        {
+          "en": "Summary",
+          "es": "Resumen"
+        },
+        {
+          "en": "Timeline",
+          "es": "Línea de tiempo"
+        },
+        {
+          "en": "Causes",
+          "es": "Causas"
+        },
+        {
+          "en": "What worked and what did not",
+          "es": "Lo que funcionó y lo que no"
+        },
+        {
+          "en": "Actions",
+          "es": "Acciones"
+        }
+      ],
+      "statuses": [
+        "in-analysis",
+        "closed"
+      ]
+    },
+    {
+      "prefix": "INT",
+      "type": "IntakeReport",
+      "paths": [
+        "docs/intake/INT-*.md"
+      ],
+      "required-fields": [
+        "id",
+        "title",
+        "date",
+        "role",
+        "status"
+      ],
+      "date-fields": [
+        "date"
+      ],
+      "required-blocks": [
+        {
+          "en": "Scope",
+          "es": "Alcance"
+        },
+        {
+          "en": "Artifacts",
+          "es": "Artefactos"
+        },
+        {
+          "en": "Evaluation",
+          "es": "Evaluación"
+        },
+        {
+          "en": "Log",
+          "es": "Registro"
+        }
+      ],
+      "statuses": [
+        "in-progress",
+        "closed"
+      ]
+    },
+    {
+      "prefix": "C",
+      "type": "Question",
+      "paths": [
+        "questions/C-*.md"
+      ],
+      "required-fields": [
+        "id",
+        "question",
+        "status"
+      ],
+      "statuses": [
+        "open",
+        "waiting",
+        "proposed",
+        "decided",
+        "discarded"
+      ],
+      "date-fields": [
+        "created"
+      ],
+      "required-blocks": [
+        {
+          "en": "Context",
+          "es": "Contexto"
+        },
+        {
+          "en": "Current state",
+          "es": "Estado actual",
+          "when-status": [
+            "open",
+            "waiting"
+          ]
+        },
+        {
+          "en": "Decision",
+          "es": "Decisión",
+          "when-status": [
+            "proposed",
+            "decided"
+          ]
+        },
+        {
+          "en": "Log",
+          "es": "Registro"
+        }
+      ]
+    },
+    {
+      "prefix": "OS",
+      "type": "ServiceObjectives",
+      "paths": [
+        "docs/service-objectives.md"
+      ],
+      "rows": true
+    },
+    {
+      "prefix": "ALR",
+      "type": "MonitoringCatalog",
+      "paths": [
+        "docs/monitoring-catalog.md"
+      ],
+      "rows": true,
+      "row-relation": {
+        "name": "procedure"
+      }
+    },
+    {
+      "prefix": "EXT",
+      "type": "ExternalSource",
+      "paths": [
+        "docs/artifact-catalog.md"
+      ],
+      "rows": true,
+      "row-relation": {
+        "name": "relies-on",
+        "reverse": true
+      }
+    },
+    {
+      "prefix": "CMP",
+      "type": "Component",
+      "external": true
+    },
+    {
+      "id": "CHANGELOG",
+      "type": "Changelog",
+      "paths": [
+        "CHANGELOG.md"
+      ]
+    },
+    {
+      "id": "THREAT-MODEL",
+      "type": "ThreatModel",
+      "paths": [
+        "security/threat-model.md"
+      ]
+    }
+  ],
+  "status": {
+    "field": "status",
+    "current": [
+      "proposed",
+      "accepted",
+      "open",
+      "waiting",
+      "decided",
+      "resolved",
+      "analyzed",
+      "Current",
+      "Vigente",
+      "in-analysis",
+      "closed",
+      "in-progress"
+    ],
+    "obsolete": [
+      "superseded",
+      "deprecated",
+      "discarded",
+      "Obsolete",
+      "Obsoleto"
+    ],
+    "needs-replacement": [
+      "superseded"
+    ]
+  },
+  "replacement": "replaces",
+  "relations": [
+    {
+      "name": "related",
+      "field": "related"
+    },
+    {
+      "name": "replaces",
+      "field": "replaces",
+      "inverse-field": "replaced-by",
+      "same-type": true
+    },
+    {
+      "name": "arises-from",
+      "field": "arises-from",
+      "in-types": [
+        "C"
+      ],
+      "target-types": [
+        "C"
+      ]
+    },
+    {
+      "name": "depends-on",
+      "field": "depends-on",
+      "in-types": [
+        "C"
+      ],
+      "target-types": [
+        "C"
+      ]
+    },
+    {
+      "name": "origin",
+      "field": "source",
+      "block": {
+        "en": "Origin",
+        "es": "Origen"
+      },
+      "in-types": [
+        "RF",
+        "RNF",
+        "LD"
+      ]
+    },
+    {
+      "name": "applies-rule",
+      "block": {
+        "en": "Rules",
+        "es": "Reglas"
+      },
+      "in-types": [
+        "RF"
+      ],
+      "target-types": [
+        "LD"
+      ]
+    },
+    {
+      "name": "decided-by",
+      "block": {
+        "en": "Decisions",
+        "es": "Decisiones"
+      },
+      "in-types": [
+        "ACT"
+      ],
+      "target-types": [
+        "LD"
+      ]
+    },
+    {
+      "name": "verifies",
+      "field": "covers",
+      "block": {
+        "en": "Coverage",
+        "es": "Cobertura"
+      },
+      "in-types": [
+        "GEC"
+      ],
+      "target-types": [
+        "RF",
+        "RNF",
+        "LD",
+        "API",
+        "RC"
+      ]
+    },
+    {
+      "name": "uses-interface",
+      "block": {
+        "en": "Messages",
+        "es": "Mensajes"
+      },
+      "in-types": [
+        "SEC"
+      ],
+      "target-types": [
+        "API",
+        "RC"
+      ]
+    },
+    {
+      "name": "recorded-in",
+      "block": {
+        "en": "Decision",
+        "es": "Decisión"
+      },
+      "in-types": [
+        "C"
+      ]
+    }
+  ],
+  "constraints": [
+    "DA",
+    "RNF"
+  ],
+  "mentions": true,
+  "code": {
+    "component-spec": "implementation-spec.md",
+    "component-type": "ImplementationSpecification",
+    "component-relation": "gathers"
+  },
+  "catalog": {
+    "path": "docs/artifact-catalog.md",
+    "entries": {
+      "en": "Entries",
+      "es": "Entradas"
+    },
+    "obsolete": {
+      "en": "Obsolete",
+      "es": "Obsoletos"
+    },
+    "columns": {
+      "id": {
+        "en": "Id",
+        "es": "Id"
+      },
+      "type": {
+        "en": "Type",
+        "es": "Tipo"
+      },
+      "title": {
+        "en": "Title",
+        "es": "Título"
+      },
+      "location": {
+        "en": "Location",
+        "es": "Ubicación"
+      },
+      "currency": {
+        "en": "Currency",
+        "es": "Vigencia"
+      },
+      "replacement": {
+        "en": "Replacement",
+        "es": "Reemplazo"
+      },
+      "date": {
+        "en": "Date",
+        "es": "Fecha"
+      }
+    }
+  },
+  "registry": {
+    "interfaces": [
+      "API",
+      "RC"
+    ]
+  },
+  "coverage": {
+    "types": [
+      "RF",
+      "RNF"
+    ],
+    "statuses": [
+      "accepted"
+    ],
+    "relations": [
+      "verifies"
+    ]
+  }
+}

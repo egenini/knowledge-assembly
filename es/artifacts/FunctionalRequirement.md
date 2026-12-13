@@ -1,4 +1,4 @@
-<!-- source: artifacts/FunctionalRequirement.md | source-hash: sha256:3b27904a3688effad6cb55c0717c056fde14bda9c87ae61c7942e87af6396de1 -->
+<!-- source: artifacts/FunctionalRequirement.md | source-hash: sha256:5f706fcbd7737f00efebf5e91366b987a59994f4735a0baed5b03bb4a136de82 -->
 # RequisitoFuncional
 
 ## Ficha
@@ -48,6 +48,7 @@ El RequisitoFuncional establece una capacidad que el sistema ofrece: qué hace, 
 | **Criterios de aceptación** | Sección `## Criterios de aceptación`, un escenario por subsección o un bloque `gherkin` |
 | **Alcance** | Sección `## Alcance` |
 | **Relaciones** | Campo `related` |
+| **Prueba del receptor** | Campos `recipient-check`, con la fecha, y `recipient-roles`, con los roles que lo requieren y no encontraron faltas abiertas |
 
 ## Fuentes y criterios de aceptación
 
@@ -68,6 +69,7 @@ El RequisitoFuncional establece una capacidad que el sistema ofrece: qué hace, 
 - **Verificable.** Un requisito sin un criterio de aceptación verificable vuelve a Análisis antes de diseñarse.
 - **Los cambios no reescriben un requisito aceptado.** Un cambio en un requisito aceptado es un requisito nuevo que lo reemplaza; el reemplazado pasa a `superseded` con `replaced-by`.
 - **Un agente entrega el requisito propuesto.** Solo una persona con autoridad sobre Análisis lo pasa a aceptado, reemplazado o descartado.
+- **Prueba del receptor antes de aceptar.** Antes de pasar a `accepted`, un actor de cada rol que lo requiere, que no lo redactó, comprueba que puede actuar con él (Knowledge Assembly, sección 6). La skill recipient-check la ejecuta; el hook de autoridad avisa cuando un artefacto pasa a `accepted` sin `recipient-check`.
 
 ## Ejemplo
 

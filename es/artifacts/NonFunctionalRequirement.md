@@ -1,4 +1,4 @@
-<!-- source: artifacts/NonFunctionalRequirement.md | source-hash: sha256:57e3592b635d528c0cf69a4ec6de911426d71d092bf86dcb627d646eec4228a1 -->
+<!-- source: artifacts/NonFunctionalRequirement.md | source-hash: sha256:e08c5d21e25f9d49eb0a9bb7248b8594242929f3fe7784cef10689e78582bd09 -->
 # RequisitoNoFuncional
 
 ## Ficha
@@ -46,6 +46,7 @@ El RequisitoNoFuncional establece una condición de calidad que el sistema cumpl
 | **Medida** | Sección `## Medida` |
 | **Origen** | Campo `source` y sección `## Origen` |
 | **Relaciones** | Campo `related` |
+| **Prueba del receptor** | Campos `recipient-check`, con la fecha, y `recipient-roles`, con los roles que lo requieren y no encontraron faltas abiertas |
 
 ## Fuentes y criterios de aceptación
 
@@ -65,6 +66,7 @@ El RequisitoNoFuncional establece una condición de calidad que el sistema cumpl
 - **Los requisitos de seguridad se derivan del ModeloAmenazas.** Cada uno cita la amenaza o el control del que surge.
 - **Los cambios no reescriben un requisito aceptado.** Un cambio es un requisito nuevo que lo reemplaza; el reemplazado pasa a `superseded` con `replaced-by`.
 - **Un agente entrega el requisito propuesto.** Solo una persona con autoridad sobre Análisis lo pasa a aceptado, reemplazado o descartado.
+- **Prueba del receptor antes de aceptar.** Antes de pasar a `accepted`, un actor de cada rol que lo requiere, que no lo redactó, comprueba que puede actuar con él (Knowledge Assembly, sección 6). La skill recipient-check la ejecuta; el hook de autoridad avisa cuando un artefacto pasa a `accepted` sin `recipient-check`.
 
 ## Ejemplo
 

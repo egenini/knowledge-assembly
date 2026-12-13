@@ -49,6 +49,7 @@ LANGUAGES = ("en", "es")
 DEFAULT_LANGUAGE = "en"
 DEFAULT_INTERFACES = ("API", "RC")
 CONTENT_FENCE = "````"
+SUMMARY_EXCLUDED_SHOWN = 10
 
 TEXTS = {
     "en": {
@@ -61,7 +62,9 @@ TEXTS = {
         "context.constraints": "Constraints that reach it",
         "context.mentions": "Loose mentions (weaker signal)",
         "impact.title": "Impact of a change to {refs}",
-        "impact.obsolete": "{id} is obsolete; current replacement: {chain}.",
+        "impact.obsolete": "{id} is obsolete; chain of replacements up to the current one: {chain}. To change the replacement, ask for the impact of {current}.",
+        "impact.obsolete_none": "{id} is obsolete and has no current replacement.",
+        "impact.move_to": "still references {id}; move to {current}",
         "impact.none": "No current artifact references it.",
         "impact.mentions": "Loose mentions (weaker signal)",
         "impact.consumers": "Consumers in other systems",
@@ -86,10 +89,16 @@ TEXTS = {
         "summary.missing": "Typed references to identifiers that do not exist: {n}.",
         "summary.warnings": "Warnings",
         "summary.none": "None.",
+        "summary.exclusions": "Exclusions",
+        "summary.catalog_only": "(only in the catalog, without type)",
+        "summary.patterns": "Patterns: {patterns}.",
+        "summary.excluded": "Files a path pattern matched and an exclusion left out: {n}.",
+        "summary.more": "… and {n} more (--json lists them all).",
         "issue.no_id": "{file}: no identifier of {type} found; ignored.",
         "issue.duplicate": "{id}: is {first} in {first_ref} and {second} in {second_ref}.",
         "issue.unreadable": "{file}: cannot be read ({error}).",
         "issue.no_registry": "The consumer registry folder {path} does not exist.",
+        "issue.wrong_target": "{id}: {relation} names {target}, which is {actual}; expected {expected} (read as a mention).",
         "error.no_config": "There is no configuration: create {file} at the project root (it can extend a domain configuration with \"extends\"), set {env} or pass --config.",
     },
     "es": {
@@ -102,7 +111,9 @@ TEXTS = {
         "context.constraints": "Restricciones que lo alcanzan",
         "context.mentions": "Menciones sueltas (señal más débil)",
         "impact.title": "Impacto de un cambio en {refs}",
-        "impact.obsolete": "{id} es obsoleto; reemplazo vigente: {chain}.",
+        "impact.obsolete": "{id} es obsoleto; cadena de reemplazos hasta el vigente: {chain}. Para cambiar el reemplazo, consultar el impacto de {current}.",
+        "impact.obsolete_none": "{id} es obsoleto y no tiene reemplazo vigente.",
+        "impact.move_to": "sigue referenciando a {id}; pasar a {current}",
         "impact.none": "Ningún artefacto vigente lo referencia.",
         "impact.mentions": "Menciones sueltas (señal más débil)",
         "impact.consumers": "Consumidores en otros sistemas",
@@ -127,10 +138,16 @@ TEXTS = {
         "summary.missing": "Referencias tipadas a identificadores que no existen: {n}.",
         "summary.warnings": "Avisos",
         "summary.none": "Ninguno.",
+        "summary.exclusions": "Exclusiones",
+        "summary.catalog_only": "(solo en el catálogo, sin tipo)",
+        "summary.patterns": "Patrones: {patterns}.",
+        "summary.excluded": "Archivos que tomaba un patrón de rutas y dejó afuera una exclusión: {n}.",
+        "summary.more": "… y {n} más (--json los lista todos).",
         "issue.no_id": "{file}: no se encontró un identificador de {type}; se ignora.",
         "issue.duplicate": "{id}: es {first} en {first_ref} y {second} en {second_ref}.",
         "issue.unreadable": "{file}: no se puede leer ({error}).",
         "issue.no_registry": "No existe la carpeta del registro de consumidores {path}.",
+        "issue.wrong_target": "{id}: {relation} nombra a {target}, que es {actual}; se espera {expected} (se lee como mención).",
         "error.no_config": "No hay configuración: crear {file} en la raíz del proyecto (puede extender la configuración de un dominio con \"extends\"), definir {env} o pasar --config.",
     },
 }
@@ -308,6 +325,13 @@ class Index:
     def _impact_of(self, artifact_id, depth, content):
         entry = {"artifact": self.describe(artifact_id, content), "levels": [], "mentions": [], "consumers": [],
                  "registry": True}
+        current = None
+        if self.is_obsolete(artifact_id):
+            # Who still uses an obsolete artifact must move to its replacement (C-044).
+            entry["obsolete"] = True
+            entry["replacement-chain"] = self.replacement_chain(artifact_id)
+            current = self.current_of(artifact_id)
+            entry["current"] = current
         visited, frontier, distance = {artifact_id}, [artifact_id], 0
         while frontier and (depth is None or distance < depth):
             distance += 1
@@ -321,8 +345,11 @@ class Index:
                         continue
                     visited.add(source)
                     following.append(source)
-                    entry["levels"].append({"distance": distance, "relation": relation.name, "to": target,
-                                            "location": relation.location.to_dict(), "artifact": self.describe(source, content)})
+                    level = {"distance": distance, "relation": relation.name, "to": target,
+                             "location": relation.location.to_dict(), "artifact": self.describe(source, content)}
+                    if distance == 1 and entry.get("obsolete"):
+                        level["move-to"] = current
+                    entry["levels"].append(level)
             frontier = following
         for relation in self.incoming[artifact_id]:
             source = relation.source
@@ -439,6 +466,12 @@ def render_impact(result, texts, warnings):
         lines += [f"## {artifact['id']}", "", f"- {format_artifact(artifact, texts)}"]
         lines += content_lines(artifact)
         lines.append("")
+        if entry.get("obsolete"):
+            if entry.get("current"):
+                lines += [texts.get("impact.obsolete", id=artifact["id"], current=entry["current"],
+                                    chain=" → ".join([artifact["id"]] + entry["replacement-chain"])), ""]
+            else:
+                lines += [texts.get("impact.obsolete_none", id=artifact["id"]), ""]
         if not entry["levels"]:
             lines += [texts.get("impact.none"), ""]
         by_distance = defaultdict(list)
@@ -448,7 +481,10 @@ def render_impact(result, texts, warnings):
             lines += [f"### {texts.get('distance', n=distance)}", ""]
             for item in by_distance[distance]:
                 via = item["relation"] + " " + texts.get("to", id=item["to"])
-                lines.append(f"- {via} ({format_location(item['location'], texts)}): {format_artifact(item['artifact'], texts)}")
+                move = ""
+                if item.get("move-to"):
+                    move = " — " + texts.get("impact.move_to", id=item["to"], current=item["move-to"])
+                lines.append(f"- {via} ({format_location(item['location'], texts)}): {format_artifact(item['artifact'], texts)}{move}")
                 lines += content_lines(item["artifact"], "  ")
             lines.append("")
         if entry["mentions"]:
@@ -486,7 +522,7 @@ def render_tail(lines, result, texts, warnings):
 def render_summary(index, texts):
     types, names = defaultdict(int), defaultdict(int)
     for artifact in index.artifacts.values():
-        types[artifact.type or "?"] += 1
+        types[artifact.type or texts.get("summary.catalog_only")] += 1
     for relation in index.relations:
         names[relation.name] += 1
     lines = [f"# {texts.get('summary.title')}", "", f"{texts.get('summary.source')}: {index.store.describe()}", "",
@@ -499,9 +535,30 @@ def render_summary(index, texts):
     for relation in missing:
         lines.append("- " + texts.get("missing.item", id=relation.target, relation=relation.name, source=relation.source,
                                       location=format_location(relation.location.to_dict(), texts)))
+    exclusions = store_exclusions(index)
+    lines += ["", f"## {texts.get('summary.exclusions')}", "",
+              texts.get("summary.patterns", patterns=", ".join(f"`{pattern}`" for pattern in exclusions["patterns"])
+                        or texts.get("summary.none")), "",
+              texts.get("summary.excluded", n=len(exclusions["excluded"]))]
+    if exclusions["excluded"]:
+        lines.append("")
+    lines += [f"- {path}" for path in exclusions["excluded"][:SUMMARY_EXCLUDED_SHOWN]]
+    if len(exclusions["excluded"]) > SUMMARY_EXCLUDED_SHOWN:
+        lines.append(texts.get("summary.more", n=len(exclusions["excluded"]) - SUMMARY_EXCLUDED_SHOWN))
     lines += ["", f"## {texts.get('summary.warnings')}", ""]
     lines += ["- " + texts.get(key, **values) for key, values in index.issues] or [texts.get("summary.none")]
     return "\n".join(lines).rstrip() + "\n"
+
+
+def issue_data(key, values):
+    """An issue of the store as JSON: locations become mappings."""
+    return {"key": key, **{name: value.to_dict() if hasattr(value, "to_dict") else value for name, value in values.items()}}
+
+
+def store_exclusions(index):
+    """What the store left out; a store without exclusions reports none."""
+    exclusions = getattr(index.store, "exclusions", None)
+    return exclusions() if exclusions else {"patterns": [], "excluded": []}
 
 
 def summary_data(index):
@@ -512,7 +569,8 @@ def summary_data(index):
                        "location": relation.location.to_dict()} for relation in index.relations],
         "missing": [{"id": relation.target, "relation": relation.name, "source": relation.source,
                      "location": relation.location.to_dict()} for relation in index.missing_references()],
-        "issues": [{"key": key, **values} for key, values in index.issues],
+        "issues": [issue_data(key, values) for key, values in index.issues],
+        "exclusions": store_exclusions(index),
     }
 
 
@@ -623,7 +681,7 @@ def main(argv=None):
         result = index.impact(args.refs, depth=args.depth if args.depth is None else max(args.depth, 1), content=args.content)
         renderer = render_impact
     if args.json:
-        result["warnings"] = [{"key": key, **values} for key, values in index.issues]
+        result["warnings"] = [issue_data(key, values) for key, values in index.issues]
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
         print(renderer(result, texts, len(index.issues)), end="")

@@ -1,4 +1,5 @@
 __pycache__/
 *.pyc
 questions/
+tasks/
 !skills/artifact-index/tests/fixtures/ai-test/questions/

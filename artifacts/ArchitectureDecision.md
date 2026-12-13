@@ -48,6 +48,7 @@ The ArchitectureDecision records a decision that affects the structure of the sy
 | **Rationale** | Section `## Rationale` |
 | **Consequences** | Section `## Consequences` |
 | **Relations** | Fields `replaces`, `replaced-by` and `related` of the header |
+| **Recipient check** | Fields `recipient-check`, with the date, and `recipient-roles`, with the requiring roles that found no open lack |
 
 ## Sources and acceptance criteria
 
@@ -68,6 +69,7 @@ The ArchitectureDecision records a decision that affects the structure of the sy
 - The content of an accepted decision is kept. A change is recorded in a new decision, which supersedes the previous one.
 - Any actor who exercises the Architecture role proposes the decision, and the decision acquires authority when a person with authority over that role approves it. The framework's authority hook (`hooks/authority-rules.json`) asks the person for confirmation to move it to `accepted`, `deprecated` or `superseded`, and denies that change to subagents.
 - The architecture-decision skill creates, lists and validates the decisions.
+- Before it moves to `accepted`, one actor of each requiring role, who did not write it, checks that it can act on it (Knowledge Assembly, section 6). The recipient-check skill runs it; the authority hook warns when an artifact moves to `accepted` without `recipient-check`.
 
 ## Example
 

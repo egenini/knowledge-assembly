@@ -1,37 +1,82 @@
-<!-- source: README.md | source-hash: sha256:ee3cd66ff000f0e6361268d38c9c2f1b94beaaca066760e9f333438ab5a2134d -->
+<!-- source: README.md | source-hash: sha256:92e438fb4c0329d2f1b37cded6dde35ddfe0376425da404045bdebd0fa403654 -->
 # Knowledge Assembly
 
-Un marco que clasifica los artefactos que comunican el conocimiento sobre un sistema — requisitos, modelos, contratos, guías, registros — para dos tipos de receptor: **personas** y **agentes**. Incluye su aplicación al desarrollo de software, con sus fichas de artefacto, roles, Agent Skills y subagentes.
+Permite que personas y agentes de IA trabajen sobre el mismo sistema de software con el mismo conocimiento: cada requisito, decisión, contrato, modelo y guía se escribe para que los dos puedan encontrarlo, entenderlo y actuar con él, y solo las personas toman las decisiones.
 
-Versión 0.1.0. El marco está en evolución: esta primera versión pública es una aproximación, probada en proyectos reales.
+## El problema
 
-## Qué es
+Un equipo construye un sistema con ayuda de agentes de IA. El conocimiento del sistema está disperso: una parte en documentos que nadie actualiza, otra en tickets, otra en la cabeza de las personas y otra en conversaciones viejas con un agente. Cada sesión de un agente empieza de cero; el agente supone lo que no encuentra, escribe los documentos cada vez con otra forma y a veces "decide" cosas que nadie aprobó. Las personas, por su lado, no saben qué documentos están vigentes ni qué va a romper un cambio.
+
+## Cómo se ve
+
+> **Vos:** Los clientes necesitan consultar un remito por su número.
+>
+> **Agente (como Análisis):** Redacté RF-112, *Consultar un remito por su número*, como propuesto: la necesidad y quién la tiene, el comportamiento, los criterios de aceptación y la regla de visibilidad que aplica, LD-04. "Remito" todavía no está en el diccionario; propuse su definición. ¿Aceptás el requisito?
+>
+> **Vos:** Sí.
+>
+> **Agente (como QA):** Escribí los casos de prueba que verifican RF-112, uno por criterio de aceptación.
+
+Cada documento sigue una ficha que dice qué debe contener y cómo verificarlo, así que la persona o el agente que viene después encuentra la misma estructura; el requisito espera tu aceptación antes de que se construya algo sobre él.
+
+## Qué podés hacer
+
+- **Hacer que el agente redacte y revise cada tipo de documento** como lo haría una persona, a partir de una ficha con sus bloques y criterios de aceptación: requisitos, reglas de negocio, decisiones de arquitectura, contratos de API, modelos de datos y de estados, modelos de amenazas, guías de prueba, de despliegue, de configuración y de operación, registros de incidentes, registros de cambios y más.
+- **Trabajar con un agente en un rol**: Análisis, Arquitectura, Diseño, Construcción, QA, Seguridad, Gestión de configuración y cambios, Despliegue, Operación. Cada rol sabe qué vigila, cuándo interviene y qué revisa de los demás.
+- **Dejar las decisiones en manos de las personas**: un agente propone; un hook le impide llevar un documento a un estado aceptado.
+- **Comprobar, antes de aceptar un documento, que se puede actuar con él**: un agente de cada rol que lo recibe dice qué haría con él y qué le falta, y el hook avisa cuando se acepta un requisito, una regla o una decisión de arquitectura sin esa prueba.
+- **Saber qué documentos necesita un sistema**, quién provee cada uno y quién lo usa.
+- **Incorporar los documentos que ya tenés**, clasificándolos y evaluando cada uno contra su ficha.
+- **Conocer el contexto de un cambio y su impacto** antes de hacerlo, y verificar los documentos en busca de referencias rotas y partes faltantes.
+- **Dejar temas y retomarlos** entre sesiones, y llevar como tareas el trabajo que queda.
+- **Mejorar el marco con el uso**: cada cambio a una ficha, un rol o una skill registra la señal que lo disparó y el efecto que debería tener, y ese efecto se comprueba después.
+
+## Qué no hace
+
+- No impone un proceso ni una metodología: los roles y los documentos se aplican cuando el trabajo los pide.
+- No reemplaza tus herramientas: los gestores de tickets, las herramientas de modelado y las wikis pueden contener los documentos; las fichas dicen qué deben contener.
+- No decide: los agentes proponen y las personas aceptan.
+- Por ahora cubre el desarrollo de software; el marco en sí es general, y con él se pueden aplicar otros dominios.
+- Es una primera versión (0.1.0), probada en proyectos reales y todavía en evolución.
+
+## Cómo empezar
+
+1. Clonar el repositorio e instalar las skills y los subagentes en Claude Code como enlaces a la fuente (Python 3.8 o posterior):
+
+   ```
+   git clone https://github.com/egenini/knowledge-assembly
+   cd knowledge-assembly
+   python skills/catalog.py --install
+   ```
+
+2. Si querés, registrar el hook de autoridad (ver Referencia).
+3. En tu proyecto, contale al agente una necesidad: *"Los clientes necesitan consultar un remito por su número."* Para los documentos que ya tenés: *"Incorporá los documentos de docs/."*
+
+## Funciona con
+
+Estas skills forman parte del marco y también se publican solas, porque no dependen de él:
+
+- **[question-map](https://github.com/egenini/question-map)**: lleva los temas de la conversación, para dejarlos y retomarlos sin perder lo decidido.
+- **[task-map](https://github.com/egenini/task-map)**: lleva el trabajo como tareas con su disparador, su avance y su evidencia.
+- **[artifact-index](https://github.com/egenini/artifact-index)**: responde el contexto que necesita un documento y el impacto de cambiarlo, y verifica los documentos; el marco publica la configuración de su dominio de desarrollo de software en [`domains/software-development.index.json`](../domains/software-development.index.json).
+
+## Referencia
+
+### Contenido
 
 - **El marco** ([knowledge-assembly.md](knowledge-assembly.md)) clasifica los artefactos según cuatro ejes: su propósito, su configuración textual, su función textual y el rol que los origina. Cada artefacto se compone de bloques; cada configuración textual prescribe técnicas, y cada artefacto privilegia soportes.
 - **El dominio del desarrollo de software** ([domains/software-development.md](domains/software-development.md)) aplica el marco: qué artefactos necesita un sistema de software, qué rol provee cada uno y qué roles lo requieren.
-- **Fichas de artefacto** ([artifacts/](artifacts/)): una ficha por tipo de artefacto (FunctionalRequirement, DecisionLogic, ArchitectureDecision, API, ThreatModel, OperationsGuide…), con sus bloques y el criterio de aceptación de cada bloque.
-- **Roles** ([roles/](roles/)): Análisis, Arquitectura, Diseño, Construcción, QA, Seguridad, Gestión de configuración y cambios, Despliegue, Operación y Gestión del método — qué provee, requiere y vigila cada uno.
-- **Skills** ([skills/](../skills/)): una [Agent Skill](https://agentskills.io/) por artefacto y por rol, derivada de su ficha, para que un agente redacte, actualice y verifique cada artefacto del mismo modo que una persona. La lista completa está en [skill-catalog.md](skill-catalog.md).
+- **Fichas de artefacto** ([artifacts/](artifacts/)): una ficha por tipo de artefacto, con sus bloques y el criterio de aceptación de cada bloque.
+- **Roles** ([roles/](roles/)): qué provee, requiere y vigila cada rol.
+- **Skills** ([skills/](../skills/)): una [Agent Skill](https://agentskills.io/) por artefacto y por rol, derivada de su ficha. La lista completa está en [skill-catalog.md](skill-catalog.md).
 - **Subagentes** ([agents/](../agents/)): un subagente de Claude Code por rol, que devuelve hallazgos y propuestas para que una persona los acepte.
-- **Hook de autoridad** ([hooks/](../hooks/)): un hook de Claude Code que deja las decisiones en manos de las personas — un agente propone, y solo una persona lleva un artefacto a un estado aceptado.
-- **Explicaciones de apoyo**: [question-driven-conversations.md](question-driven-conversations.md) (cómo se organizan las conversaciones por cuestiones para dejar un tema y retomarlo) y [retrieval-and-composition.md](retrieval-and-composition.md) (cómo un agente recupera y compone artefactos).
+- **Hook de autoridad** ([hooks/](../hooks/)): deja las decisiones en manos de las personas, y avisa cuando un artefacto se acepta sin su prueba del receptor; `python hooks/tests/run_cases.py` corre sus casos.
+- **Explicaciones de apoyo**: [question-driven-conversations.md](question-driven-conversations.md) y [retrieval-and-composition.md](retrieval-and-composition.md).
 - **Diccionario** ([glossary.md](glossary.md)): los términos del marco en inglés y en castellano.
 
-## Idiomas
+### Detalles de instalación
 
-El inglés es la fuente. La traducción al castellano está en [es/](.), con las mismas rutas; cada archivo traducido registra el hash de su fuente, y `python skills/translation_status.py check` informa qué traducciones están desactualizadas.
-
-## Instalación
-
-Clonar el repositorio en cualquier carpeta e instalar las skills y los subagentes en Claude Code como enlaces a la fuente, de modo que haya una sola copia:
-
-```
-git clone https://github.com/egenini/knowledge-assembly
-cd knowledge-assembly
-python skills/catalog.py --install
-```
-
-El script enlaza cada skill en `~/.claude/skills` y cada subagente en `~/.claude/agents` (una unión de directorio en Windows, un enlace simbólico en los demás sistemas) y regenera el catálogo. Otros agentes que admiten Agent Skills leen las mismas carpetas de skills. Requiere Python 3.8 o posterior, solo la biblioteca estándar.
+`python skills/catalog.py --install` enlaza cada skill en `~/.claude/skills` y cada subagente en `~/.claude/agents` (una unión de directorio en Windows, un enlace simbólico en los demás sistemas) y regenera el catálogo. Otros agentes que admiten Agent Skills leen las mismas carpetas de skills.
 
 Para aplicar las reglas de autoridad, registrar el hook en `~/.claude/settings.json`, con la ruta del clon:
 
@@ -50,17 +95,13 @@ Para aplicar las reglas de autoridad, registrar el hook en `~/.claude/settings.j
 }
 ```
 
-## Uso
+### Idiomas
 
-Trabajar con el agente como siempre; las skills se aplican cuando el trabajo lo pide: una necesidad nueva se vuelve un requisito funcional, una regla con varias condiciones se vuelve lógica de decisión, una elección de estructura se vuelve una decisión de arquitectura, un incidente recibe su registro y su análisis. Los documentos existentes que no se hicieron con el marco se incorporan con la skill artifact-intake.
+El inglés es la fuente. La traducción al castellano está en [es/](.), con las mismas rutas; cada archivo traducido registra el hash de su fuente, y `python skills/translation_status.py check` informa qué traducciones están desactualizadas.
 
-## Relacionado
+### Versión y licencia
 
-[question-map](https://github.com/egenini/question-map) — la skill que mantiene el mapa de cuestiones de un proyecto — forma parte de este marco (`skills/question-map/`) y también se publica sola, porque no depende del marco.
-
-artifact-index — la skill que responde el contexto que necesita un artefacto y el impacto de cambiarlo — forma parte de este marco (`skills/artifact-index/`) y tampoco depende de él: el marco publica la configuración de su dominio de desarrollo de software en [`domains/software-development.index.json`](../domains/software-development.index.json).
-
-## Licencia
+Versión 0.1.0.
 
 - Scripts (`*.py`): [MIT](../LICENSE).
 - Texto (el marco, las fichas, los roles, las skills, los subagentes, este README): [CC BY 4.0](../LICENSE-CC-BY-4.0.txt).
