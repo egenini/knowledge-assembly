@@ -1,4 +1,4 @@
-<!-- source: artifacts/IncidentAnalysis.md | source-hash: sha256:c719af0a7494093de7be1a66d7921fb386ccbbc7055c838a00947288102e4d37 -->
+<!-- source: artifacts/IncidentAnalysis.md | source-hash: sha256:f6ec0338c07275e4017e9cd4622129895677aa13eac20233a619d7c53bd7f9d1 -->
 # AnálisisIncidente
 
 ## Ficha
@@ -64,11 +64,25 @@ status: cerrado
 
 Durante 38 minutos la API de remitos respondió con errores porque el disco /data se llenó con logs sin rotar.
 
+## Línea de tiempo
+
+- 2026-11-03 09:12 Se dispara ALR-05: tasa de errores de API-03 mayor al 5 % (INC-031).
+- 09:20 El disco /data está al 100 %; se aplica GO-07.
+- 09:50 La tasa de errores vuelve al 0 %.
+- 09:55 Se cierra ALR-05.
+
 ## Causas
 
 1. El disco se llenó con logs (línea de tiempo, 09:20).
 2. La rotación de logs no estaba configurada en el nodo app.
 3. La GuíaEntornoEjecución no incluía la rotación.
+
+## Lo que funcionó y lo que no
+
+- Funcionó: ALR-05 detectó los errores 8 minutos después de que empezaron, antes de que algún cliente los reportara.
+- Funcionó: GO-07 tenía los pasos para liberar espacio en /data, y aplicarlo llevó 30 minutos.
+- No funcionó: ninguna alerta avisó que el disco se estaba llenando; el problema apareció recién cuando la API ya fallaba.
+- No funcionó: la GuíaEntornoEjecución no mencionaba la rotación de logs, por eso el nodo app se instaló sin ella.
 
 ## Acciones
 

@@ -1,4 +1,4 @@
-<!-- source: README.md | source-hash: sha256:2c938af25bff3820c05d2076fb514d64245eccd2344762d6ccf7a9bd2d55cf9a -->
+<!-- source: README.md | source-hash: sha256:ee3cd66ff000f0e6361268d38c9c2f1b94beaaca066760e9f333438ab5a2134d -->
 # Knowledge Assembly
 
 Un marco que clasifica los artefactos que comunican el conocimiento sobre un sistema — requisitos, modelos, contratos, guías, registros — para dos tipos de receptor: **personas** y **agentes**. Incluye su aplicación al desarrollo de software, con sus fichas de artefacto, roles, Agent Skills y subagentes.

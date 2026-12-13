@@ -1,4 +1,4 @@
-<!-- source: domains/software-development.md | source-hash: sha256:864d75fddb864465ef856d0a4c0bf8df571b7ba05fe161cf4a1cb47cc6147ad9 -->
+<!-- source: domains/software-development.md | source-hash: sha256:8c91afb95bcd8d77bc699e9918e9b6bab708c44a8849e0927c9315e793630d19 -->
 # Artefactos del desarrollo de software
 
 Este documento aplica [Knowledge Assembly](../knowledge-assembly.md) al desarrollo de software. Define los roles del ciclo de desarrollo, los artefactos concretos que proveen y requieren, sus atributos y las técnicas propias del dominio. Los conceptos de receptor, propósito, configuración textual, función textual, bloque, técnica, rol y atributos son los del marco.
