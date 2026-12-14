@@ -97,7 +97,21 @@ case("C13 RF-002 element not found", code == 1 and "Not found in the index: XX-9
 code, out = run(base, "impact", "LD-04")
 case("C14 RF-003 transitive by distance",
      "applies-rule to LD-04" in section(out, "Distance 1") and "**RF-112**" in section(out, "Distance 1")
-     and "**RNF-007**" in section(out, "Distance 2"), out)
+     and "**RNF-007**" not in out, out)
+
+code, out = run(base, "impact", "RF-112")
+case("C42 RF-003 relation that does not propagate",
+     re.search(r"related to RF-112 .*\*\*RNF-007\*\*", section(out, "Distance 1")) is not None, out)
+
+
+def related_propagates(folder):
+    config = json.loads((folder / "artifact-index.json").read_text(encoding="utf-8"))
+    config.setdefault("relations", []).append({"name": "related", "field": "related", "propagates": True})
+    (folder / "artifact-index.json").write_text(json.dumps(config), encoding="utf-8")
+
+
+code, out = run(project(related_propagates), "impact", "LD-04")
+case("C43 RF-003 relation that propagates by the project's configuration", "**RNF-007**" in section(out, "Distance 2"), out)
 
 code, out = run(base, "impact", "LD-03")
 case("C15 RF-003 mentions apart", "**RF-120**" in section(out, "Loose mentions")
@@ -253,6 +267,40 @@ if FRAMEWORK_DOMAIN.is_file():
     same = json.loads(FRAMEWORK_DOMAIN.read_text(encoding="utf-8")) == json.loads(BUNDLED_DOMAIN.read_text(encoding="utf-8"))
     case("C40 the copy of the domain configuration in fixtures/ equals the framework's", same,
          "copy %s over %s" % (FRAMEWORK_DOMAIN, BUNDLED_DOMAIN))
+
+code, out = run(base, "check")
+warnings = section(out, "Warnings")
+case("C44 RF-004 acceptance criterion without case",
+     "**RF-112**: acceptance criterion 'Note that does not exist' is not named in the coverage of GEC-05" in warnings
+     and "'Delivery note of the customer'" not in warnings, out)
+case("C45 RF-004 rule without case",
+     "**LD-04**: rule '2' is not named in the coverage of GEC-05" in warnings and "rule '1'" not in warnings, out)
+case("C46 RF-004 operation without case",
+     "**API-03**: operation 'listNotes' is not named in the coverage of GEC-05" in warnings and "'getNote'" not in warnings, out)
+
+
+def listed_not_covered(folder):
+    path = folder / "test-cases/GEC-05-lookup.md"
+    text = path.read_text(encoding="utf-8")
+    path.write_text(text.replace("| RNF-007 | C3 |", "| RNF-007 | C3 |\n| RF-112, note that does not exist | Not covered |"),
+                    encoding="utf-8")
+
+
+code, out = run(project(listed_not_covered), "check")
+case("C47 RF-004 element listed as not covered", "'Note that does not exist'" not in out, out)
+
+
+def gherkin_criteria(folder):
+    path = folder / "requirements/RF-112-look-up-delivery-note.md"
+    text = path.read_text(encoding="utf-8")
+    start = text.index("## Acceptance criteria")
+    path.write_text(text[:start] + "## Acceptance criteria\n\n```gherkin\nScenario: Delivery note of the customer\n"
+                    "  Given customer C-01\nScenario: Archived note\n  Given an archived note\n```\n", encoding="utf-8")
+
+
+code, out = run(project(gherkin_criteria), "check")
+case("C48 RF-004 Gherkin scenarios as criteria",
+     "acceptance criterion 'Archived note' is not named" in out and "'Delivery note of the customer'" not in out, out)
 
 print("%d of %d cases pass" % (sum(results), len(results)))
 sys.exit(0 if all(results) else 1)

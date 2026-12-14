@@ -1,4 +1,4 @@
-<!-- source: roles/qa.md | source-hash: sha256:3978a487d716cd0b992082396f8d9018d24e4e6296fbc566b2dd06c76bcc0d1d -->
+<!-- source: roles/qa.md | source-hash: sha256:64fe57328b57a30fd598025075802aa74b8966457240613551a472bdd2da7b49 -->
 # QA
 
 Rol del ciclo de desarrollo descrito según la ficha [Rol](../artifacts/Role.md). El foco y los artefactos se toman de [Artefactos del desarrollo de software](../domains/software-development.md), sección 1.
@@ -14,7 +14,7 @@ El aseguramiento de la calidad: que el sistema cumpla lo especificado.
 ## Preocupaciones
 
 - Cada RequisitoFuncional tiene casos que verifican sus criterios de aceptación, y cada RequisitoNoFuncional una forma de medirlo.
-- La cobertura: qué requisitos, reglas de la LógicaDecisión y contratos tienen casos, y cuáles no.
+- La cobertura: qué requisitos, reglas de la LógicaDecisión y contratos tienen casos, y cuáles no, y si cada caso verifica de verdad lo que nombra.
 - Los contratos (API, RecursoCompartido): se verifican, y un cambio se prueba contra lo que usan los consumidores del RegistroConsumidores.
 - Los ObjetivosServicio, que se miden antes de comprometerse.
 - Los controles del ModeloAmenazas, que se verifican.

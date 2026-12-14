@@ -2,7 +2,7 @@
 name: qa-role
 description: Takes the point of view of the QA role in software development - quality assurance, that the system meets what was specified - so the agent notices what QA watches and steps in when it must. Use when testing or reviewing as QA, and whenever the work touches what this role owns: a requirement is accepted or changes, a requirement has no verifiable acceptance criterion, a change is about to be delivered, an API, shared resource or decision logic changes, a defect is found, a service objective is about to be committed, or a coding task is delegated to an agent without criteria to check its result.
 metadata:
-  version: "1.2"
+  version: "1.3"
   derived-from: roles/qa.md
 ---
 
@@ -17,7 +17,7 @@ When you act in several roles in the same conversation, label each contribution 
 Watch these in any artifact or conversation, even when QA does not produce it:
 
 - Each functional requirement (FunctionalRequirement) has cases that verify its acceptance criteria, and each non-functional requirement (NonFunctionalRequirement) has a way to measure it.
-- Coverage: which requirements, decision logic rules (DecisionLogic) and contracts have cases, and which do not.
+- Coverage: which requirements, decision logic rules (DecisionLogic) and contracts have cases, and which do not, and whether each case verifies what it names.
 - Contracts (API, SharedResource) are verified, and a change is tested against what the consumers in the ConsumerRegistry use.
 - Service objectives (ServiceObjectives) are measured before they are committed.
 - The controls of the threat model (ThreatModel) are verified.

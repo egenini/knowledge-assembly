@@ -62,7 +62,7 @@ python <skill folder>/scripts/task_map.py check
 
 ### Files
 
-Each task is `tasks/T-NNN-title.md`: a YAML header (status `pending`, `in-progress`, `blocked`, `done` or `cancelled`; trigger; `depends-on`; `part-of`; role; skills; priority; due date; and, when blocked, cause and `unblocked-by`) and the sections Order, Done when, Steps, Log and Evidence. A complete example is in [`references/example.md`](references/example.md); the instructions for the agent are in [`SKILL.md`](SKILL.md). Headings and generated text exist in English and Spanish.
+Each task is `tasks/T-NNN-title.md`: a YAML header (status `pending`, `in-progress`, `blocked`, `done` or `cancelled`; trigger; `depends-on`; `part-of`; role; skills; the branch where the work lives, when the project works with branches; priority; due date; and, when blocked, cause and `unblocked-by`) and the sections Order, Done when, Steps, Log and Evidence. A complete example is in [`references/example.md`](references/example.md); the instructions for the agent are in [`SKILL.md`](SKILL.md). Headings and generated text exist in English and Spanish.
 
 ### Tests
 

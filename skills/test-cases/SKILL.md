@@ -2,7 +2,7 @@
 name: test-cases
 description: Writes and runs the test execution guide (TestExecutionGuide) - the cases that verify each requirement, decision rule and contract, their preparation, how to run them and the evidence of each run - and the criteria that let an agent check the result of a task. Use when a requirement is accepted or changes, when a change is about to be delivered and must be verified, when an API, shared resource or decision logic changes, when a defect is found, when coverage must be reviewed, or when a coding task needs criteria to check its result.
 metadata:
-  version: "1.0"
+  version: "1.1"
   derived-from: artifacts/TestExecutionGuide.md
 ---
 
@@ -18,7 +18,7 @@ You report the results of the cases you ran, with their evidence, and which ones
 ## Write the cases
 
 1. Gather the sources: the requirements (FunctionalRequirement, NonFunctionalRequirement) with their acceptance criteria, the decision logic (DecisionLogic), the contracts (API, SharedResource) and their consumers in the ConsumerRegistry, the service objectives, the controls of the threat model and the component's implementation specification.
-2. Build the coverage table: each acceptance criterion, each combination of conditions and each contract operation gets at least one case, or is marked as not covered.
+2. Build the coverage table: each acceptance criterion, each combination of conditions and each contract operation gets at least one case, or is marked as not covered. Each row names the identifier and the element: the title of the criterion, the rule number ("rule 2") or the operationId, so that the check command of artifact-index can count what has no case.
 3. Write each case with its goal, its steps or scenario and an observable expected result. Cover errors and the edges of each condition.
 4. Automate what can be automated in the project's test tool; Gherkin scenarios from the requirements become `.feature` files without changes. Write the manual ones step by step.
 5. Write the preparation (environment, test data that is not real sensitive data, access) and the commands to run them.
@@ -29,6 +29,12 @@ You report the results of the cases you ran, with their evidence, and which ones
 1. Pick the cases that cover the change, plus the regression cases of what it touches.
 2. Run them and keep the evidence: version tested, result of each case.
 3. Report what passed, what failed and what was not run. A defect gets a new case that detects it.
+
+## Review the coverage
+
+1. Run the check command of artifact-index, when the project uses it, and list the criteria, rules and operations it reports without a case.
+2. Read each case against what it names, and judge whether it verifies it: the expected result observes what the criterion, rule or operation asks for.
+3. Write the result as the last line of the Coverage block, `Coverage review: YYYY-MM-DD, QA; lacks found, or none` (in Spanish, `Revisión de la cobertura: AAAA-MM-DD, QA; faltas encontradas, o ninguna`), and deliver each lack as a proposal of a new or corrected case.
 
 ## Structure
 

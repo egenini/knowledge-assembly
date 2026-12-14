@@ -1,10 +1,10 @@
 ---
 name: artifact-index
-description: Indexes the artifacts of a project (requirements, decisions, rules, contracts, models, test guides, questions) and the relations between them, answers two queries - the context an element needs to work on it, and the impact of changing it (what references it, transitively, plus the consumers of other systems) - and validates the artifacts (broken references, currency, catalog, mandatory fields and blocks, requirements no test verifies). Use before working on an artifact or coding a component (to gather the rules, decisions and constraints that apply), before changing an artifact, an API or a shared resource (to know what must be reviewed), when asked what references, uses or depends on an element, when asked which identifiers are referenced but do not exist, or before delivering a change or adopting the framework in a project, to check the artifacts.
+description: Indexes the artifacts of a project (requirements, decisions, rules, contracts, models, test guides, questions) and the relations between them, answers two queries - the context an element needs to work on it, and the impact of changing it (what references it, transitively through the relations that propagate, plus the consumers of other systems) - and validates the artifacts (broken references, currency, catalog, mandatory fields and blocks, requirements no test verifies, acceptance criteria, rules and operations without a case). Use before working on an artifact or coding a component (to gather the rules, decisions and constraints that apply), before changing an artifact, an API or a shared resource (to know what must be reviewed), when asked what references, uses or depends on an element, when asked which identifiers are referenced but do not exist, or before delivering a change or adopting the framework in a project, to check the artifacts.
 license: MIT (scripts) and CC-BY-4.0 (text); see LICENSE and LICENSE-CC-BY-4.0.txt
 compatibility: Requires Python 3.8 or later (standard library only).
 metadata:
-  version: "0.3"
+  version: "0.5"
 ---
 
 # Artifact index
@@ -12,9 +12,9 @@ metadata:
 The index reads the artifacts of a project and the relations written in them, answers two queries and validates the artifacts:
 
 - **context**: what an element needs to work on it. Its outgoing relations (the rules it applies, its origin, what it gathers), the chain of replacement up to the current artifact and the incoming constraints (for example, the architecture decisions and the non-functional requirements related to it).
-- **impact**: what must be reviewed if an element changes. The artifacts that reference it, transitively and grouped by distance, with the relation through which each one was reached; the loose mentions apart, as a weaker signal; and the components of other systems that consume it, from the consumer registry.
+- **impact**: what must be reviewed if an element changes. The artifacts that reference it, transitively and grouped by distance, with the relation through which each one was reached; the relations that do not propagate, such as `related`, only at distance 1; the loose mentions apart, as a weaker signal; and the components of other systems that consume it, from the consumer registry.
 
-- **check**: validates the graph, the currency, the catalog, the structure of each artifact against the rules of its type and the gross coverage, and reports each finding as an error or a warning.
+- **check**: validates the graph, the currency, the catalog, the structure of each artifact against the rules of its type, the gross coverage and the fine coverage, and reports each finding as an error or a warning.
 
 The queries show only what is current: an obsolete artifact reached appears with its replacement, and an obsolete artifact that references the element does not need to change. They report the identifiers referenced by a typed relation that do not exist.
 
@@ -77,7 +77,7 @@ Use it before delivering a change, after adopting the framework in a project, an
    - **currency**: obsolete artifacts that must name a replacement and do not, chains of replacement that reach no current artifact, invalid dates, retirement dates passed in artifacts still referenced;
    - **catalog**: artifacts that are not in the catalog, catalog locations that do not exist, a currency in the catalog that contradicts the header, obsolete rows without replacement;
    - **structure**: header fields, status values and mandatory blocks that the configuration declares for the type, and the identifier at the start of the file name;
-   - **coverage**: current requirements that no current test case verifies.
+   - **coverage**: current requirements that no current test case verifies; and, with `coverage.fine`, each acceptance criterion, rule or operation that the coverage of its test cases does not name. Whether each case verifies what it names is reviewed by an agent with the test-cases skill (C-040).
 3. Errors are defects to correct; warnings deserve a look. It exits with 1 when there are errors, so it can run in continuous integration or in a hook.
 4. Present the findings grouped by artifact, and propose each correction through the skill of the artifact; do not correct on your own.
 5. An obsolete artifact keeps its content as history: its structure is not checked.

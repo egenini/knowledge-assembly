@@ -88,7 +88,7 @@ The index is a medium derived from the artifacts and is kept synchronized with t
 - **Integration** of a work unit into a system artifact: the integrated blocks are indexed in the system artifact, and those of the work unit become obsolete, with the system artifact as their replacement.
 - **Obsolescence detected:** the blocks are marked with the detection date.
 - **Obsolescence of a part** of an artifact that other systems consume: the element is marked with its obsolescence data, and the impact analysis lists what is related to review it.
-- **Proposed version:** it is indexed apart from the current one and with its state, so that the context to act never includes it.
+- **Proposed version:** it is indexed apart from the current one and with its state, so that the context to act never includes it as current. The context to act in the work branch that prepares it includes it labeled as proposed (section 6 of the framework, Currency and branches).
 
 The currency consistency rules (section 6 of the framework) also apply to the index.
 

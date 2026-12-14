@@ -2,7 +2,7 @@
 id: RF-004
 title: Check the artifacts of a project
 status: proposed
-source: C-032, C-039, C-043
+source: C-032, C-039, C-043, C-040
 related: [RF-001, C-040]
 ---
 
@@ -15,7 +15,7 @@ As a person or an agent about to deliver a change or adopting the framework in a
 ## Behavior
 
 1. `check` checks the whole project, or with identifiers or paths, those artifacts and what they reference directly.
-2. It reports the findings of five families: graph, currency, catalog, structure (the rules each type declares in the configuration) and gross coverage (current requirement that no current test case verifies).
+2. It reports the findings of six families: graph, currency, catalog, structure (the rules each type declares in the configuration), gross coverage (current requirement that no current test case verifies) and fine coverage (an element of an artifact, as an acceptance criterion, a rule or an operation, that the coverage of the test cases that verify the artifact does not name, configured in `coverage.fine`).
 3. Each finding is an error or a warning; the severity of each kind of finding is the one in the table of the Rules block.
 4. The structure of an obsolete artifact is not checked.
 5. It exits with 1 when there is an error and with 0 otherwise; with `--json` it writes the same result as JSON.
@@ -38,6 +38,7 @@ As a person or an agent about to deliver a change or adopting the framework in a
 | File name that does not start with the identifier; file without identifier; unreadable file | Warning |
 | Interface consumed and consumer registry not configured | Warning |
 | Current requirement that no current test case verifies | Warning |
+| Acceptance criterion, rule or operation not named in the coverage of the test cases that verify its artifact | Warning |
 
 The table is taken from the code: C-039 gave three examples of each severity and the code set the rest.
 
@@ -79,6 +80,36 @@ Given RF-120 is accepted and no test case verifies it
 When check runs
 Then it reports a warning on RF-120 for coverage
 
+### Acceptance criterion without case
+
+Given RF-112 is accepted, GEC-05 verifies it and names two of its three acceptance criteria
+When check runs
+Then it warns on RF-112 that the criterion 'Note that does not exist' is not named in the coverage of GEC-05, and not about the other two
+
+### Rule without case
+
+Given LD-04 is accepted with rules 1 and 2, and GEC-05 names only rule 1
+When check runs
+Then it warns on LD-04 about rule '2' and not about rule '1'
+
+### Operation without case
+
+Given API-03 has the operations getNote and listNotes, and GEC-05 names only getNote
+When check runs
+Then it warns on API-03 about the operation 'listNotes' and not about getNote
+
+### Element listed as not covered
+
+Given GEC-05 lists the criterion 'note that does not exist' of RF-112 as not covered
+When check runs
+Then it does not warn about that criterion
+
+### Gherkin scenarios as criteria
+
+Given the acceptance criteria of RF-112 are a Gherkin block with the scenarios 'Delivery note of the customer' and 'Archived note', and GEC-05 names only the first
+When check runs
+Then it warns about 'Archived note' and not about the first
+
 ### Scope of a change
 
 Given RF-112 references RNF-007, DOM-01, LD-04 and LD-03
@@ -93,4 +124,4 @@ Then the exit code is 0
 
 ## Scope
 
-- Out of scope: fine coverage, each acceptance criterion with its case (C-040).
+- Fine coverage counts the elements a case names; whether the case verifies them is reviewed by an agent (C-040).

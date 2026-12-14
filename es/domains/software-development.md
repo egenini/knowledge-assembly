@@ -1,4 +1,4 @@
-<!-- source: domains/software-development.md | source-hash: sha256:f9ec91a6778f82b1d439477d905ecc8ed42f421495d6e2d2373b57d57484dbd2 -->
+<!-- source: domains/software-development.md | source-hash: sha256:c564c8a4dd4040ea72a51f5de64773efd421c85d594c69038acbb7b532e3d1f1 -->
 # Artefactos del desarrollo de software
 
 Este documento aplica [Knowledge Assembly](../knowledge-assembly.md) al desarrollo de software. Define los roles del ciclo de desarrollo, los artefactos concretos que proveen y requieren, sus atributos y las técnicas propias del dominio. Los conceptos de receptor, propósito, configuración textual, función textual, bloque, técnica, rol y atributos son los del marco.
@@ -186,6 +186,10 @@ El atributo de vigencia del marco (sección 6) se expresa en este dominio con el
 Los datos de la obsolescencia que un soporte no admite, como el reemplazo o la nota, los registra el CatálogoArtefactos o una extensión del propio soporte. El reemplazo se referencia siempre por identificador.
 
 Las interfaces publicadas, es decir, las API que otros sistemas consumen, son el caso más frecuente de obsolescencia con período de transición: quienes las consumen necesitan tiempo para pasar al reemplazo, y la fecha de retiro les indica hasta cuándo pueden seguir usándolas.
+
+### Ramas
+
+Cuando el proyecto trabaja con más de una rama, su estrategia de ramas es una DecisiónArquitectura: cuál es la rama de entrega, cuándo una unidad de trabajo abre su propia rama y cómo se integra. La aplica Gestión de configuración y cambios. La unidad de trabajo registra la rama en la que vive: la tarea en la herramienta de tareas (el campo `branch` de task-map) o el ítem de la herramienta de la organización. Incluir la unidad de trabajo en una rama creada para otra lo decide Gestión de configuración y cambios y se registra en la unidad que se incorpora, con la rama y el motivo. Lo integrado en la rama de entrega es vigente; lo que vive solo en una rama de trabajo es propuesto (sección 6 del marco, Vigencia y ramas).
 
 ### Prueba del receptor
 

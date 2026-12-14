@@ -22,6 +22,7 @@ SKIPPED_FOLDERS = {".git"}
 FRONT_MATTER = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)", re.S)
 HEADING = re.compile(r"^(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$")
 FENCE = re.compile(r"^\s*(```|~~~)")
+GHERKIN_SCENARIO = re.compile(r"^\s*(?:Scenario|Scenario Outline|Escenario|Esquema del escenario):\s*(.+?)\s*$")
 TABLE_ROW = re.compile(r"^\s*\|(.+)\|\s*$")
 SEPARATOR_ROW = re.compile(r"^\s*\|?[\s:|-]*-{3,}[\s:|-]*$")
 YAML_TITLE = re.compile(r"^[ \t]+title:[ \t]*['\"]?(.+?)['\"]?[ \t]*$", re.M)
@@ -544,6 +545,88 @@ class FileStore:
                     self._relate(replacement, artifact_id, self.replacement, location, typed_check=False)
 
     # Queries the rules ask the store
+
+    def _text_of(self, artifact_id):
+        artifact = self._artifacts.get(artifact_id)
+        if not artifact or artifact.kind not in ("file", "fixed", "component") or not artifact.locations:
+            return None
+        path = self.root / artifact.locations[0].ref
+        return self._read(path) if path.is_file() else None
+
+    def block_lines(self, artifact_id, block_names=None):
+        """Lines of the blocks whose heading is one of the names, with their subsections; every line without names."""
+        text = self._text_of(artifact_id)
+        if text is None:
+            return []
+        lines = text.splitlines()
+        if not block_names:
+            return lines
+        wanted = {name.lower() for name in block_names}
+        found, level, in_fence = [], None, False
+        for line in lines:
+            if FENCE.match(line):
+                in_fence = not in_fence
+            heading = None if in_fence else HEADING.match(line)
+            if heading:
+                depth = len(heading.group(1))
+                if level is not None and depth <= level:
+                    level = None
+                if level is None and clean(heading.group(2)).lower() in wanted:
+                    level = depth
+                    continue
+            if level is not None:
+                found.append(line)
+        return found
+
+    def elements(self, artifact_id, spec):
+        """Names of the elements of an artifact that fine coverage counts (C-040), read as the spec says."""
+        source = spec.get("from")
+        if source == "pattern":
+            text = self._text_of(artifact_id) or ""
+            names = re.findall(spec.get("pattern", ""), text) if spec.get("pattern") else []
+        else:
+            lines = self.block_lines(artifact_id, titles(spec["block"]) if spec.get("block") else None)
+            names = []
+            if source == "subheadings":
+                levels = [len(m.group(1)) for m in (HEADING.match(line) for line in lines) if m]
+                top = min(levels) if levels else None
+                in_fence = False
+                for line in lines:
+                    if FENCE.match(line):
+                        in_fence = not in_fence
+                        continue
+                    match = None if in_fence else HEADING.match(line)
+                    if match and len(match.group(1)) == top:
+                        names.append(clean(match.group(2)))
+                    scenario = GHERKIN_SCENARIO.match(line)
+                    if scenario:
+                        names.append(clean(scenario.group(1)))
+            elif source == "table-column":
+                column, header, row_number = spec.get("column"), None, 0
+                for line in lines:
+                    cells = table_cells(line)
+                    if cells is None:
+                        if not SEPARATOR_ROW.match(line):
+                            header = None
+                        continue
+                    if header is None:
+                        header = [cell.lower() for cell in cells]
+                        row_number = 0
+                        continue
+                    row_number += 1
+                    if column and column.lower() in header:
+                        value = cells[header.index(column.lower())] if header.index(column.lower()) < len(cells) else ""
+                        if value:
+                            names.append(value)
+                    else:
+                        names.append(str(row_number))
+        seen, unique = set(), []
+        for name in names:
+            name = (name[0] if isinstance(name, tuple) else name).strip()
+            if name and name not in seen:
+                seen.add(name)
+                unique.append(name)
+        return unique
 
     def catalog(self):
         """What the catalog says: its entries and its obsolete rows, each with where it is written."""

@@ -1,4 +1,4 @@
-<!-- source: retrieval-and-composition.md | source-hash: sha256:de7b41268feed2826bd6619e2a0cac540edc3f04eb1c9770e368aa4b8aac5ea1 -->
+<!-- source: retrieval-and-composition.md | source-hash: sha256:99fbc1c96770a60d2e6b9873f9b705740135ba6a926c479c74646c4758d73643 -->
 # Recuperación y composición de artefactos
 
 Este documento desarrolla los principios de recuperación de [Knowledge Assembly](knowledge-assembly.md) (sección 7). Describe cómo los artefactos alimentan una base de recuperación, cómo se consulta esa base y cómo la recuperación compone artefactos a pedido. Las consultas se ofrecen a personas y agentes mediante un servidor MCP (*Model Context Protocol*).
@@ -89,7 +89,7 @@ El índice es un soporte derivado de los artefactos y se mantiene sincronizado c
 - **Integración** de una unidad de trabajo en un artefacto de sistema: los bloques integrados se indexan en el artefacto de sistema, y los de la unidad de trabajo quedan como obsoletos, con el artefacto de sistema como reemplazo.
 - **Obsolescencia detectada:** los bloques se marcan con la fecha de detección.
 - **Obsolescencia de una parte** de un artefacto que consumen otros sistemas: el elemento se marca con sus datos de obsolescencia, y el análisis de impacto lista lo relacionado para revisarlo.
-- **Versión propuesta:** se indexa aparte de la vigente y con su estado, para que el contexto para actuar nunca la incluya.
+- **Versión propuesta:** se indexa aparte de la vigente y con su estado, para que el contexto para actuar nunca la incluya como vigente. El contexto para actuar en la rama de trabajo que la prepara la incluye rotulada como propuesta (sección 6 del marco, Vigencia y ramas).
 
 Las reglas de consistencia de la vigencia (sección 6 del marco) se aplican también al índice.
 

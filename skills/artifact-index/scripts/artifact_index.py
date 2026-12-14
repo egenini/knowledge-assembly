@@ -184,6 +184,8 @@ class Index:
         self.obsolete_values = {str(value).lower() for value in status.get("obsolete", [])}
         self.replacement = config.get("replacement", "replaces")
         self.constraints = set(config.get("constraints", []))
+        # Relations with "propagates": false are followed only from the element asked for (C-045).
+        self.local_relations = {spec.get("name") for spec in config.get("relations", []) if spec.get("propagates") is False}
         types = config.get("types", [])
         self.external_prefixes = {spec["prefix"] for spec in types if spec.get("external") and spec.get("prefix")}
         registry = config.get("registry") or {}
@@ -337,14 +339,19 @@ class Index:
             distance += 1
             following = []
             for target in frontier:
-                for relation in self.incoming[target]:
+                # Propagating relations first, so an artifact reached by both kinds keeps walking.
+                for relation in sorted(self.incoming[target], key=lambda item: item.name in self.local_relations):
                     source = relation.source
                     if relation.name in (MENTIONS, self.replacement) or source in visited or source not in self.artifacts:
                         continue
                     if self.is_obsolete(source):
                         continue
+                    local = relation.name in self.local_relations
+                    if local and distance > 1:
+                        continue
                     visited.add(source)
-                    following.append(source)
+                    if not local:
+                        following.append(source)
                     level = {"distance": distance, "relation": relation.name, "to": target,
                              "location": relation.location.to_dict(), "artifact": self.describe(source, content)}
                     if distance == 1 and entry.get("obsolete"):

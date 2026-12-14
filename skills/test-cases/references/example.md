@@ -15,7 +15,12 @@ covers: [RF-112, LD-04, API-03]
 |---|---|
 | RF-112, delivery note of the customer | C1 |
 | RF-112, delivery note of another customer | C2 |
+| LD-04, rule 1 | C1 |
+| LD-04, rule 2 | C2 |
+| API-03, getNote | C1, C2 |
 | RNF-007 | C3 |
+
+Coverage review: 2026-12-14, QA; none.
 
 ## Preparation
 

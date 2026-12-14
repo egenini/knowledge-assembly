@@ -1,4 +1,4 @@
-<!-- source: knowledge-assembly.md | source-hash: sha256:57cb6fe033b5e67a963c3efabc8bc7dd9759fb838b355b5f41e4b5996dc9ecd1 -->
+<!-- source: knowledge-assembly.md | source-hash: sha256:c70d03c214a748c8359910ef428e69303962d9625fa5c6850a02a03f2058e619 -->
 # Knowledge Assembly
 
 Este marco clasifica los artefactos de comunicación que llevan el conocimiento sobre un sistema. Su objetivo es comunicar, no documentar: tiene éxito cuando quien recibe un artefacto, persona o agente, actúa correctamente con él (sección 1, Éxito de la comunicación). *Sistema* designa aquí, en sentido amplio, aquello sobre lo que tratan los artefactos: un sistema de software, un proceso de una organización o una normativa. La aplicación del marco al desarrollo de software está en [Artefactos del desarrollo de software](domains/software-development.md).
@@ -398,6 +398,8 @@ Un artefacto es **vigente** cuando quien lo recibe puede actuar a partir de él.
 - **Retirado:** cumplió su fecha de retiro.
 
 Una versión nueva convive con la vigente mientras está propuesta. Cada versión indica la versión de la que proviene. Una versión propuesta declara su estado y vive aparte de la vigente: lo que se publica, se genera o se entrega a un receptor para actuar se arma solo con versiones vigentes, y una versión propuesta se muestra solo rotulada como tal, por ejemplo para revisarla.
+
+**Vigencia y ramas.** Cuando los artefactos viven en un control de versiones con ramas, vigente es lo integrado en la rama de entrega que define la estrategia de ramas del proyecto. Cada evolución pertenece a una unidad de trabajo, y es la unidad, no el artefacto, la que registra en qué rama vive: una nueva, según la estrategia, cuando no tiene, o la que ya tiene. Incluir una evolución en una rama creada para otra unidad de trabajo cambia lo que se entrega junto: lo decide el rol con autoridad sobre las entregas, y la unidad de trabajo que se incorpora registra la rama y el motivo. Dentro de una rama de trabajo la versión nueva sigue propuesta. Una versión que reemplaza pasa a vigente al integrarse en la rama de entrega; una que convive es otro artefacto en la misma línea de versiones. El contexto para actuar en una rama de trabajo incluye la versión propuesta como objetivo del trabajo, rotulada como propuesta, nunca como vigente. Las ramas de mantenimiento de versiones entregadas del sistema no son evoluciones de un artefacto: cada una tiene su propio conjunto de artefactos vigentes.
 
 **Datos de la obsolescencia.** Un artefacto obsoleto indica:
 

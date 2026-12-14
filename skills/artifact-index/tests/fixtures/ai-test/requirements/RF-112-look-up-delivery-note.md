@@ -23,4 +23,14 @@ The system shows the delivery note. See also RF-200 and LD-09.
 
 ## Acceptance criteria
 
+### Delivery note of the customer
+
 Given customer C-01 ...
+
+### Delivery note of another customer
+
+Given customer C-02 ...
+
+### Note that does not exist
+
+Given no delivery note 999 ...

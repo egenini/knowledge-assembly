@@ -186,6 +186,10 @@ The ArtifactCatalog or an extension of the medium itself records the obsolescenc
 
 Published interfaces, that is, the APIs that other systems consume, are the most frequent case of obsolescence with a transition period: their consumers need time to move to the replacement, and the retirement date tells them until when they can keep using them.
 
+### Branches
+
+When the project works with more than one branch, its branching strategy is an ArchitectureDecision: which branch is the delivery branch, when a work unit opens its own branch and how it is integrated. Configuration and Change Management applies it. The work unit records the branch where it lives: the task in the task tool (the `branch` field of task-map) or the issue of the organization's tool. Including the work unit in a branch created for another one is decided by Configuration and Change Management and recorded in the work unit that joins, with the branch and the reason. What is integrated into the delivery branch is current; what lives only in a work branch is proposed (section 6 of the framework, Currency and branches).
+
 ### Recipient check
 
 The recipient check of the framework (section 6) applies in this domain to the ArchitectureDecision, the FunctionalRequirement, the NonFunctionalRequirement and the DecisionLogic when they move to `accepted`, and to the triggered review of the accumulative artifacts. In the four types by states it is recorded in the header fields `recipient-check`, with the date, and `recipient-roles`, with the requiring roles that found no open lack; in the accumulative artifacts, its result goes with the review. The authority hook (`hooks/authority_guard.py`) warns the person when an artifact moves to `accepted` without `recipient-check`, and does not block the change. The recipient-check skill runs it with one agent of each requiring role.

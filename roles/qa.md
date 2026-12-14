@@ -13,7 +13,7 @@ Quality assurance: the system meets what was specified.
 ## Concerns
 
 - Each FunctionalRequirement has cases that verify its acceptance criteria, and each NonFunctionalRequirement a way to measure it.
-- Coverage: which requirements, DecisionLogic rules and contracts have cases, and which do not.
+- Coverage: which requirements, DecisionLogic rules and contracts have cases, and which do not, and whether each case verifies what it names.
 - Contracts (API, SharedResource): they are verified, and a change is tested against what the consumers in the ConsumerRegistry use.
 - The ServiceObjectives, which are measured before they are committed.
 - The controls of the ThreatModel, which are verified.

@@ -32,6 +32,8 @@ covers: [RF-001, RF-002, RF-003, RF-004]
 | RF-002, two steps | C12 |
 | RF-002, element not found | C13 |
 | RF-003, transitive by distance | C14 |
+| RF-003, relation that does not propagate | C42 |
+| RF-003, relation that propagates by the project's configuration | C43 |
 | RF-003, mentions apart | C15 |
 | RF-003, consumers of an API | C16 |
 | RF-003, registry not configured | C17 |
@@ -46,6 +48,11 @@ covers: [RF-001, RF-002, RF-003, RF-004]
 | RF-004, requirement without case | C23 |
 | RF-004, scope of a change | C24 |
 | RF-004, only warnings | C25 |
+| RF-004, acceptance criterion without case | C44 |
+| RF-004, rule without case | C45 |
+| RF-004, operation without case | C46 |
+| RF-004, element listed as not covered | C47 |
+| RF-004, Gherkin scenarios as criteria | C48 |
 | RF-004, date of the recipient check (a header date field) | C41 |
 | RF-004, Rules table, each severity | Not covered: C19 to C25 sample it |
 | RF-002 and RF-003, --content and --json | Not covered, except C35 and C38 (--json) |

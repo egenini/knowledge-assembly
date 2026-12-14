@@ -10,17 +10,17 @@ A project accumulates communication artifacts: requirements, business rules, arc
 
 > **You:** What has to be reviewed if we change the old visibility rule, LD-03?
 >
-> **Agent:** LD-03 is obsolete; it was replaced by LD-04, so the change should probably be made there. RF-112, the delivery note lookup, still applies LD-03 and must move to LD-04. Two steps away, the response time requirement, the REST decision and the lookup test cases depend on RF-112.
+> **Agent:** LD-03 is obsolete; it was replaced by LD-04, so the change should probably be made there. RF-112, the delivery note lookup, still applies LD-03 and must move to LD-04. Two steps away, the lookup test cases and the delivery notes service depend on RF-112. The response time requirement and the REST decision are only related to RF-112, so they do not appear: a relation that only says two artifacts share a topic counts one step, not more.
 
 The agent gets this from one query, `impact LD-03`, computed from the files of the project; nothing is stored apart.
 
 ## What you can do
 
 - **Gather what you need to work on an element**: the rules it applies, where it comes from, what it gathers, its current replacement and the constraints that reach it — also from the path of a code file.
-- **Know what a change affects**: what references the element, step by step, the loose mentions apart, and the components of other systems that consume it.
+- **Know what a change affects**: what references the element, step by step through the relations that carry a dependency (a relation such as `related` counts only one step), the loose mentions apart, and the components of other systems that consume it.
 - **Find who still uses something obsolete**, and what each one must move to.
-- **Check the artifacts**: references to things that do not exist or are of the wrong type, obsolete artifacts without a replacement, missing fields and sections, and requirements no test verifies.
-- **Adapt it to your project**: which folders, identifiers, statuses and relations it reads is set in a configuration file.
+- **Check the artifacts**: references to things that do not exist or are of the wrong type, obsolete artifacts without a replacement, missing fields and sections, requirements no test verifies, and acceptance criteria, rules and operations without a case.
+- **Adapt it to your project**: which folders, identifiers, statuses and relations it reads, which relations carry the impact further and which elements of each artifact must have a case is set in a configuration file.
 
 ## What it does not do
 

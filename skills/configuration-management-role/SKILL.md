@@ -1,8 +1,8 @@
 ---
 name: configuration-management-role
-description: Takes the point of view of the Configuration and change management role in software development - versions, deliveries and the control of changes - so the agent notices what this role watches and steps in when it must. Use when preparing a delivery or acting as release or configuration manager, and whenever the work touches what this role owns: a delivery is being prepared, a change arrives without its origin, a change breaks the compatibility of an API or shared resource, an artifact is created, moved or retired, a decision changes the versioning, branching or delivery strategy, or someone asks what changed between two versions.
+description: Takes the point of view of the Configuration and change management role in software development - versions, deliveries and the control of changes - so the agent notices what this role watches and steps in when it must. Use when preparing a delivery or acting as release or configuration manager, and whenever the work touches what this role owns: a delivery is being prepared, a change arrives without its origin, a change breaks the compatibility of an API or shared resource, an artifact is created, moved or retired, a decision changes the versioning, branching or delivery strategy, work must be included in a branch created for other work, or someone asks what changed between two versions.
 metadata:
-  version: "1.2"
+  version: "1.3"
   derived-from: roles/configuration-and-change-management.md
 ---
 
@@ -22,6 +22,7 @@ Watch these in any artifact or conversation, even when Configuration and change 
 - Incompatible changes to API and SharedResource, which are announced in the Changelog.
 - The artifact catalog (ArtifactCatalog) says which artifacts exist, where they are and in which version.
 - Branches, code integration and deliveries, following the strategy in force.
+- Each evolution of an artifact lives in the branch its work unit records, and becomes current only when it is integrated into the delivery branch.
 
 ## Triggers
 
@@ -34,6 +35,7 @@ Step in when one of these happens, even if nobody asked:
 | A change breaks the compatibility of an API or a SharedResource | Mark it as incompatible in the Changelog and in the version number. |
 | An artifact is created, moved or retired | Update the ArtifactCatalog. |
 | An architecture decision (ArchitectureDecision) changes the versioning, branching or delivery strategy | Apply it in the delivery process. |
+| An evolution or a work unit must be included in a branch created for another work unit | Decide whether it is included, since it changes what is delivered together, and record the branch and the reason in the work unit that joins. |
 | Someone needs to know what changed between two versions | Answer from the Changelog and version control. |
 
 ## Artifacts

@@ -4,9 +4,10 @@ They run on the same index as the queries (artifact_index.Index) and on what
 the store says of the catalog. Each finding is an error or a warning, with a
 code, the artifact it concerns, the values of its message and where it is.
 The families: graph, currency, catalog, structure against the rules each type
-declares in the configuration, and gross coverage (a current requirement that
-no test case verifies). Requires Python 3.8 or later; only the standard
-library is used.
+declares in the configuration, gross coverage (a current requirement that
+no test case verifies) and fine coverage (an acceptance criterion, a rule or an
+operation that the coverage of its test cases does not name). Requires Python
+3.8 or later; only the standard library is used.
 """
 
 import datetime
@@ -55,6 +56,7 @@ CHECK_TEXTS = {
         "missing-block": "has no block {block}",
         "file-name": "the file name {file} does not start with its identifier",
         "not-verified": "no current test case verifies it ({relations})",
+        "element-not-verified": "{element} '{name}' is not named in the coverage of {sources}",
     },
     "es": {
         "check.title": "Validación de los artefactos",
@@ -90,6 +92,7 @@ CHECK_TEXTS = {
         "missing-block": "no tiene el bloque {block}",
         "file-name": "el nombre del archivo {file} no empieza con su identificador",
         "not-verified": "ningún caso de prueba vigente lo verifica ({relations})",
+        "element-not-verified": "{element} '{name}' no figura en la cobertura de {sources}",
     },
 }
 
@@ -146,6 +149,7 @@ class Checker:
         self.check_catalog()
         self.check_structure()
         self.check_coverage()
+        self.check_fine_coverage(texts)
         if scope is not None:
             self.findings = [finding for finding in self.findings if finding["id"] in scope]
         order = {ERROR: 0, WARNING: 1}
@@ -306,3 +310,43 @@ class Checker:
             if not verified:
                 self.add(WARNING, "not-verified", artifact_id, self.first_location(artifact_id),
                          relations=", ".join(sorted(relations)))
+
+    def check_fine_coverage(self, texts):
+        """Each element (criterion, rule, operation) named in the coverage of a case that verifies its artifact (C-040)."""
+        coverage = self.config.get("coverage") or {}
+        relations = set(coverage.get("relations", []))
+        if not relations or not hasattr(self.store, "elements"):
+            return
+        gross_types = set(coverage.get("types", []))
+        blocks = {spec["name"]: titles(spec["block"]) for spec in self.config.get("relations", [])
+                  if spec.get("name") in relations and spec.get("block")}
+        index = self.index
+        for spec in coverage.get("fine", []):
+            types = set(spec.get("types", []))
+            statuses = {str(value).lower() for value in spec.get("statuses", [])}
+            label = spec.get("element", "element")
+            if isinstance(label, dict):
+                label = label.get(texts.language) or next(iter(label.values()), "element")
+            pattern = spec.get("name-pattern", "{name}")
+            for artifact_id, artifact in index.artifacts.items():
+                if artifact.type_key not in types and artifact.type not in types:
+                    continue
+                if index.is_obsolete(artifact_id) or (statuses and artifact.status.lower() not in statuses):
+                    continue
+                sources = sorted({relation.source for relation in index.incoming[artifact_id]
+                                  if relation.name in relations and relation.source in index.artifacts
+                                  and not index.is_obsolete(relation.source)})
+                if not sources and (artifact.type_key in gross_types or artifact.type in gross_types):
+                    continue  # gross coverage already warns about it
+                lines = []
+                for source in sources:
+                    names = [name for relation in index.incoming[artifact_id] if relation.source == source
+                             for name in blocks.get(relation.name, [])]
+                    lines += self.store.block_lines(source, names or None)
+                own_id = re.compile(r"(?<![\w-])" + re.escape(artifact_id) + r"(?![\w-])")
+                lines = [line for line in lines if own_id.search(line)]
+                for name in self.store.elements(artifact_id, spec):
+                    named = re.compile(r"(?<!\w)" + pattern.replace("{name}", re.escape(name)) + r"(?!\w)", re.I)
+                    if not any(named.search(line) for line in lines):
+                        self.add(WARNING, "element-not-verified", artifact_id, self.first_location(artifact_id),
+                                 element=label, name=name, sources=", ".join(sources) or "-")

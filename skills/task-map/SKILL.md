@@ -4,7 +4,7 @@ description: Keeps a project's tasks - each a piece of work with a verifiable re
 license: MIT (scripts) and CC-BY-4.0 (text); see LICENSE and LICENSE-CC-BY-4.0.txt
 compatibility: Requires Python 3.8 or later (standard library only).
 metadata:
-  version: "0.2"
+  version: "0.3"
 ---
 
 # Task map
@@ -35,6 +35,7 @@ Pass `--lang` with the language of the conversation on the first `new`; later ru
 | `role`, `skills` | The role that does it and the skills it needs, when they apply. |
 | `depends-on` | Tasks that must be `done` before it starts. The only kind of dependency. |
 | `part-of` | Its parent task, when it is a subtask. |
+| `branch` | Optional: the version control branch where the work lives, when the project works with branches. Including the task in a branch created for another task is recorded in its Log, with the branch and the reason. |
 | `priority`, `due` | Optional: `high`, `normal` or `low` to choose among ready tasks; `due` for an external deadline. |
 | `cause`, `unblocked-by` | Only when `blocked`: why it stopped and what releases it. |
 | `## Order` / `## Orden` | The instruction in the imperative, with what is needed to do it without asking ("Implement RF-001 according to its specification and run GEC-01"). |

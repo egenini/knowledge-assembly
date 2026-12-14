@@ -7,6 +7,7 @@ origin: system
 
 ## Rules
 
-| Customer | Result |
-|---|---|
-| own | visible |
+| # | Customer | Result |
+|---|---|---|
+| 1 | own | visible |
+| 2 | other | hidden |

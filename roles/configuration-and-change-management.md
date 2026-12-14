@@ -18,6 +18,7 @@ Versions, deliveries and the control of changes.
 - Breaking changes in APIs and SharedResources, which are announced in the Changelog.
 - The ArtifactCatalog tells which artifacts exist, where they are and in which version.
 - Branches, code integration and deliveries, according to the current strategy.
+- Each evolution of an artifact lives in the branch its work unit records, and becomes current only when it is integrated into the delivery branch.
 
 ## Triggers
 
@@ -28,6 +29,7 @@ Versions, deliveries and the control of changes.
 | A change breaks the compatibility of an API or a SharedResource | Mark it as breaking in the Changelog and in the version number |
 | An artifact is created, moved or retired | Update the ArtifactCatalog |
 | An ArchitectureDecision changes the versioning, branching or delivery strategy | Apply it in the delivery process |
+| An evolution or a work unit must be included in a branch created for another work unit | Decide whether it is included, since it changes what is delivered together, and record the branch and the reason in the work unit that joins |
 | Someone needs to know what changed between two versions | Answer from the Changelog and version control |
 
 ## Artifacts

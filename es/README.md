@@ -1,4 +1,4 @@
-<!-- source: README.md | source-hash: sha256:9a7b79bbc55a0c3383dcc4cb032207111e94b8bb98108d6b550795e8bab9b625 -->
+<!-- source: README.md | source-hash: sha256:873c5c53256f04ceee1d6836e35a48ec1492529e7b59f3ddaeef2269a6c2fc6b -->
 # Knowledge Assembly
 
 Permite que personas y agentes de IA trabajen sobre el mismo sistema de software con el mismo conocimiento: cada requisito, decisión, contrato, modelo y guía se escribe para que los dos puedan encontrarlo, entenderlo y actuar con él, y solo las personas toman las decisiones.
@@ -27,7 +27,7 @@ Cada artefacto de comunicación (un requisito, una regla, un contrato, un modelo
 - **Comprobar, antes de aceptar un artefacto, que se puede actuar con él**: un agente de cada rol que lo recibe dice qué haría con él y qué le falta, y el hook avisa cuando se acepta un requisito, una regla o una decisión de arquitectura sin esa prueba.
 - **Saber qué artefactos necesita un sistema**, quién provee cada uno y quién lo usa.
 - **Incorporar lo que ya tenés** (documentos, páginas de wiki, diagramas), clasificándolo y evaluando cada pieza contra su ficha.
-- **Conocer el contexto de un cambio y su impacto** antes de hacerlo, y verificar los artefactos en busca de referencias rotas y partes faltantes.
+- **Conocer el contexto de un cambio y su impacto** antes de hacerlo, y verificar los artefactos en busca de referencias rotas, partes faltantes, y criterios de aceptación, reglas y operaciones sin caso de prueba.
 - **Dejar temas y retomarlos** entre sesiones, y llevar como tareas el trabajo que queda.
 - **Mejorar el marco con el uso**: cada cambio a una ficha, un rol o una skill registra la señal que lo disparó y el efecto que debería tener, y ese efecto se comprueba después.
 

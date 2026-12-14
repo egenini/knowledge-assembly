@@ -108,6 +108,7 @@ An artifact is obsolete when its status is one of `obsolete` (case-insensitive) 
 - `in-types`: prefixes, fixed ids or type names where the relation is read; empty or absent means every type.
 - `target-types`: prefixes or type names the relation accepts as its target; absent means every type. A target of another type is read as a mention, with its location, and `check` warns with the type expected, also when the target does not exist.
 - `same-type`: `true` when the target must be of the same type as the source, as in a replacement. The replacements the catalog declares are not restricted: an incorporated artifact can be replaced by an artifact of another type.
+- `propagates`: `false` when the impact query follows the relation only from the element asked for, at distance 1: what it reaches appears, and the walk does not go on from it. Absent or `true`, the walk goes on. Criterion: a relation propagates when it expresses a dependency, that is, the source was built on the content of the target, so a change of the target can force a change of the source and of what depends on it (`applies-rule`, `verifies`, `origin`, `evolves-from`, `depends-on`). It does not propagate when it only says that two elements share a topic (`related`) or records history (`arises-from`, `recorded-in`). The configuration of the domain sets the value of each relation; a project overrides it in its own configuration, and an override that repeats across projects is a signal to change the domain.
 - An identifier outside the known blocks is a `mentions` relation, with the heading and the line where it appears, unless the artifact already has a typed relation to it.
 - The relations are stored in the direction they are written; the impact query walks them backwards.
 - When two configurations are merged, a relation replaces the one with the same name.
@@ -145,6 +146,25 @@ An entry of an artifact that the paths did not find (one that lives in a tool or
 ```
 
 The check command warns about each current artifact of those types (prefixes or type names), with one of those statuses when `statuses` is given, that no current artifact reaches through one of those relations.
+
+`fine` adds fine coverage: each element of an artifact (an acceptance criterion, a rule, an operation) must be named in the coverage of a current artifact that reaches it through one of the `relations`. The coverage read is the block of that relation (`Coverage` for `verifies`), and an element is named when a line has the identifier of the artifact and the name of the element; a line that lists it as not covered counts too.
+
+```json
+"fine": [
+  { "types": ["RF"], "element": { "en": "acceptance criterion", "es": "criterio de aceptación" },
+    "block": { "en": "Acceptance criteria", "es": "Criterios de aceptación" }, "from": "subheadings", "statuses": ["accepted"] },
+  { "types": ["LD"], "element": { "en": "rule", "es": "regla" }, "block": { "en": "Rules", "es": "Reglas" },
+    "from": "table-column", "column": "#", "name-pattern": "(?:rule|regla|#)\\s*{name}", "statuses": ["accepted"] },
+  { "types": ["API"], "element": { "en": "operation", "es": "operación" }, "from": "pattern",
+    "pattern": "operationId[\"']?\\s*:\\s*[\"']?([A-Za-z0-9_.-]+)" }
+]
+```
+
+- `types`, `statuses`: which artifacts are checked, as in gross coverage; without `statuses`, every current one.
+- `element`: the name of the element in the messages, per language.
+- `from`: how the elements are read. `subheadings`: the headings of the first level inside `block`, and the `Scenario:` lines of a Gherkin block. `table-column`: the values of `column` in the tables of `block`, or the row number when the table has no such column. `pattern`: the first group of the regular expression `pattern` over the whole artifact, such as the operationId of each operation of an OpenAPI contract.
+- `name-pattern`: how the coverage names an element, a regular expression where `{name}` is the name; by default, the name itself, without distinguishing case.
+- An artifact that no current artifact reaches gets no fine warnings when gross coverage already warns about it.
 
 ## Registry
 

@@ -2,7 +2,7 @@
 id: RF-003
 title: Show the impact of changing an element
 status: proposed
-source: C-032, C-038, C-044
+source: C-032, C-038, C-044, C-045
 related: [RF-001]
 ---
 
@@ -19,15 +19,28 @@ As a person or an agent about to change an artifact, an API or a shared resource
 3. An obsolete artifact that references the element is left out.
 4. When the element is an API or a shared resource and the consumer registry is configured, it lists the components of other systems that consume it, with the operations or resources they use; when the registry is not configured, it says the consumers of other systems are unknown.
 5. A cycle of relations ends the walk at the artifacts already visited.
-6. When the element is obsolete, the answer starts by saying so, with its chain of replacements up to the current one (or that it has none) and the suggestion to ask for the impact of the current one to change it; the walk is the same, and each artifact at distance 1 is marked with the replacement it must move to.
+6. A relation that the configuration marks with `"propagates": false` is followed only from the element: what it reaches appears at distance 1 and the walk does not go on from it.
+7. When the element is obsolete, the answer starts by saying so, with its chain of replacements up to the current one (or that it has none) and the suggestion to ask for the impact of the current one to change it; the walk is the same, and each artifact at distance 1 is marked with the replacement it must move to.
 
 ## Acceptance criteria
 
 ### Transitive by distance
 
-Given RF-112 applies LD-04 and RNF-007 is related to RF-112
+Given RF-112 applies LD-04, RNF-007 is related to RF-112 and related does not propagate
 When impact LD-04 runs
-Then RF-112 appears at distance 1 through applies-rule and RNF-007 at distance 2 through related
+Then RF-112 appears at distance 1 through applies-rule and RNF-007 does not appear
+
+### Relation that does not propagate
+
+Given RNF-007 is related to RF-112 and related does not propagate
+When impact RF-112 runs
+Then RNF-007 appears at distance 1 through related
+
+### Relation that propagates by the project's configuration
+
+Given the project's configuration overrides related with "propagates": true
+When impact LD-04 runs
+Then RNF-007 appears at distance 2 through related
 
 ### Mentions apart
 
@@ -67,4 +80,4 @@ Then the answer says RF-140 is obsolete and has no current replacement
 
 ## Scope
 
-- Open: the walk follows related in both kinds of artifact, so a change of a rule reaches the architecture decisions related to the requirements that apply it. It is to be seen on a real project whether that is signal or noise.
+- Decided in C-045: `related`, `arises-from` and `recorded-in` do not propagate in the configuration of the software domain. The real test (T-001) checks whether what appears at distance 2 or more is signal.

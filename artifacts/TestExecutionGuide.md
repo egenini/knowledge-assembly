@@ -49,6 +49,8 @@ The TestExecutionGuide sets how the system is verified: which cases test each re
 
 - **What can be automated is automated.** A case that can run as an automatic test lives in the project's test tool; the guide references it.
 - **Each case traces to what it verifies.** Each case names the requirement, the rule or the operation it verifies, by identifier.
+- **Coverage names each element.** Each row of the Coverage block names the identifier and the element it covers: the title of the acceptance criterion, the number of the rule of the decision table ("rule 2") or the operation of the contract by its operationId. A script can then count the elements without a case, as the check command of artifact-index does.
+- **An agent reviews what the count does not see.** Whether each case verifies what it names is reviewed by an agent in the QA role, who writes the result as the last line of the Coverage block: `Coverage review: YYYY-MM-DD, role; lacks found, or none`.
 - **A defect leaves its case.** Each defect found adds the case that detects it.
 - **The execution reports the result.** An agent reports the result of the cases it ran, with their evidence, and states which ones it did not run.
 - **The verdict belongs to a person.** A person with authority over QA gives the verdict on a delivery.
@@ -68,7 +70,12 @@ covers: [RF-112, LD-04, API-03]
 |---|---|
 | RF-112, delivery note of the customer | C1 |
 | RF-112, delivery note of another customer | C2 |
+| LD-04, rule 1 | C1 |
+| LD-04, rule 2 | C2 |
+| API-03, getNote | C1, C2 |
 | RNF-007 | C3 |
+
+Coverage review: 2026-12-14, QA; none.
 
 ## Preparation
 

@@ -3,4 +3,10 @@ info:
   title: Delivery notes API
   version: 2.3.0
   x-artifact-id: API-03
-paths: {}
+paths:
+  /notes/{number}:
+    get:
+      operationId: getNote
+  /notes:
+    get:
+      operationId: listNotes

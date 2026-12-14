@@ -1,4 +1,4 @@
-<!-- source: artifacts/TestExecutionGuide.md | source-hash: sha256:8e51f592da9c00cc7aca7ee4e30838f246b65272849138fd7e3a0601c87f119f -->
+<!-- source: artifacts/TestExecutionGuide.md | source-hash: sha256:f8e790cb34421d41681c86f1fa3246ce7e66329929a30a5d006328f6019d167c -->
 # GuíaEjecuciónCasos
 
 ## Ficha
@@ -50,6 +50,8 @@ La GuíaEjecuciónCasos establece cómo se verifica el sistema: qué casos prueb
 
 - **Lo automatizable se automatiza.** Un caso que se puede ejecutar como prueba automática vive en la herramienta de pruebas del proyecto; la guía lo referencia.
 - **Cada caso traza a lo que verifica.** Cada caso nombra el requisito, la regla o la operación que verifica, por identificador.
+- **La cobertura nombra cada elemento.** Cada fila del bloque Cobertura nombra el identificador y el elemento que cubre: el título del criterio de aceptación, el número de la regla de la tabla de decisión ("regla 2") o la operación del contrato por su operationId. Así un script puede contar los elementos sin caso, como hace el comando check de artifact-index.
+- **Un agente revisa lo que el conteo no ve.** Si cada caso verifica de verdad lo que nombra lo revisa un agente en el rol QA, que escribe el resultado como última línea del bloque Cobertura: `Revisión de la cobertura: AAAA-MM-DD, rol; faltas encontradas, o ninguna`.
 - **Un defecto deja su caso.** Cada defecto encontrado agrega el caso que lo detecta.
 - **El resultado lo informa la ejecución.** Un agente informa el resultado de los casos que ejecutó, con su evidencia, y dice cuáles no ejecutó.
 - **El veredicto es de una persona.** El veredicto de una entrega lo da una persona con autoridad sobre QA.
@@ -69,7 +71,12 @@ covers: [RF-112, LD-04, API-03]
 |---|---|
 | RF-112, remito del cliente | C1 |
 | RF-112, remito de otro cliente | C2 |
+| LD-04, regla 1 | C1 |
+| LD-04, regla 2 | C2 |
+| API-03, getNote | C1, C2 |
 | RNF-007 | C3 |
+
+Revisión de la cobertura: 2026-12-14, QA; ninguna.
 
 ## Preparación
 

@@ -398,6 +398,8 @@ An artifact is **current** when whoever receives it can act on it. Unlike the ot
 
 A new version coexists with the current one while it is proposed. Each version indicates the version it comes from. A proposed version declares its state and lives apart from the current one: what is published, generated or given to a recipient to act is assembled only from current versions, and a proposed version is shown only labeled as such, for example to review it.
 
+**Currency and branches.** When the artifacts live in a version control system with branches, current means what is integrated into the delivery branch that the project's branching strategy defines. Each evolution belongs to a work unit, and the work unit, not the artifact, records the branch where it lives: a new one, according to the strategy, when it has none, or the one it already has. Including an evolution in a branch created for another work unit changes what is delivered together: the role with authority over deliveries decides it, and the work unit that joins records the branch and the reason. Inside a work branch the new version stays proposed. A version that replaces becomes current when it is integrated into the delivery branch; one that coexists is another artifact in the same line of versions. The context to act in a work branch includes the proposed version as the target of the work, labeled as proposed, never as current. The maintenance branches of delivered versions of the system are not evolutions of an artifact: each one has its own set of current artifacts.
+
 **Obsolescence data.** An obsolete artifact indicates:
 
 - since when it is obsolete;
