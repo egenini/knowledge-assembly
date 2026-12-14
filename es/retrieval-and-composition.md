@@ -1,4 +1,4 @@
-<!-- source: retrieval-and-composition.md | source-hash: sha256:26705fd4d3c8348db6434eb80b91409ebf36efe240f114aec203ee0ef9079ffc -->
+<!-- source: retrieval-and-composition.md | source-hash: sha256:de7b41268feed2826bd6619e2a0cac540edc3f04eb1c9770e368aa4b8aac5ea1 -->
 # Recuperación y composición de artefactos
 
 Este documento desarrolla los principios de recuperación de [Knowledge Assembly](knowledge-assembly.md) (sección 7). Describe cómo los artefactos alimentan una base de recuperación, cómo se consulta esa base y cómo la recuperación compone artefactos a pedido. Las consultas se ofrecen a personas y agentes mediante un servidor MCP (*Model Context Protocol*).
@@ -66,6 +66,7 @@ Las relaciones del marco se registran como un grafo, que se recorre además de b
 |---|---|
 | Compone | Un artefacto compuesto y los artefactos que reúne; un artefacto y sus bloques |
 | Reemplaza | Un artefacto obsoleto y su reemplazo |
+| Evoluciona de | Un artefacto que convive con el original del que se elaboró, con identificador propio |
 | Origina | Un rol y los artefactos que provee |
 | Requiere | Un rol y los artefactos que requiere |
 | Especializa | Un tipo concreto y su tipo general |
@@ -87,6 +88,8 @@ El índice es un soporte derivado de los artefactos y se mantiene sincronizado c
 - **Cambio de estado** de vigencia: se actualizan los metadatos de sus bloques.
 - **Integración** de una unidad de trabajo en un artefacto de sistema: los bloques integrados se indexan en el artefacto de sistema, y los de la unidad de trabajo quedan como obsoletos, con el artefacto de sistema como reemplazo.
 - **Obsolescencia detectada:** los bloques se marcan con la fecha de detección.
+- **Obsolescencia de una parte** de un artefacto que consumen otros sistemas: el elemento se marca con sus datos de obsolescencia, y el análisis de impacto lista lo relacionado para revisarlo.
+- **Versión propuesta:** se indexa aparte de la vigente y con su estado, para que el contexto para actuar nunca la incluya.
 
 Las reglas de consistencia de la vigencia (sección 6 del marco) se aplican también al índice.
 

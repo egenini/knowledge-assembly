@@ -57,6 +57,7 @@ An interface is identified by the pair of producer and identifier (`CMP-02` and 
 - **One file per component.** Each component has its file `components/CMP-NN-name.md`, with its required interfaces, just as in the model the component owns its required interfaces. A producer that consumes nothing also has its file, with the empty list: this way it can be referenced.
 - **Validate on each change.** A script walks `components/` and checks that each reference exists, in the registry and in the repository of the producer. A broken reference is an error.
 - **Validate with the consumer-registry skill.** Its script `consumer_registry.py` validates the registry in text (`check`) and lists the consumers of an interface (`consumers`).
+- **The consumer learns of what becomes obsolete.** The check compares what each consumer uses with what is current in the producer, and warns about each operation or resource it uses that the producer marked obsolete, with since when, its retirement date and its replacement; an entry that does not list what it uses is warned about every obsolete part of the interface. Each warning starts the review of what is related (Knowledge Assembly, section 6).
 - **The model rules when it exists.** If the organization models, the text view is generated from the model and is not edited by hand.
 
 ## Example

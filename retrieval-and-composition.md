@@ -65,6 +65,7 @@ The framework's relations are recorded as a graph, which is traversed in additio
 |---|---|
 | Composes | A composite artifact and the artifacts it gathers; an artifact and its blocks |
 | Replaces | An obsolete artifact and its replacement |
+| Evolves from | An artifact that coexists with the original it was prepared from, with its own identifier |
 | Originates | A role and the artifacts it provides |
 | Requires | A role and the artifacts it requires |
 | Specializes | A concrete type and its general type |
@@ -86,6 +87,8 @@ The index is a medium derived from the artifacts and is kept synchronized with t
 - **Currency status change:** the metadata of its blocks are updated.
 - **Integration** of a work unit into a system artifact: the integrated blocks are indexed in the system artifact, and those of the work unit become obsolete, with the system artifact as their replacement.
 - **Obsolescence detected:** the blocks are marked with the detection date.
+- **Obsolescence of a part** of an artifact that other systems consume: the element is marked with its obsolescence data, and the impact analysis lists what is related to review it.
+- **Proposed version:** it is indexed apart from the current one and with its state, so that the context to act never includes it.
 
 The currency consistency rules (section 6 of the framework) also apply to the index.
 

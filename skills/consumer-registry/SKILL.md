@@ -3,7 +3,7 @@ name: consumer-registry
 description: Keeps the consumer registry (ConsumerRegistry), which records which component consumes which interface of another system (an API, a SharedResource or a package) and which operations or resources it uses, and answers who consumes an interface for an impact analysis. Use when an integration between systems comes up in the work, when an interface or a shared resource is about to change and its consumers are needed, when registering, changing or removing a consumer, or when validating the registry.
 compatibility: Requires Python 3.8 or later (standard library only).
 metadata:
-  version: "1.2"
+  version: "1.3"
   derived-from: artifacts/ConsumerRegistry.md
 ---
 
@@ -32,6 +32,18 @@ Whoever uses the skill acts in the Architecture role; when Architecture steps in
 4. Add the entry to the `requires` list of the consumer, with `origin: registered` and today's date.
 5. Run `check` and fix every error.
 6. Propose the change to the person, with the output of `check`.
+
+## Warn about obsolete parts
+
+`check` compares what each consumer uses with what is current in the producer, and warns about each used operation or resource that the producer marked obsolete, with since when, its retirement date and its replacement. An entry that does not list what it uses gets a warning with every obsolete part of the interface. It reads:
+
+| Interface | Obsolete part |
+|---|---|
+| OpenAPI, AsyncAPI 3 | `deprecated: true` in the operation, with `x-deprecated-since`, `x-retirement-date` and `x-replaced-by` (`none`: no replacement) |
+| Protocol Buffers | `option deprecated = true;` in the rpc, with `// x-deprecated-since:`, `// x-retirement-date:` and `// x-replaced-by:` comments above it or inside it |
+| SharedResource | `deprecated: true`, `deprecated-since`, `retirement-date` and `replaced-by` in the entry of the resource |
+
+For each warning, tell the consumer's owner what it uses, until when and what replaces it, and review with Architecture what else relates to it (Knowledge Assembly, section 6, Review of what is related).
 
 ## Answer who consumes an interface
 

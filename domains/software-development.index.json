@@ -663,6 +663,11 @@
       "same-type": true
     },
     {
+      "name": "evolves-from",
+      "field": "evolves-from",
+      "same-type": true
+    },
+    {
       "name": "arises-from",
       "field": "arises-from",
       "in-types": [

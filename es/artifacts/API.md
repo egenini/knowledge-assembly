@@ -1,4 +1,4 @@
-<!-- source: artifacts/API.md | source-hash: sha256:6046ff3ac506f8e20afdac4403f340af632904101a715724353cc96de8429ede -->
+<!-- source: artifacts/API.md | source-hash: sha256:14fa39a1d30cdc87a2a3ab11ad3c202c988a8008a6fad9ae5d49695098343eae -->
 # API
 
 ## Ficha
@@ -76,6 +76,8 @@ El identificador estable de la API (API-NN) va en el campo `info.x-artifact-id` 
 - **Lo que no tiene contrato va en otro artefacto.** Los archivos, las tablas y los elementos copiados que otro sistema consume sin una interfaz especificada se describen en un RecursoCompartido.
 - **La herramienta del formato valida el contrato.** Cada formato tiene validadores propios: Redocly CLI o Spectral para OpenAPI, AsyncAPI CLI para AsyncAPI y buf para Protocol Buffers. Un contrato que no pasó por un validador se entrega diciendo que no se validó.
 - **Un cambio incompatible se decide con los consumidores a la vista.** Antes de un cambio incompatible se consultan los consumidores en el RegistroConsumidores y Arquitectura analiza el impacto. Las herramientas de comparación (oasdiff para OpenAPI, `buf breaking` para Protocol Buffers) detectan los cambios incompatibles entre dos versiones. El cambio sube la versión mayor y queda en el RegistroCambios.
+- **Un elemento se retira pasando por la obsolescencia.** Una operación, un mensaje o un campo que se va a dar de baja se marca antes como obsoleto, con desde cuándo, su fecha de retiro, su reemplazo o la declaración de que no lo tiene, y una nota para el consumidor (Knowledge Assembly, sección 6). Va en el soporte: `deprecated: true` con las extensiones `x-deprecated-since`, `x-retirement-date` y `x-replaced-by` (`none` cuando no tiene reemplazo) en OpenAPI y AsyncAPI; en Protocol Buffers, `option deprecated = true;` en el rpc, o `[deprecated = true]` en un campo, con comentarios `// x-deprecated-since:`, `// x-retirement-date:` y `// x-replaced-by:` que llevan los mismos datos. El elemento se quita cuando se cumple su fecha de retiro, y antes se revisan sus consumidores (RegistroConsumidores).
+- **Una versión que convive es otra API.** Una versión nueva que se elabora aparte y sigue vigente junto a la anterior toma su propio identificador API-NN y declara `x-evolves-from` con el identificador de la original. Una versión que reemplaza a la vigente conserva el identificador. Una versión en elaboración declara su estado y nunca se publica como vigente.
 - **Contrato generado desde el código.** Cuando la especificación se genera a partir del código, el código es la fuente: los bloques se redactan en las anotaciones o comentarios que lee el generador, y la especificación generada se valida igual.
 
 ## Ejemplo

@@ -80,6 +80,85 @@ def parse_front_matter(text):
     return data
 
 
+KEY_LINE = re.compile(r"""^(\s*)["']?([\w.\-]+)["']?\s*:\s*(.*?)\s*,?\s*$""")
+COMMENT_FIELD = re.compile(r"//\s*(x-deprecated-since|x-retirement-date|x-replaced-by)\s*:\s*(\S+)")
+RPC = re.compile(r"((?:^[ \t]*//.*\n)*)^[ \t]*rpc\s+(\w+)\s*\([^)]*\)\s*returns\s*\([^)]*\)\s*(?:\{(.*?)\}|;)", re.M | re.S)
+
+
+def indent_of(line):
+    return len(line) - len(line.lstrip())
+
+
+def obsolescence(fields, prefix):
+    """Obsolescence data from the keys of a part, or None when the part is current."""
+    if str(fields.get("deprecated", "")).strip("'\"").lower() != "true":
+        return None
+    return {"since": fields.get(prefix + "deprecated-since", ""),
+            "retirement": fields.get(prefix + "retirement-date", ""),
+            "replacement": fields.get(prefix + "replaced-by", "")}
+
+
+def resource_obsolescence(entry):
+    return obsolescence({key: str(value) for key, value in entry.items()}, "")
+
+
+def block_fields(lines, start, indent):
+    """The keys written at exactly this indent in the block that starts at line start."""
+    fields = {}
+    for line in lines[start:]:
+        if line.strip() and indent_of(line) < indent:
+            break
+        match = KEY_LINE.match(line)
+        if match and len(match.group(1)) == indent:
+            fields[match.group(2)] = unquote(strip_comment(match.group(3)).rstrip(",").strip())
+    return fields
+
+
+def openapi_operations(text):
+    """operationId of each OpenAPI operation, with the obsolescence of the operation."""
+    lines, parts = text.splitlines(), {}
+    for number, line in enumerate(lines):
+        match = KEY_LINE.match(line)
+        if not match or match.group(2) != "operationId":
+            continue
+        indent, start = len(match.group(1)), number
+        while start > 0 and (not lines[start - 1].strip() or indent_of(lines[start - 1]) >= indent):
+            start -= 1
+        name = unquote(strip_comment(match.group(3)).rstrip(",").strip())
+        parts[name] = obsolescence(block_fields(lines, start, indent), "x-")
+    return parts
+
+
+def asyncapi_operations(text):
+    """Each AsyncAPI 3 operation under the top-level operations key, with its obsolescence."""
+    lines, parts = text.splitlines(), {}
+    inside = False
+    for number, line in enumerate(lines):
+        if not line.strip():
+            continue
+        if indent_of(line) == 0:
+            inside = line.startswith("operations:")
+            continue
+        match = KEY_LINE.match(line)
+        if inside and match and len(match.group(1)) == 2:
+            following = next((indent_of(item) for item in lines[number + 1:] if item.strip()), 0)
+            fields = block_fields(lines, number + 1, following) if following > 2 else {}
+            parts[match.group(2)] = obsolescence(fields, "x-")
+    return parts
+
+
+def proto_operations(text):
+    """Each rpc of a Protocol Buffers file; option deprecated = true marks it obsolete, comments carry the data."""
+    parts = {}
+    for comments, name, body in RPC.findall(text):
+        body = body or ""
+        fields = dict(COMMENT_FIELD.findall(comments + body))
+        if re.search(r"option\s+deprecated\s*=\s*true", body):
+            fields["deprecated"] = "true"
+        parts[name] = obsolescence(fields, "x-")
+    return parts
+
+
 def as_list(value):
     if value in (None, ""):
         return []
@@ -134,8 +213,11 @@ class FileStore:
         return candidate if candidate.is_dir() else None
 
     def interface_parts(self, producer, interface, kind):
-        """Names an interface of a producer offers. Returns (FOUND, names), (MISSING, None) or (UNAVAILABLE, None).
+        """Parts an interface of a producer offers. Returns (FOUND, parts), (MISSING, None) or (UNAVAILABLE, None).
 
+        parts maps each name to None when the part is current, or to its obsolescence
+        data, a dict with since, retirement and replacement ("" when not declared;
+        replacement "none" when the producer states there is none).
         kind is "shared-resource" (RC-NN) or "api" (API-NN); producer is the component dict.
         """
         repo = self._repository(producer.get("repository", ""))
@@ -150,7 +232,8 @@ class FileStore:
         for path in sorted(folder.glob(interface + "-*.md")) if folder.is_dir() else []:
             data = parse_front_matter(path.read_text(encoding="utf-8")) or {}
             if str(data.get("id", "")) == interface:
-                return {entry.get("name") for entry in as_list(data.get("resources")) if isinstance(entry, dict)}
+                return {entry.get("name"): resource_obsolescence(entry)
+                        for entry in as_list(data.get("resources")) if isinstance(entry, dict)}
         return None
 
     @staticmethod
@@ -167,10 +250,9 @@ class FileStore:
                 continue
             if not marker.search(text):
                 continue
-            names = set(re.findall(r"""["']?operationId["']?\s*:\s*["']?([\w.\-]+)""", text))
-            names.update(re.findall(r"\brpc\s+(\w+)\s*\(", text))
-            operations = re.search(r"^operations:\s*\n((?:[ \t]+.*\n?|\s*\n)*)", text, re.M)
-            if operations:
-                names.update(re.findall(r"^  (\w[\w.\-]*):", operations.group(1), re.M))
-            return names
+            if path.suffix.lower() == ".proto":
+                return proto_operations(text)
+            parts = openapi_operations(text)
+            parts.update(asyncapi_operations(text))
+            return parts
         return None

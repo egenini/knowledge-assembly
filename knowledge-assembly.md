@@ -382,7 +382,7 @@ Each artifact has five attributes that indicate when it must exist, what it is a
 ### Life cycle
 
 - **Integrated:** the artifact of a work unit, when delivered, becomes part of the corresponding system artifact.
-- **Accumulative:** the system artifact is updated with each delivery and always reflects the current state. It can have versions: each new version is prepared separately and, when delivered, becomes the current one. Cyrille Martraire covers this case in *Living Documentation* (2019).
+- **Accumulative:** the system artifact is updated with each delivery and always reflects the current state. It can have versions: each new version is prepared separately and ends in one of two ways. It **replaces** the current one: it keeps the identifier and, when delivered, becomes the current version, and the previous version becomes obsolete. Or it **coexists** with the current one: it becomes another artifact, with its own identifier and the relation evolves from toward the original, and both are current, each with its own life cycle. Two current versions never share an identifier, because whoever references the artifact must know which one it means. Cyrille Martraire covers this case in *Living Documentation* (2019).
 - **By states:** the artifact of an event goes through states of its own. A change of content is expressed with a new artifact that replaces the previous one.
 
 ### Currency
@@ -396,7 +396,7 @@ An artifact is **current** when whoever receives it can act on it. Unlike the ot
 - **Obsolete:** it remains available during a transition period, until its retirement date, and whoever depends on it must move to its replacement.
 - **Retired:** its retirement date has passed.
 
-A new version coexists with the current one while it is proposed. Each version indicates the version it comes from.
+A new version coexists with the current one while it is proposed. Each version indicates the version it comes from. A proposed version declares its state and lives apart from the current one: what is published, generated or given to a recipient to act is assembled only from current versions, and a proposed version is shown only labeled as such, for example to review it.
 
 **Obsolescence data.** An obsolete artifact indicates:
 
@@ -404,6 +404,8 @@ A new version coexists with the current one while it is proposed. Each version i
 - its retirement date, until which it can still be used;
 - its replacement, referenced by identifier and never by text, or the explicit statement that it has no replacement;
 - a note that indicates what to do in the meantime. It is an appellative block addressed to whoever still depends on the artifact.
+
+**Obsolescence of a part.** In an artifact that other systems consume, such as an API or a SharedResource, an element can become obsolete while the artifact stays current: an operation, a message, a field, a resource. The element carries the same obsolescence data, in the medium when the format allows it, and is removed only when its retirement date passes.
 
 **Causes.** An artifact loses currency through:
 
@@ -420,16 +422,18 @@ A new version coexists with the current one while it is proposed. Each version i
 - **Declared:** the role that has authority over the artifact decides it. It is a declaration (section 4).
 - **Detected:** it arises when the artifact is verified against its source and what it describes no longer appears in it. The artifact is marked with the detection date, stops being used to produce other artifacts and regains its currency if what it describes appears again.
 
+**Review of what is related.** When an artifact or a part of it becomes obsolete, declared or detected, everything related to it is reviewed: what references it, transitively, and the consumers that use it (impact analysis, [retrieval-and-composition.md](retrieval-and-composition.md), section 5). Each related artifact moves to the replacement, is corrected, or keeps the reference stating that it reads it as history.
+
 **Currency by need.** An obsolete or retired artifact loses currency for accomplishing a task, for looking up and for knowing the limits, and keeps it for understanding and for knowing what happened. A replaced decision still explains how the current situation was reached.
 
 **Where it is expressed.** Currency is expressed in the artifact's own medium, with the mechanism that medium offers. When the medium offers no mechanism, the ArtifactCatalog expresses it. The ArtifactCatalog shows the currency of each artifact, so that an agent tells what it can use to act from what it can read as history.
 
 **Consistency.** Currency information is verified automatically: retirement dates passed in artifacts still in use, obsolete artifacts without retirement date or without a declared replacement, replacements that no longer exist and dates with invalid format.
 
-**Staleness.** An outdated artifact is an artifact whose content no longer matches the system. It is corrected; obsolescence is reserved for the cases in the table of causes. When a part of what an artifact describes is retired, such as a feature within a reference guide, the artifact becomes outdated and is corrected by removing that part. When everything it describes is retired, the artifact becomes obsolete. Staleness is detected with verification, which has three levels:
+**Staleness.** An outdated artifact is an artifact whose content no longer matches the system. It is corrected; obsolescence is reserved for the cases in the table of causes. When a part of what an artifact describes is retired, such as a feature within a reference guide, the artifact becomes outdated and is corrected by removing that part; in an artifact that other systems consume, the part first goes through obsolescence. When everything it describes is retired, the artifact becomes obsolete. Staleness is detected with verification, which has three levels:
 
 - **Automatic:** executable tests, contracts validated against the system, scripts.
-- **By triggered review:** the artifact is reviewed when a work unit is delivered or upon a given change.
+- **By triggered review:** the artifact is reviewed when a work unit is delivered or upon a given change, among them that an artifact or a part it relates to becomes obsolete.
 - **Without defined verification:** the artifact becomes optional, according to the principle of sufficiency.
 
 Artifacts of event scope record something that happened and keep their content; staleness applies to those of work unit and system scope.

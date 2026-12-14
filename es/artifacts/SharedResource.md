@@ -1,4 +1,4 @@
-<!-- source: artifacts/SharedResource.md | source-hash: sha256:1924174bdda6e9f85cd6d089cc88ea1cd550f911e3737190b42ee94cee89800a -->
+<!-- source: artifacts/SharedResource.md | source-hash: sha256:de92d4e163ff7778f4a2866820756c47ff2beb804f5cd9286c7ce2fcdb4e2f47 -->
 # RecursoCompartido
 
 ## Ficha
@@ -72,6 +72,7 @@ El encabezado YAML lleva los datos que se cruzan con el registro de consumidores
 - **El productor redacta; Arquitectura registra a los consumidores.** El artefacto lo mantiene el productor. Cuando surge una integración, Arquitectura registra al consumidor en el RegistroConsumidores, con el identificador del RecursoCompartido y los recursos que usa.
 - **Referenciar el esquema que ya existe.** Cuando el modelo de Datos u otro artefacto define la estructura, el bloque Esquema o formato lo referencia por identificador.
 - **Los recursos con contrato usan su artefacto.** Lo que se intercambia por una interfaz especificada en OpenAPI, AsyncAPI o Protocol Buffers se describe en la API.
+- **Un recurso se retira pasando por la obsolescencia.** Un recurso o un campo que se va a dar de baja se marca antes como obsoleto en su entrada, con desde cuándo, su fecha de retiro, su reemplazo o la declaración de que no lo tiene, y una nota para el consumidor (Knowledge Assembly, sección 6): en la lista `resources`, los campos `deprecated: true`, `deprecated-since`, `retirement-date` y `replaced-by` (`none` cuando no lo tiene); se quita cuando se cumple su fecha de retiro, y antes se revisan sus consumidores (RegistroConsumidores). Una versión que convive con la anterior es otro RecursoCompartido, con identificador propio y `evolves-from` hacia el original.
 
 ## Ejemplo
 

@@ -2,7 +2,7 @@
 name: api-specification
 description: Drafts, changes and checks the specification of an API the system exposes to other systems (API) - an OpenAPI, AsyncAPI or Protocol Buffers contract with its stable identifier, errors, security, usage rules, versioning and examples. Use when the system is about to expose an interface to another system, when an API contract (openapi.yaml, asyncapi.yaml, .proto) is drafted, changed or reviewed, when a change may break the consumers of an API, or when an API must be validated.
 metadata:
-  version: "1.0"
+  version: "1.1"
   derived-from: artifacts/API.md
 ---
 
@@ -68,6 +68,9 @@ Each format has its own tools. Use the one the project already has installed and
 | The specification is generated from the code | The code is the source: change the annotations, regenerate and validate the result. |
 | The consumers are not registered | Tell Architecture: it registers them with the consumer-registry skill before an incompatible change is decided. |
 | The organization models the API in a modeling tool | The model rules; the specification follows its identifiers. |
+| An operation, message or field will be withdrawn | Mark it obsolete first: `deprecated: true` with `x-deprecated-since`, `x-retirement-date`, `x-replaced-by` (`none` when it has no replacement) and a note in its description; in Protocol Buffers, `option deprecated = true;` in the rpc or `[deprecated = true]` in a field, with comments `// x-deprecated-since:`, `// x-retirement-date:` and `// x-replaced-by:`. The consumer-registry check warns each consumer that uses it. Remove it when the retirement date passes. List its consumers with the consumer-registry skill and review what relates to it before. |
+| A new version will stay current next to the previous one | It is another API: give it its own API-NN and declare `x-evolves-from` with the original. A version that replaces the current one keeps the identifier. |
+| A version is still being prepared | Declare its state and keep it apart from the current one; never publish it as current. |
 
 ## Writing rules
 

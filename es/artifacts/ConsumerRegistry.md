@@ -1,4 +1,4 @@
-<!-- source: artifacts/ConsumerRegistry.md | source-hash: sha256:a6fa452a317f5b54a0d645c906b1ea7cc770feeebe9177af7baccd67b882ec50 -->
+<!-- source: artifacts/ConsumerRegistry.md | source-hash: sha256:8c1f338181dc5717f5eedc7ec4fc285f181b42e46633cefb358718edd60699ed -->
 # RegistroConsumidores
 
 ## Ficha
@@ -58,6 +58,7 @@ Una interfaz se identifica por el par productor e identificador (`CMP-02` y `RC-
 - **Un archivo por componente.** Cada componente tiene su archivo `components/CMP-NN-nombre.md`, con sus interfaces requeridas, igual que en el modelo el componente es dueño de sus interfaces requeridas. Un productor que no consume nada tiene su archivo igual, con la lista vacía: así se lo puede referenciar.
 - **Validar en cada cambio.** Un script recorre `components/` y comprueba que cada referencia exista, en el registro y en el repositorio del productor. Una referencia rota es un error.
 - **Validar con la Skill consumer-registry.** Su script `consumer_registry.py` valida el registro en texto (`check`) y lista los consumidores de una interfaz (`consumers`).
+- **El consumidor se entera de lo que se vuelve obsoleto.** El chequeo compara lo que usa cada consumidor con lo vigente del productor, y avisa cada operación o recurso que usa y que el productor marcó obsoleto, con desde cuándo, su fecha de retiro y su reemplazo; de una entrada que no lista lo que usa avisa todas las partes obsoletas de la interfaz. Cada aviso dispara la revisión de lo relacionado (Knowledge Assembly, sección 6).
 - **El modelo manda cuando existe.** Si la organización modela, la vista en texto se genera desde el modelo y no se edita a mano.
 
 ## Ejemplo

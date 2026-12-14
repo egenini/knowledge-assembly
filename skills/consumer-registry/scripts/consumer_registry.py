@@ -13,6 +13,14 @@ Interfaces:
   RC-NN    a RecursoCompartido; "uses" are the names of its resources.
   API-NN   an API whose specification declares x-artifact-id: API-NN; "uses"
            are operationIds, AsyncAPI 3 operations or gRPC rpc names.
+
+A used part that the producer marked obsolete is a warning, with since when,
+its retirement date and its replacement (Knowledge Assembly, section 6,
+Obsolescence of a part): deprecated: true with x-deprecated-since,
+x-retirement-date and x-replaced-by in OpenAPI and AsyncAPI; option
+deprecated = true in the rpc of a .proto file, with the same data in // comments;
+deprecated, deprecated-since, retirement-date and replaced-by in a resource of a
+RecursoCompartido. replaced-by: none states that there is no replacement.
   other    packages (group:name@version), which are not checked.
 
 Requires Python 3.8 or later; only the standard library is used.
@@ -25,6 +33,7 @@ Usage (from the root of the registry repository):
 import argparse
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 from file_store import FOUND, UNAVAILABLE, FileStore
@@ -52,6 +61,16 @@ TEXTS = {
         "unknown_interface": "{file}: requires[{index}]: {interface} does not exist in the repository of {producer}.",
         "unknown_use": "{file}: requires[{index}]: '{use}' is not part of {interface} of {producer}.",
         "package": "{file}: requires[{index}]: {interface} is a package; it is not checked locally.",
+        "obsolete_use": "{file}: requires[{index}]: '{use}' of {interface} of {producer} is obsolete {since}; {retirement}; {replacement}.",
+        "obsolete_unlisted": "{file}: requires[{index}]: {interface} of {producer} has obsolete parts ({parts}) and the entry does not list what it uses; check whether it uses them.",
+        "obs.since": "since {date}",
+        "obs.no_since": "without a date",
+        "obs.retires": "it can be used until {date}",
+        "obs.retired": "its retirement date {date} has passed",
+        "obs.no_retirement": "no retirement date",
+        "obs.replaced_by": "replacement: {replacement}",
+        "obs.no_replacement": "it has no replacement",
+        "obs.replacement_missing": "the producer names no replacement",
         "summary": "{components} components, {links} required interfaces, {errors} errors, {warnings} warnings.",
         "consumers.none": "Nobody in the registry consumes {interface} of {producer}.",
         "consumers.title": "Consumers of {interface} of {producer}:",
@@ -76,6 +95,16 @@ TEXTS = {
         "unknown_interface": "{file}: requires[{index}]: {interface} no existe en el repositorio de {producer}.",
         "unknown_use": "{file}: requires[{index}]: '{use}' no forma parte de {interface} de {producer}.",
         "package": "{file}: requires[{index}]: {interface} es un paquete; no se verifica localmente.",
+        "obsolete_use": "{file}: requires[{index}]: '{use}' de {interface} de {producer} es obsoleto {since}; {retirement}; {replacement}.",
+        "obsolete_unlisted": "{file}: requires[{index}]: {interface} de {producer} tiene partes obsoletas ({parts}) y la entrada no lista lo que usa; revisá si las usa.",
+        "obs.since": "desde {date}",
+        "obs.no_since": "sin fecha",
+        "obs.retires": "puede usarse hasta {date}",
+        "obs.retired": "ya se cumplió su fecha de retiro {date}",
+        "obs.no_retirement": "sin fecha de retiro",
+        "obs.replaced_by": "reemplazo: {replacement}",
+        "obs.no_replacement": "no tiene reemplazo",
+        "obs.replacement_missing": "el productor no nombra un reemplazo",
         "summary": "{components} componentes, {links} interfaces requeridas, {errors} errores, {warnings} advertencias.",
         "consumers.none": "Nadie en el registro consume {interface} de {producer}.",
         "consumers.title": "Consumidores de {interface} de {producer}:",
@@ -159,6 +188,32 @@ def check(components, store, report):
             for use in entry["uses"]:
                 if use not in names:
                     report.error("unknown_use", file=ref, index=index, use=use, interface=interface, producer=producer)
+                elif names[use]:
+                    report.warning("obsolete_use", file=ref, index=index, use=use, interface=interface, producer=producer,
+                                   **describe_obsolescence(names[use], report.texts))
+            obsolete = sorted(name for name, data in names.items() if data)
+            if not entry["uses"] and obsolete:
+                report.warning("obsolete_unlisted", file=ref, index=index, interface=interface, producer=producer,
+                               parts=", ".join(obsolete))
+
+
+def describe_obsolescence(data, texts, today=None):
+    """The since, retirement and replacement phrases of an obsolete part."""
+    today = today or date.today().isoformat()
+    since = texts["obs.since"].format(date=data["since"]) if data["since"] else texts["obs.no_since"]
+    if not data["retirement"]:
+        retirement = texts["obs.no_retirement"]
+    elif data["retirement"] < today:
+        retirement = texts["obs.retired"].format(date=data["retirement"])
+    else:
+        retirement = texts["obs.retires"].format(date=data["retirement"])
+    if data["replacement"].lower() == "none":
+        replacement = texts["obs.no_replacement"]
+    elif data["replacement"]:
+        replacement = texts["obs.replaced_by"].format(replacement=data["replacement"])
+    else:
+        replacement = texts["obs.replacement_missing"]
+    return {"since": since, "retirement": retirement, "replacement": replacement}
 
 
 def consumers_of(components, producer, interface, use):

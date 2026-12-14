@@ -1,4 +1,4 @@
-<!-- source: knowledge-assembly.md | source-hash: sha256:ff8a924760a5444db40c72c11fa52e0b2818d73c80cf4ee3ed5ad7c83a3bd57f -->
+<!-- source: knowledge-assembly.md | source-hash: sha256:57cb6fe033b5e67a963c3efabc8bc7dd9759fb838b355b5f41e4b5996dc9ecd1 -->
 # Knowledge Assembly
 
 Este marco clasifica los artefactos de comunicación que llevan el conocimiento sobre un sistema. Su objetivo es comunicar, no documentar: tiene éxito cuando quien recibe un artefacto, persona o agente, actúa correctamente con él (sección 1, Éxito de la comunicación). *Sistema* designa aquí, en sentido amplio, aquello sobre lo que tratan los artefactos: un sistema de software, un proceso de una organización o una normativa. La aplicación del marco al desarrollo de software está en [Artefactos del desarrollo de software](domains/software-development.md).
@@ -383,7 +383,7 @@ Cada artefacto tiene cinco atributos que indican cuándo debe existir, a qué es
 ### Ciclo de vida
 
 - **Se integra:** el artefacto de una unidad de trabajo, al entregarse, pasa a formar parte del artefacto de sistema correspondiente.
-- **Acumulativo:** el artefacto de sistema se actualiza con cada entrega y refleja siempre el estado vigente. Puede tener versiones: cada versión nueva se elabora aparte y, al entregarse, pasa a ser la vigente. Cyrille Martraire trata este caso en *Living Documentation* (2019).
+- **Acumulativo:** el artefacto de sistema se actualiza con cada entrega y refleja siempre el estado vigente. Puede tener versiones: cada versión nueva se elabora aparte y termina de una de dos maneras. **Reemplaza** a la vigente: conserva el identificador y, al entregarse, pasa a ser la versión vigente, y la anterior se vuelve obsoleta. O **convive** con la vigente: pasa a ser otro artefacto, con identificador propio y la relación evoluciona de hacia el original, y los dos son vigentes, cada uno con su ciclo de vida. Dos versiones vigentes nunca comparten identificador, porque quien referencia el artefacto debe saber a cuál se refiere. Cyrille Martraire trata este caso en *Living Documentation* (2019).
 - **Por estados:** el artefacto de un evento atraviesa estados propios. Un cambio de contenido se expresa con un artefacto nuevo que reemplaza al anterior.
 
 ### Vigencia
@@ -397,7 +397,7 @@ Un artefacto es **vigente** cuando quien lo recibe puede actuar a partir de él.
 - **Obsoleto:** sigue disponible durante un período de transición, hasta su fecha de retiro, y quien depende de él debe pasar a su reemplazo.
 - **Retirado:** cumplió su fecha de retiro.
 
-Una versión nueva convive con la vigente mientras está propuesta. Cada versión indica la versión de la que proviene.
+Una versión nueva convive con la vigente mientras está propuesta. Cada versión indica la versión de la que proviene. Una versión propuesta declara su estado y vive aparte de la vigente: lo que se publica, se genera o se entrega a un receptor para actuar se arma solo con versiones vigentes, y una versión propuesta se muestra solo rotulada como tal, por ejemplo para revisarla.
 
 **Datos de la obsolescencia.** Un artefacto obsoleto indica:
 
@@ -405,6 +405,8 @@ Una versión nueva convive con la vigente mientras está propuesta. Cada versió
 - su fecha de retiro, hasta la que todavía puede usarse;
 - su reemplazo, referenciado por identificador y nunca por texto, o la declaración explícita de que no tiene reemplazo;
 - una nota que indica qué hacer mientras tanto. Es un bloque apelativo dirigido a quien todavía depende del artefacto.
+
+**Obsolescencia de una parte.** En un artefacto que consumen otros sistemas, como una API o un RecursoCompartido, un elemento puede volverse obsoleto mientras el artefacto sigue vigente: una operación, un mensaje, un campo, un recurso. El elemento lleva los mismos datos de la obsolescencia, en el soporte cuando el formato lo permite, y se quita recién cuando se cumple su fecha de retiro.
 
 **Causas.** Un artefacto pierde vigencia por:
 
@@ -421,16 +423,18 @@ Una versión nueva convive con la vigente mientras está propuesta. Cada versió
 - **Declarada:** la decide el rol que tiene autoridad sobre el artefacto. Es una declaración (sección 4).
 - **Detectada:** surge al verificar el artefacto contra su fuente, cuando lo que describe ya no aparece en ella. El artefacto queda marcado con la fecha de detección, deja de usarse para producir otros artefactos y recupera su vigencia si lo que describe vuelve a aparecer.
 
+**Revisión de lo relacionado.** Cuando un artefacto o una parte de él se vuelve obsoleto, declarado o detectado, se revisa todo lo que se relaciona con él: lo que lo referencia, de forma transitiva, y los consumidores que lo usan (análisis de impacto, [retrieval-and-composition.md](retrieval-and-composition.md), sección 5). Cada artefacto relacionado pasa al reemplazo, se corrige o conserva la referencia declarando que la lee como historia.
+
 **Vigencia por necesidad.** Un artefacto obsoleto o retirado pierde vigencia para resolver una tarea, para consultar y para conocer los límites, y la conserva para entender y para conocer lo sucedido. Una decisión reemplazada sigue explicando cómo se llegó a la situación actual.
 
 **Dónde se expresa.** La vigencia se expresa en el propio soporte del artefacto, con el mecanismo que ese soporte ofrece. Cuando el soporte no ofrece un mecanismo, la expresa el CatálogoArtefactos. El CatálogoArtefactos muestra la vigencia de cada artefacto, para que un agente distinga lo que puede usar para actuar de lo que puede leer como historia.
 
 **Consistencia.** La información de vigencia se verifica automáticamente: fechas de retiro cumplidas en artefactos que siguen en uso, artefactos obsoletos sin fecha de retiro o sin reemplazo declarado, reemplazos que ya no existen y fechas con formato inválido.
 
-**Desactualización.** Un artefacto desactualizado es un artefacto cuyo contenido dejó de coincidir con el sistema. Se corrige; la obsolescencia queda para los casos de la tabla de causas. Cuando se retira una parte de lo que describe un artefacto, como una funcionalidad dentro de una guía de referencia, el artefacto se desactualiza y se corrige quitando esa parte. Cuando se retira todo lo que describe, el artefacto se vuelve obsoleto. La desactualización se detecta con la verificación, que tiene tres niveles:
+**Desactualización.** Un artefacto desactualizado es un artefacto cuyo contenido dejó de coincidir con el sistema. Se corrige; la obsolescencia queda para los casos de la tabla de causas. Cuando se retira una parte de lo que describe un artefacto, como una funcionalidad dentro de una guía de referencia, el artefacto se desactualiza y se corrige quitando esa parte; en un artefacto que consumen otros sistemas, la parte pasa antes por la obsolescencia. Cuando se retira todo lo que describe, el artefacto se vuelve obsoleto. La desactualización se detecta con la verificación, que tiene tres niveles:
 
 - **Automática:** pruebas ejecutables, contratos validados contra el sistema, scripts.
-- **Por revisión con disparador:** el artefacto se revisa al entregar una unidad de trabajo o ante un cambio determinado.
+- **Por revisión con disparador:** el artefacto se revisa al entregar una unidad de trabajo o ante un cambio determinado, entre ellos que se vuelva obsoleto un artefacto o una parte con la que se relaciona.
 - **Sin verificación definida:** el artefacto pasa a opcional, según el principio de suficiencia.
 
 Los artefactos de alcance evento registran algo que ocurrió y conservan su contenido; la desactualización aplica a los de alcance unidad de trabajo y sistema.

@@ -2,7 +2,7 @@
 name: shared-resource
 description: Drafts, changes and checks the description of resources a system shares with other systems without an interface contract (SharedResource) - files exchanged, shared database tables or elements another project copies, such as a catalog - grouped by purpose, with their location, producer, schema, exchange rules, compatibility and synchronization. Use when another system reads a file or table of this system or copies one of its elements, when such a resource is about to change, when Architecture asks the producer for its SharedResource, or when shared resources must be validated.
 metadata:
-  version: "1.0"
+  version: "1.1"
   derived-from: artifacts/SharedResource.md
 ---
 
@@ -30,6 +30,8 @@ An incompatible change also needs Architecture's impact analysis.
 1. List its consumers with the consumer-registry skill, by its RC-NN.
 2. Decide with the Compatibility block whether the change breaks them.
 3. An incompatible change goes to Architecture with the list of affected consumers before it is accepted, and goes into the change log (Changelog) of the version that ships it.
+4. A resource or field that will be withdrawn is marked obsolete first in its entry (`deprecated: true`, `deprecated-since`, `retirement-date`, `replaced-by` or `replaced-by: none`, and a note), and removed when the retirement date passes; review its consumers and what relates to it before.
+5. A new version that stays current next to the previous one is another SharedResource, with its own RC-NN and `evolves-from` toward the original.
 
 ## Structure
 

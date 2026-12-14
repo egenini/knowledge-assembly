@@ -71,6 +71,7 @@ The YAML header carries the data that is cross-checked with the consumer registr
 - **The producer writes it; Architecture records the consumers.** The producer maintains the artifact. When an integration comes up, Architecture records the consumer in the ConsumerRegistry, with the identifier of the SharedResource and the resources it uses.
 - **Reference the schema that already exists.** When the DataModel or another artifact defines the structure, the Schema or format block references it by identifier.
 - **Resources with a contract use their artifact.** What is exchanged through an interface specified in OpenAPI, AsyncAPI or Protocol Buffers is described in the API.
+- **A resource is retired through obsolescence.** A resource or a field that will be withdrawn is first marked obsolete in its entry, with since when, its retirement date, its replacement or the statement that it has none, and a note for the consumer (Knowledge Assembly, section 6): in the `resources` list, the fields `deprecated: true`, `deprecated-since`, `retirement-date` and `replaced-by` (`none` when it has none); it is removed when its retirement date passes, and its consumers are reviewed before (ConsumerRegistry). A version that coexists with the previous one is another SharedResource, with its own identifier and `evolves-from` toward the original.
 
 ## Example
 
