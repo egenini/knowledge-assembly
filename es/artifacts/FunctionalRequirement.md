@@ -1,4 +1,4 @@
-<!-- source: artifacts/FunctionalRequirement.md | source-hash: sha256:5f706fcbd7737f00efebf5e91366b987a59994f4735a0baed5b03bb4a136de82 -->
+<!-- source: artifacts/FunctionalRequirement.md | source-hash: sha256:ce05ca57e9116c7b1bfd788bc5d535d14f64f2ddebbe33ab476f1b0a397e6b77 -->
 # RequisitoFuncional
 
 ## Ficha
@@ -55,7 +55,7 @@ El RequisitoFuncional establece una capacidad que el sistema ofrece: qué hace, 
 | Bloque | Fuentes | Criterio de aceptación |
 |---|---|---|
 | **Identificación** | Bloque Necesidad | El título nombra la capacidad con los términos del Diccionario y se entiende solo. |
-| **Necesidad** | Conversación con quien tiene la necesidad; GuíaDeUso; AnálisisIncidente | Nombra un actor, una capacidad y un beneficio, y cita quién la planteó. |
+| **Necesidad** | Pedido; conversación con quien tiene la necesidad; GuíaDeUso; AnálisisIncidente | Nombra un actor, una capacidad y un beneficio, y cita quién la planteó o el Pedido del que viene. |
 | **Comportamiento** | Conversación con quien tiene la necesidad; LógicaDecisión de fuentes externas | Describe un solo comportamiento, sin decir cómo se implementa, con los términos del Diccionario. |
 | **Reglas** | LógicaDecisión de fuentes externas; conversación | Cada regla con condiciones está en una LógicaDecisión, referenciada por identificador. |
 | **Criterios de aceptación** | Bloque Comportamiento; bloque Reglas | Cada criterio es verificable por QA con un resultado observable, y juntos cubren el comportamiento y los casos de error. |

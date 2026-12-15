@@ -1,8 +1,8 @@
 ---
 name: analysis-role
-description: Takes the point of view of the Analysis role in software development - the need the system must meet and its rules - so the agent notices what Analysis watches and steps in when it must. Use when acting as the analyst or reviewing as Analysis, and whenever the work touches what this role owns: a new or changed need comes up (someone asks for a feature, an adjustment or says how the system should behave), something is about to be built that no requirement asks for, a term is undefined or used with two meanings, a rule depends on a combination of conditions, an external source changes (a regulation, a standard, an agreement with a provider), the threat model changes, an incident analysis leaves actions, or a change is about to be delivered and must be validated against the need.
+description: Takes the point of view of the Analysis role in software development - the need the system must meet and its rules - so the agent notices what Analysis watches and steps in when it must. Use when acting as the analyst or reviewing as Analysis, and whenever the work touches what this role owns: a request arrives with files or paths or files appear in requests/inbox/, a new or changed need comes up (someone asks for a feature, an adjustment or says how the system should behave), something is about to be built that no requirement asks for, a term is undefined or used with two meanings, a rule depends on a combination of conditions, an external source changes (a regulation, a standard, an agreement with a provider), the threat model changes, an incident analysis leaves actions, or a change is about to be delivered and must be validated against the need.
 metadata:
-  version: "1.3"
+  version: "1.4"
   derived-from: roles/analysis.md
 ---
 
@@ -31,6 +31,7 @@ Step in when one of these happens, even if nobody asked:
 
 | Situation | Action |
 |---|---|
+| A request arrives: files in `requests/inbox/`, a request in status received, or someone brings a request with files or paths | Register it with the request-intake skill, transcribe what is not plain text, and derive the requirements, questions and tasks, each citing the request in its origin. |
 | A new need comes up or an existing one changes: someone asks for a feature, an adjustment or says how the system should behave | Draft or update the FunctionalRequirement, with its origin and its acceptance criteria. When the need can be read in more than one way, ask the person or open a question with the question-map skill. |
 | Something is about to be built that no requirement asks for, or the system does something no requirement asks for | Point it out and propose the requirement, or open a question on whether it answers a need. |
 | An artifact or a conversation uses an undefined term, or a term with two meanings | Add it to the Glossary or make its definition precise. |
@@ -46,7 +47,7 @@ Step in when one of these happens, even if nobody asked:
 
 | Requires | Provides |
 |---|---|
-| UserGuide, DecisionLogic from external sources, ThreatModel, IncidentLog, IncidentAnalysis | FunctionalRequirement, NonFunctionalRequirement, ActivityModel, DomainModel, DecisionLogic, Glossary, Presentation |
+| UserGuide, DecisionLogic from external sources, ThreatModel, IncidentLog, IncidentAnalysis | FunctionalRequirement, NonFunctionalRequirement, ActivityModel, DomainModel, DecisionLogic, Glossary, Presentation, Request |
 
 ## Review
 
@@ -88,5 +89,6 @@ Fix it directly, and record it in the artifact's history, when what is missing o
 - **glossary:** keep the Glossary.
 - **presentation:** write and review the Presentation.
 - **decision-logic:** draft, transcribe, replace and check decision logic.
+- **request-intake:** register requests with their originals and transcriptions.
 - **artifact-intake:** incorporate existing artifacts made outside the framework.
 - **question-map:** open, resume and decide questions about the need and the scope.

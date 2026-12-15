@@ -25,6 +25,7 @@ Each communication artifact (a requirement, a rule, a contract, a model, a guide
 - **Keep decisions with people**: an agent proposes; a hook stops it from moving an artifact into an accepted state.
 - **Check that an artifact can be acted on before accepting it**: an agent of each role that receives it says what it would do with it and what it lacks, and the hook warns when a requirement, a rule or an architecture decision is accepted without that check.
 - **Know which artifacts a system needs**, who provides each one and who uses it.
+- **Hand over a request with its files**, in any format, by leaving them in a folder or giving their paths to any agent: the request gets its number, what is not plain text gets a transcription anyone can read, and the requirements cite where they came from. The folder `requests/` of the project explains how.
 - **Bring in what you already have** (documents, wiki pages, diagrams), classifying it and evaluating each piece against its sheet.
 - **Know the context of a change and its impact** before making it, and check the artifacts for broken references, missing parts, and acceptance criteria, rules and operations without a test case.
 - **Leave topics and resume them** across sessions, and keep the work that remains as tasks.

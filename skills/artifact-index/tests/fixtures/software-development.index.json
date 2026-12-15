@@ -525,6 +525,31 @@
       ]
     },
     {
+      "prefix": "REQ",
+      "type": "Request",
+      "paths": [
+        "requests/REQ-*/REQ-*.md"
+      ],
+      "required-fields": [
+        "id",
+        "title",
+        "status"
+      ],
+      "statuses": [
+        "received",
+        "in-analysis",
+        "analyzed",
+        "closed",
+        "discarded"
+      ],
+      "required-blocks": [
+        {
+          "en": "Request",
+          "es": "Pedido"
+        }
+      ]
+    },
+    {
       "prefix": "C",
       "type": "Question",
       "paths": [
@@ -637,7 +662,8 @@
       "Vigente",
       "in-analysis",
       "closed",
-      "in-progress"
+      "in-progress",
+      "received"
     ],
     "obsolete": [
       "superseded",

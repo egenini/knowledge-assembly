@@ -12,15 +12,18 @@ state that only a person may accept:
 - from the main session, the person is asked to confirm the change.
 
 Bash and PowerShell: the effect of a command is unknown before it runs, so the
-hook works in two steps. PreToolUse saves the text of every artifact covered by
-the rules under the working directory; PostToolUse compares them after the
+hook works in two steps. PreToolUse saves the text of every artifact covered by the
+rules under the working directory, listing only the folders that hold them: the walk
+that finds those folders is kept in an index for ten minutes, because walking a large
+working directory before and after every command ran the hook out of time; PostToolUse compares them after the
 command, restores every artifact the command moved into a state that only a
 person may accept, and tells the agent to make that change through Edit, where
 the person confirms it. An artifact the command created already in such a state
 cannot be restored; the agent is told to revert it.
 
 It guards against mistakes, not against intent. It does not see what a command
-writes outside the working directory, what a command left running in the
+writes outside the working directory, a guarded file a command creates in a folder
+that held none when the index was made, what a command left running in the
 background writes after it returns, or programs that run outside Claude Code.
 
 This file is the adapter for Claude Code hooks: it reads the hook input and the
@@ -35,6 +38,7 @@ Usage (in ~/.claude/settings.json, the same command for both events):
 """
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -45,10 +49,12 @@ from pathlib import Path
 from authority_rules import authority_changes, covers, load_rules, normalize_path
 
 SHELL_TOOLS = ("Bash", "PowerShell")
-SKIPPED_DIRS = {"node_modules", "__pycache__", "venv", "env", "dist", "build", "target", "bin", "obj"}
+SKIPPED_DIRS = {"node_modules", "__pycache__", "venv", "env", "dist", "build", "target", "bin", "obj", "packages",
+                "TestResults"}
 SNAPSHOT_DIR = Path(tempfile.gettempdir()) / "authority-guard"
 SNAPSHOT_MAX_AGE_SECONDS = 24 * 60 * 60
 WALK_BUDGET_SECONDS = 3  # A working directory too large to walk in time is left partly unguarded.
+INDEX_MAX_AGE_SECONDS = 10 * 60  # The folders that hold guarded files are walked again after this time.
 
 HOOKS_DIR = Path(__file__).resolve().parent
 DEFAULT_RULES = HOOKS_DIR / "authority-rules.json"
@@ -130,16 +136,62 @@ def recipient_warning(changes, texts, cwd=None):
 
 def guarded_files(rules, root):
     """Yield every file under root whose path one of the rules covers, within the walk budget."""
+    yield from walk_guarded(rules, root)[0]
+
+
+def walk_guarded(rules, root):
+    """Walk root within the budget. Returns (guarded files, folders that hold them, whether the walk ended)."""
     deadline = time.monotonic() + WALK_BUDGET_SECONDS
+    found, folders = [], set()
     for directory, subdirs, files in os.walk(root):
         if time.monotonic() > deadline:
-            return
+            return found, sorted(folders), False
         subdirs[:] = [name for name in subdirs if not name.startswith(".") and name not in SKIPPED_DIRS]
         for name in files:
-            path = os.path.join(directory, name)
-            normalized = normalize_path(path)
+            normalized = normalize_path(os.path.join(directory, name))
             if any(covers(rule, normalized) for rule in rules):
-                yield normalized
+                found.append(normalized)
+                folders.add(directory)
+    return found, sorted(folders), True
+
+
+def index_path(root):
+    key = hashlib.sha1(os.path.normcase(os.path.abspath(root)).encode("utf-8")).hexdigest()[:16]
+    return SNAPSHOT_DIR / f"index-{key}.json"
+
+
+def guarded_folders(rules, root, rules_file):
+    """The folders under root that hold guarded files, from a recent index or a new walk.
+
+    Walking a large working directory before and after every shell command made the hook run out of
+    time, so the walk is kept for INDEX_MAX_AGE_SECONDS; in between, only those folders are listed.
+    """
+    path = index_path(root)
+    rules_stamp = str(Path(rules_file).stat().st_mtime) if Path(rules_file).exists() else ""
+    try:
+        index = json.loads(path.read_text(encoding="utf-8"))
+        if time.time() - index.get("time", 0) <= INDEX_MAX_AGE_SECONDS and index.get("rules") == rules_stamp:
+            return index.get("folders", [])
+    except (OSError, ValueError):
+        pass
+    _, folders, _ = walk_guarded(rules, root)
+    SNAPSHOT_DIR.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"time": time.time(), "rules": rules_stamp, "folders": folders}), encoding="utf-8")
+    return folders
+
+
+def files_in(rules, folders):
+    """The guarded files directly inside each folder; listing a few folders is fast where a walk is not."""
+    for folder in folders:
+        try:
+            entries = list(os.scandir(folder))
+        except OSError:
+            continue
+        for entry in entries:
+            if entry.is_file():
+                normalized = normalize_path(entry.path)
+                if any(covers(rule, normalized) for rule in rules):
+                    yield normalized
 
 
 def snapshot_path(data):
@@ -148,7 +200,18 @@ def snapshot_path(data):
 
 
 def remove_stale_snapshots():
+    """Remove old snapshots and indexes, at most once an hour: listing the folder on every call costs time."""
+    marker = SNAPSHOT_DIR / ".cleaned"
     now = time.time()
+    try:
+        if now - marker.stat().st_mtime < 60 * 60:
+            return
+    except OSError:
+        pass
+    try:
+        marker.write_text("", encoding="utf-8")
+    except OSError:
+        return
     for old in SNAPSHOT_DIR.glob("*.json"):
         try:
             if now - old.stat().st_mtime > SNAPSHOT_MAX_AGE_SECONDS:
@@ -157,13 +220,15 @@ def remove_stale_snapshots():
             pass
 
 
-def save_snapshot(rules, data):
+def save_snapshot(rules, data, rules_file):
     """Before a shell command: keep the text of every guarded file under the working directory."""
     root = data.get("cwd") or os.getcwd()
-    texts = {path: read_exact(path) for path in guarded_files(rules, root)}
+    folders = guarded_folders(rules, root, rules_file)
+    texts = {path: read_exact(path) for path in files_in(rules, folders)}
     SNAPSHOT_DIR.mkdir(parents=True, exist_ok=True)
     remove_stale_snapshots()
-    snapshot_path(data).write_text(json.dumps({"root": root, "texts": texts}, ensure_ascii=False), encoding="utf-8")
+    snapshot_path(data).write_text(json.dumps({"root": root, "folders": folders, "texts": texts}, ensure_ascii=False),
+                                   encoding="utf-8")
 
 
 def check_snapshot(rules, data, texts_for_lang):
@@ -179,7 +244,7 @@ def check_snapshot(rules, data, texts_for_lang):
         pass
     before = snapshot.get("texts", {})
     restored, created = [], []
-    for path in guarded_files(rules, snapshot.get("root") or data.get("cwd") or os.getcwd()):
+    for path in files_in(rules, snapshot.get("folders", [])):
         current = read_exact(path)
         if current is None:
             continue
@@ -227,7 +292,7 @@ def main():
             if output:
                 print(json.dumps(output, ensure_ascii=False))
         else:
-            save_snapshot(rules, data)
+            save_snapshot(rules, data, args.rules)
         return 0
     path = tool_input.get("file_path") or tool_input.get("notebook_path")
     if not path:

@@ -1,4 +1,4 @@
-<!-- source: knowledge-assembly.md | source-hash: sha256:c70d03c214a748c8359910ef428e69303962d9625fa5c6850a02a03f2058e619 -->
+<!-- source: knowledge-assembly.md | source-hash: sha256:4de79b7ef8393e0411d3e9362b9d333d0925ae0533ea45633676bc53ef9ddb70 -->
 # Knowledge Assembly
 
 Este marco clasifica los artefactos de comunicación que llevan el conocimiento sobre un sistema. Su objetivo es comunicar, no documentar: tiene éxito cuando quien recibe un artefacto, persona o agente, actúa correctamente con él (sección 1, Éxito de la comunicación). *Sistema* designa aquí, en sentido amplio, aquello sobre lo que tratan los artefactos: un sistema de software, un proceso de una organización o una normativa. La aplicación del marco al desarrollo de software está en [Artefactos del desarrollo de software](domains/software-development.md).
@@ -347,6 +347,17 @@ Un sistema suele tener artefactos que no se confeccionaron según el marco: docu
 Cada incorporación queda en un InformeIncorporación (`docs/intake/INT-NN-scope.md`, ficha en `artifacts/IntakeReport.md`), un registro con el alcance revisado, la evaluación de cada bloque, la decisión sobre cada artefacto con su motivo y las confirmaciones, con quién confirmó y cuándo. El CatálogoArtefactos registra cada artefacto incorporado con su fuente original, con su versión o fecha, y el informe que lo trajo.
 
 Cada rol incorpora los artefactos que provee. La skill artifact-intake realiza el proceso. Esta subsección surge de la cuestión C-029 (`questions/C-029-como-se-incorporan-los-artefactos-que-existen-y-no.md`).
+
+### Pedidos
+
+El trabajo empieza con un pedido: alguien pide una capacidad, un cambio o una corrección, muchas veces con archivos de distinto formato, como un mail, un documento, una planilla, la grabación de una reunión, una maqueta o una norma. El pedido es un artefacto, un Pedido (`requests/REQ-NNN-titulo/`, ficha en `artifacts/Request.md`), que provee Análisis:
+
+- **Llegada.** La persona deja los archivos en `requests/inbox/` o le da sus rutas a un agente. Un script asigna el identificador, así nadie numera a mano, y guarda los originales sin editar, con su hash. Se acepta cualquier formato: un comprimido se extrae y cada archivo sigue la regla de su formato, y un original que no conviene copiar (demasiado grande, con datos que no deben copiarse o que vive en otro sistema) se registra por referencia, con su ubicación y su hash.
+- **Disparador.** Lo que hay en la bandeja y cada pedido en estado recibido están pendientes. El disparador está en los archivos y no en una herramienta, así funciona con cualquier agente: las instrucciones del proyecto para agentes (AGENTS.md o equivalente) mandan mirarlos al empezar una sesión, y el chequeo de los pedidos los informa.
+- **Transcripción.** Cada original que no es texto plano tiene al lado una transcripción, con el hash del original, el método y su fidelidad: exacta cuando la convirtió una herramienta, interpretada cuando la describió o resumió un modelo o una persona, no leída cuando nadie pudo leerlo. Lo que un agente interpretó queda escrito, así otro agente sin esa capacidad lee el mismo texto. Una persona revisa la transcripción interpretada antes de que un requisito la cite.
+- **Análisis.** Cada original es parte del pedido, un artefacto del sistema hecho fuera del marco, que pasa por la incorporación de artefactos existentes, o una fuente externa. Los artefactos que se derivan del pedido lo citan en su origen, y el pedido los lista en su resultado.
+
+La skill request-intake realiza el proceso. Esta subsección surge de la cuestión C-061 (`questions/C-061-como-entra-al-marco-un-pedido-que-llega-con-archiv.md`).
 
 ### Fuentes externas
 

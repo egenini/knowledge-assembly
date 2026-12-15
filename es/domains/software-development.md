@@ -1,4 +1,4 @@
-<!-- source: domains/software-development.md | source-hash: sha256:c564c8a4dd4040ea72a51f5de64773efd421c85d594c69038acbb7b532e3d1f1 -->
+<!-- source: domains/software-development.md | source-hash: sha256:588c170bb08e1567de48975e7eac3a31c5d227e315dc6ec18aa10927bba69eb8 -->
 # Artefactos del desarrollo de software
 
 Este documento aplica [Knowledge Assembly](../knowledge-assembly.md) al desarrollo de software. Define los roles del ciclo de desarrollo, los artefactos concretos que proveen y requieren, sus atributos y las técnicas propias del dominio. Los conceptos de receptor, propósito, configuración textual, función textual, bloque, técnica, rol y atributos son los del marco.
@@ -25,7 +25,7 @@ El conjunto de roles toma como referencia los procesos técnicos de ISO/IEC/IEEE
 
 | Rol | Requiere | Provee |
 |---|---|---|
-| **Análisis** | GuíaDeUso, LógicaDecisión de fuentes externas, ModeloAmenazas, RegistroIncidentes, AnálisisIncidente | RequisitoFuncional, RequisitoNoFuncional, Actividades, Dominio, LógicaDecisión, Diccionario, Presentación |
+| **Análisis** | GuíaDeUso, LógicaDecisión de fuentes externas, ModeloAmenazas, RegistroIncidentes, AnálisisIncidente | RequisitoFuncional, RequisitoNoFuncional, Actividades, Dominio, LógicaDecisión, Diccionario, Presentación, Pedido |
 | **Arquitectura** | RequisitoFuncional, RequisitoNoFuncional, Dominio, ModeloAmenazas, ObjetivosServicio, DecisiónArquitectura, Despliegue (modelo), API, RecursoCompartido, RegistroConsumidores, Diccionario | DecisiónArquitectura, Despliegue (modelo), GuíaBuenasPrácticas, RegistroConsumidores |
 | **Diseño** | RequisitoFuncional, Actividades, Dominio, LógicaDecisión, DecisiónArquitectura, RegistroConsumidores, Diccionario | Dominio, Estado, Datos, UI, API, RecursoCompartido, Secuencia, GuíaDeUso, EspecificaciónImplementación |
 | **Construcción** | Estado, Datos, UI, API, RecursoCompartido, RegistroConsumidores, Secuencia, DecisiónArquitectura, GuíaBuenasPrácticas, GuíaEntornoEjecución, EspecificaciónImplementación, GuíaEjecuciónCasos, GuíaEntornoDesarrollo, Diccionario | Clase, GuíaEntornoDesarrollo, GuíaConfiguración |
@@ -83,6 +83,7 @@ Cada artefacto concreto es un tipo de artefacto por propósito del marco. Los re
 | **Diccionario** | GuíaReferencia | Descriptiva | Informativa | Los términos del negocio que usa el sistema, con su significado en él: el lenguaje que comparten los roles y los agentes. |
 | **CatálogoArtefactos** | CatálogoArtefactos | Descriptiva | Informativa | Dice qué artefactos tiene el sistema, dónde está cada uno, de qué tipo es, quién lo provee, si está vigente y, para los incorporados, su fuente original y su InformeIncorporación. Registra también las fuentes externas, con el hash que permite saber si cambiaron. |
 | **InformeIncorporación** | Registro | Narrativa | Informativa | Registra una incorporación de artefactos que no se confeccionaron según el marco: lo revisado, la evaluación de cada artefacto contra su ficha, la decisión con su motivo y las confirmaciones de lo aprobado fuera del marco. |
+| **Pedido** | Registro | Narrativa | Informativa | Registra lo que alguien pide, con los archivos que lo acompañan y sus transcripciones, y lo que salió de él. Es el origen que citan los requisitos y el disparador del trabajo: lo que llega a la bandeja y cada pedido recibido están pendientes (Knowledge Assembly, sección 5). |
 
 Los modelos de análisis y diseño (actividades, clases, estados, secuencia, despliegue) usan la notación [UML](https://www.omg.org/spec/UML/) del OMG.
 
@@ -93,7 +94,7 @@ Las necesidades y las propiedades transversales que el marco agrega para el agen
 | Necesidad o propiedad | Artefactos |
 |---|---|
 | Consultar | CatálogoArtefactos, en forma de AGENTS.md o llms.txt |
-| Conocer lo sucedido | RegistroCambios, RegistroIncidentes, Cuestión, InformeIncorporación |
+| Conocer lo sucedido | RegistroCambios, RegistroIncidentes, Cuestión, InformeIncorporación, Pedido |
 | Conocer los límites | DecisiónArquitectura, LógicaDecisión, RequisitoNoFuncional, ObjetivosServicio |
 | Verificar el resultado | GuíaEjecuciónCasos, que para un agente acompaña cada tarea con los criterios que permiten comprobar su resultado |
 
@@ -145,6 +146,7 @@ Cada artefacto tiene un archivo propio, en la carpeta `artefactos/`, que describ
 | **GuíaBuenasPrácticas** | Obligatorio | Sistema | Acumulativo. | Texto con ejemplos |
 | **CatálogoArtefactos** | Condicional: trabajan agentes | Sistema | Acumulativo. Se actualiza con cada artefacto nuevo, movido, incorporado o retirado. | Tabla; archivo legible por máquina, como AGENTS.md o llms.txt |
 | **InformeIncorporación** | Condicional: se incorporan artefactos que no se confeccionaron según el marco | Evento | Por estados: en curso, cerrado. | Markdown con encabezado YAML, un archivo por incorporación en `docs/intake/` |
+| **Pedido** | Condicional: el trabajo empieza con un pedido que trae archivos, o con un pedido que hay que poder rastrear | Evento | Por estados: recibido, en análisis, analizado, cerrado, descartado. Los originales no se editan. | Una carpeta por pedido en `requests/`, con el registro en Markdown con encabezado YAML, los originales y sus transcripciones |
 | **Ejemplo** | Condicional: trabajan agentes | Sistema | Acumulativo. | El soporte del artefacto que ejemplifica |
 | **Tutorial** | Opcional | Sistema | Acumulativo. | Texto con código |
 | **Explicación** | Opcional | Sistema | Acumulativo. | Texto |

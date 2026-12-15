@@ -1,4 +1,4 @@
-<!-- source: roles/Analysis.md | source-hash: sha256:ba88f0bf3f01be4d13bcdd79a46521ae29735c3614def7c72d2ebb8438a2efbc -->
+<!-- source: roles/analysis.md | source-hash: sha256:c56c3a75691dafbabdd6a5c56a80c972672a0e237451cdda5109cb6f37e357ff -->
 # Análisis
 
 Rol del ciclo de desarrollo descrito según la ficha [Rol](../artifacts/Role.md). El foco y los artefactos se toman de [Artefactos del desarrollo de software](../domains/software-development.md), sección 1.
@@ -26,6 +26,7 @@ La necesidad: qué debe resolver el sistema y con qué reglas. Valida, con apoyo
 
 | Situación | Acción |
 |---|---|
+| Llega un pedido: archivos en `requests/inbox/`, un pedido en estado recibido, o alguien trae un pedido con archivos o rutas | Registrarlo con la skill request-intake, transcribir lo que no es texto plano y derivar los requisitos, las cuestiones y las tareas, cada uno citando el pedido en su origen |
 | Aparece una necesidad nueva o cambia una existente: alguien pide una funcionalidad, un ajuste o dice cómo debería comportarse el sistema | Redactar o actualizar el RequisitoFuncional, con su origen y sus criterios de aceptación. Si la necesidad admite varias lecturas, preguntar a la persona o abrir una Cuestión con la skill question-map |
 | Se va a implementar algo sin un requisito que lo pida, o el sistema hace algo que ningún requisito pide | Señalarlo y proponer el requisito, o abrir una Cuestión sobre si responde a una necesidad |
 | Un artefacto o una conversación usa un término sin definir, o un término con dos sentidos | Agregarlo o precisarlo en el Diccionario |
@@ -41,7 +42,7 @@ La necesidad: qué debe resolver el sistema y con qué reglas. Valida, con apoyo
 
 | Requiere | Provee |
 |---|---|
-| GuíaDeUso, LógicaDecisión de fuentes externas, ModeloAmenazas, RegistroIncidentes, AnálisisIncidente | RequisitoFuncional, RequisitoNoFuncional, Actividades, Dominio, LógicaDecisión, Diccionario, Presentación |
+| GuíaDeUso, LógicaDecisión de fuentes externas, ModeloAmenazas, RegistroIncidentes, AnálisisIncidente | RequisitoFuncional, RequisitoNoFuncional, Actividades, Dominio, LógicaDecisión, Diccionario, Presentación, Pedido |
 
 ## Revisión
 
@@ -69,5 +70,6 @@ La necesidad: qué debe resolver el sistema y con qué reglas. Valida, con apoyo
 - **glossary:** mantener el Diccionario.
 - **presentation:** redactar y revisar la Presentación.
 - **decision-logic:** redactar, transcribir, reemplazar y validar la LógicaDecisión.
+- **request-intake:** registrar los pedidos con sus originales y transcripciones.
 - **artifact-intake:** incorporar los artefactos existentes que no se confeccionaron según el marco.
 - **question-map:** abrir, retomar y decidir las cuestiones sobre la necesidad y el alcance.

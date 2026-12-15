@@ -54,7 +54,7 @@ The FunctionalRequirement states one capability the system offers: what it does,
 | Block | Sources | Acceptance criterion |
 |---|---|---|
 | **Identification** | Need block | The title names the capability with the terms of the Glossary and is understood on its own. |
-| **Need** | Conversation with whoever has the need; UserGuide; IncidentAnalysis | Names an actor, a capability and a benefit, and cites who raised it. |
+| **Need** | Request; conversation with whoever has the need; UserGuide; IncidentAnalysis | Names an actor, a capability and a benefit, and cites who raised it or the Request it comes from. |
 | **Behavior** | Conversation with whoever has the need; DecisionLogic from external sources | Describes a single behavior, without saying how it is implemented, with the terms of the Glossary. |
 | **Rules** | DecisionLogic from external sources; conversation | Each rule with conditions is in a DecisionLogic, referenced by identifier. |
 | **Acceptance criteria** | Behavior block; Rules block | Each criterion is verifiable by QA with an observable result, and together they cover the behavior and the error cases. |

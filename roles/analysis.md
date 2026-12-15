@@ -25,6 +25,7 @@ The need: what the system must solve and with which rules. It validates, with th
 
 | Situation | Action |
 |---|---|
+| A request arrives: files in `requests/inbox/`, a request in status received, or someone brings a request with files or paths | Register it with the request-intake skill, transcribe what is not plain text, and derive the requirements, questions and tasks, each citing the request in its origin |
 | A new need appears or an existing one changes: someone asks for a feature, an adjustment or says how the system should behave | Draft or update the FunctionalRequirement, with its origin and its acceptance criteria. If the need admits several readings, ask the person or open a Question with the question-map skill |
 | Something is about to be implemented without a requirement that asks for it, or the system does something no requirement asks for | Point it out and propose the requirement, or open a Question on whether it answers a need |
 | An artifact or a conversation uses an undefined term, or a term with two meanings | Add it to the Glossary or make it precise there |
@@ -40,7 +41,7 @@ The need: what the system must solve and with which rules. It validates, with th
 
 | Requires | Provides |
 |---|---|
-| UserGuide, DecisionLogic of external sources, ThreatModel, IncidentLog, IncidentAnalysis | FunctionalRequirement, NonFunctionalRequirement, ActivityModel, DomainModel, DecisionLogic, Glossary, Presentation |
+| UserGuide, DecisionLogic of external sources, ThreatModel, IncidentLog, IncidentAnalysis | FunctionalRequirement, NonFunctionalRequirement, ActivityModel, DomainModel, DecisionLogic, Glossary, Presentation, Request |
 
 ## Review
 
@@ -68,5 +69,6 @@ The need: what the system must solve and with which rules. It validates, with th
 - **glossary:** maintain the Glossary.
 - **presentation:** write and review the Presentation.
 - **decision-logic:** draft, transcribe, replace and validate the DecisionLogic.
+- **request-intake:** register the requests with their originals and transcriptions.
 - **artifact-intake:** incorporate the existing artifacts that were not made according to the framework.
 - **question-map:** open, resume and decide the questions about the need and the scope.

@@ -86,5 +86,36 @@ case("H08 the warning in Spanish", "Sin prueba del receptor: requirements/RF-001
 decision, reason, err = guard(root, "requirements/RF-001-look-up.md", "status: proposed", "status: accepted")
 case("H09 only the header records the recipient check", "Without recipient check" in reason, reason)
 
+def shell(root, event, use_id="u1", lang="en"):
+    data = {"tool_name": "Bash", "cwd": str(root), "hook_event_name": event, "session_id": "cases",
+            "tool_use_id": use_id, "tool_input": {"command": "echo"}}
+    done = subprocess.run([sys.executable, str(GUARD), "--lang", lang], input=json.dumps(data),
+                          capture_output=True, text=True, encoding="utf-8")
+    return (json.loads(done.stdout) if done.stdout.strip() else None), done.stderr
+
+
+root = project()
+question = root / "questions/C-001-format.md"
+shell(root, "PreToolUse", "u10")
+question.write_text(PROPOSED_C.replace("status: proposed", "status: decided"), encoding="utf-8")
+output, err = shell(root, "PostToolUse", "u10")
+case("H10 a shell command that moves a question to decided is undone and the agent is told",
+     output is not None and output.get("decision") == "block" and "status: proposed" in question.read_text(encoding="utf-8"),
+     str(output) + err)
+
+shell(root, "PreToolUse", "u11")
+(root / "questions/C-002-new.md").write_text(PROPOSED_C.replace("C-001", "C-002").replace("status: proposed", "status: decided"), encoding="utf-8")
+output, err = shell(root, "PostToolUse", "u11")
+case("H11 a file created already decided in a guarded folder is reported",
+     output is not None and "C-002-new.md" in output.get("reason", ""), str(output) + err)
+(root / "questions/C-002-new.md").unlink()
+
+index_files = list(Path(tempfile.gettempdir(), "authority-guard").glob("index-*.json"))
+shell(root, "PreToolUse", "u12")
+question.write_text(PROPOSED_C.replace("Which format?", "Which file format?"), encoding="utf-8")
+output, err = shell(root, "PostToolUse", "u12")
+case("H12 the guarded folders are kept in an index, and a change that is not an authority change passes",
+     bool(index_files) and output is None, str(output) + err)
+
 print("%d of %d cases pass" % (sum(results), len(results)))
 sys.exit(0 if all(results) else 1)

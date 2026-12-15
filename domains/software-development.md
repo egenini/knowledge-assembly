@@ -24,7 +24,7 @@ The set of roles takes as reference the technical processes of ISO/IEC/IEEE 1220
 
 | Role | Requires | Provides |
 |---|---|---|
-| **Analysis** | UserGuide, DecisionLogic from external sources, ThreatModel, IncidentLog, IncidentAnalysis | FunctionalRequirement, NonFunctionalRequirement, ActivityModel, DomainModel, DecisionLogic, Glossary, Presentation |
+| **Analysis** | UserGuide, DecisionLogic from external sources, ThreatModel, IncidentLog, IncidentAnalysis | FunctionalRequirement, NonFunctionalRequirement, ActivityModel, DomainModel, DecisionLogic, Glossary, Presentation, Request |
 | **Architecture** | FunctionalRequirement, NonFunctionalRequirement, DomainModel, ThreatModel, ServiceObjectives, ArchitectureDecision, DeploymentModel, API, SharedResource, ConsumerRegistry, Glossary | ArchitectureDecision, DeploymentModel, GoodPracticesGuide, ConsumerRegistry |
 | **Design** | FunctionalRequirement, ActivityModel, DomainModel, DecisionLogic, ArchitectureDecision, ConsumerRegistry, Glossary | DomainModel, StateModel, DataModel, UIModel, API, SharedResource, SequenceModel, UserGuide, ImplementationSpecification |
 | **Construction** | StateModel, DataModel, UIModel, API, SharedResource, ConsumerRegistry, SequenceModel, ArchitectureDecision, GoodPracticesGuide, RuntimeEnvironmentGuide, ImplementationSpecification, TestExecutionGuide, DevelopmentEnvironmentGuide, Glossary | ClassModel, DevelopmentEnvironmentGuide, ConfigurationGuide |
@@ -82,6 +82,7 @@ Each concrete artifact is a type of artifact of the framework by purpose. The re
 | **Glossary** | Reference | Descriptive | Informative | The business terms that the system uses, with their meaning in it: the language that the roles and the agents share. |
 | **ArtifactCatalog** | ArtifactCatalog | Descriptive | Informative | Says which artifacts the system has, where each one is, of which type it is, who provides it, whether it is current and, for the incorporated ones, their original source and their IntakeReport. It also records the external sources, with the hash that tells whether they changed. |
 | **IntakeReport** | Record | Narrative | Informative | Records an intake of artifacts that were not made according to the framework: what was reviewed, the evaluation of each artifact against its sheet, the decision with its reason and the confirmations of what was approved outside the framework. |
+| **Request** | Record | Narrative | Informative | Records what someone asks for, with the files that came with it and their transcriptions, and what came out of it. It is the origin that requirements cite and the trigger of the work: what arrives in the inbox and every request received are pending (Knowledge Assembly, section 5). |
 
 The analysis and design models (activities, classes, states, sequence, deployment) use the [UML](https://www.omg.org/spec/UML/) notation of the OMG.
 
@@ -92,7 +93,7 @@ The needs and the cross-cutting properties that the framework adds for the agent
 | Need or property | Artifacts |
 |---|---|
 | Look up | ArtifactCatalog, in the form of AGENTS.md or llms.txt |
-| Know what happened | Changelog, IncidentLog, Question, IntakeReport |
+| Know what happened | Changelog, IncidentLog, Question, IntakeReport, Request |
 | Know the limits | ArchitectureDecision, DecisionLogic, NonFunctionalRequirement, ServiceObjectives |
 | Verify the result | TestExecutionGuide, which for an agent accompanies each task with the criteria that allow checking its result |
 
@@ -144,6 +145,7 @@ Each artifact has its own file, in the `artifacts/` folder, that describes its b
 | **GoodPracticesGuide** | Mandatory | System | Accumulative. | Text with examples |
 | **ArtifactCatalog** | Conditional: agents work on the system | System | Accumulative. It is updated with each new, moved, incorporated or retired artifact. | Table; machine-readable file, such as AGENTS.md or llms.txt |
 | **IntakeReport** | Conditional: artifacts that were not made according to the framework are taken in | Event | By states: in progress, closed. | Markdown with a YAML header, one file per intake in `docs/intake/` |
+| **Request** | Conditional: work starts from a request with files, or from a request that must be traced | Event | By states: received, in analysis, analyzed, closed, discarded. The originals are not edited. | A folder per request in `requests/`, with the record in Markdown with a YAML header, the originals and their transcriptions |
 | **Example** | Conditional: agents work on the system | System | Accumulative. | The medium of the artifact it exemplifies |
 | **Tutorial** | Optional | System | Accumulative. | Text with code |
 | **Explanation** | Optional | System | Accumulative. | Text |

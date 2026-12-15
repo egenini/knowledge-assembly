@@ -347,6 +347,17 @@ Each intake is recorded in an IntakeReport (`docs/intake/INT-NN-scope.md`, sheet
 
 Each role incorporates the artifacts it provides. The artifact-intake skill carries out the process. This subsection comes from question C-029 (`questions/C-029-como-se-incorporan-los-artefactos-que-existen-y-no.md`).
 
+### Requests
+
+Work starts from a request: someone asks for a capability, a change or a correction, often with files of different formats, such as a mail, a document, a spreadsheet, the recording of a meeting, a mockup or a regulation. The request is an artifact, a Request (`requests/REQ-NNN-title/`, sheet in `artifacts/Request.md`), that Analysis provides:
+
+- **Arrival.** The person leaves the files in `requests/inbox/` or gives their paths to an agent. A script assigns the identifier, so nobody numbers by hand, and keeps the originals unedited, with their hash. Any format is accepted: an archive is extracted and each file follows its own format, and an original that should not be copied (too big, with data that must not be copied, or living in another system) is registered by reference, with its location and its hash.
+- **Trigger.** What is in the inbox and every request in status received are pending. The trigger is in the files and not in a tool, so it works with any agent: the project's instructions for agents (AGENTS.md or equivalent) say to look at them at the start of a session, and the check of the requests reports them.
+- **Transcription.** Each original that is not plain text gets a transcription next to it, with the hash of the original, the method and its fidelity: exact when a tool converted it, interpreted when a model or a person described or summarized it, unread when nobody could read it. What an agent interpreted is written down, so another agent without that capability reads the same text. A person reviews an interpreted transcription before a requirement cites it.
+- **Analysis.** Each original is part of the request, an artifact of the system made outside the framework, which goes through the intake of existing artifacts, or an external source. The artifacts derived from the request cite it in their origin, and the request lists them in its outcome.
+
+The request-intake skill carries out the process. This subsection comes from question C-061 (`questions/C-061-como-entra-al-marco-un-pedido-que-llega-con-archiv.md`).
+
 ### External sources
 
 An external artifact has another owner: a policy of the organization, a regulation, an artifact of another system. The agent proposes treating it as external when it has another owner, even if it can be modified; the person decides. An external artifact is referenced and not incorporated:
