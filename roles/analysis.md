@@ -14,7 +14,7 @@ The need: what the system must solve and with which rules. It validates, with th
 
 - That each requirement answers a real need, with its origin: who has it and what for.
 - That each requirement is verifiable: each FunctionalRequirement has acceptance criteria, and each NonFunctionalRequirement has a measure.
-- The scope of each work unit: what is in, what is left out and the assumptions nobody confirmed.
+- The scope of each work unit: what is in, what is left out, the assumptions nobody confirmed and the artifacts it creates or updates, each with its reason.
 - The terminology: each business term has its definition in the Glossary and is used with that meaning in all artifacts.
 - The rules that depend on conditions, expressed in the DecisionLogic with their origin: the system itself or an external source, such as a regulation, a standard or the agreement with a provider.
 - The contradictions between requirements, and between the requirements and the DecisionLogic of external sources.
@@ -26,6 +26,7 @@ The need: what the system must solve and with which rules. It validates, with th
 | Situation | Action |
 |---|---|
 | A request arrives: files in `requests/inbox/`, a request in status received, or someone brings a request with files or paths | Register it with the request-intake skill, transcribe what is not plain text, and derive the requirements, questions and tasks, each citing the request in its origin |
+| A change is taken: from a request, a question, an incident or a task that changes the system | Write in its work unit the section Artifacts: the floor (origin, verification, Changelog entry), the existing artifacts it touches according to the impact query, and the ones a condition of the domain activates, each with whether it is created or updated and the reason ([Software development artifacts](../domains/software-development.md), section 3, What a change produces) |
 | A new need appears or an existing one changes: someone asks for a feature, an adjustment or says how the system should behave | Draft or update the FunctionalRequirement, with its origin and its acceptance criteria. If the need admits several readings, ask the person or open a Question with the question-map skill |
 | Something is about to be implemented without a requirement that asks for it, or the system does something no requirement asks for | Point it out and propose the requirement, or open a Question on whether it answers a need |
 | An artifact or a conversation uses an undefined term, or a term with two meanings | Add it to the Glossary or make it precise there |

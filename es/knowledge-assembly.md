@@ -1,4 +1,4 @@
-<!-- source: knowledge-assembly.md | source-hash: sha256:4de79b7ef8393e0411d3e9362b9d333d0925ae0533ea45633676bc53ef9ddb70 -->
+<!-- source: knowledge-assembly.md | source-hash: sha256:63ee2724dd9f41bdd111fde90a6a67f85c64443747f95be831fea8220594a03f -->
 # Knowledge Assembly
 
 Este marco clasifica los artefactos de comunicación que llevan el conocimiento sobre un sistema. Su objetivo es comunicar, no documentar: tiene éxito cuando quien recibe un artefacto, persona o agente, actúa correctamente con él (sección 1, Éxito de la comunicación). *Sistema* designa aquí, en sentido amplio, aquello sobre lo que tratan los artefactos: un sistema de software, un proceso de una organización o una normativa. La aplicación del marco al desarrollo de software está en [Artefactos del desarrollo de software](domains/software-development.md).
@@ -384,6 +384,8 @@ Cada artefacto tiene cinco atributos que indican cuándo debe existir, a qué es
 - **Obligatorio:** el artefacto existe siempre.
 - **Condicional:** el artefacto existe cuando se cumple una condición. La exigencia crece con lo que está en juego.
 - **Opcional:** el artefacto existe cuando aporta valor a sus receptores.
+
+**Qué produce un cambio.** La obligatoriedad dice qué artefactos tiene un sistema; un cambio crea o actualiza solo los que pide su alcance, nunca un conjunto fijo. Todo cambio tiene un piso común: su origen (el pedido, la cuestión o el incidente del que viene), su verificación (al menos un caso de prueba, o la prueba del receptor cuando no cambia comportamiento) y su entrada en el registro de cambios del sistema. Además del piso, el cambio actualiza los artefactos existentes que toca, que lista el análisis de impacto ([retrieval-and-composition.md](retrieval-and-composition.md), sección 5), y crea aquellos cuya condición activa. El rol que toma el cambio escribe esa lista en la unidad de trabajo, cada artefacto con si se crea o se actualiza y el motivo, para que los demás roles y la persona puedan revisarla. Lo que crece con lo que está en juego es el rigor, por los disparadores de los roles y la prueba del receptor, no una escala de complejidad. La aplicación del marco a cada dominio dice qué artefactos forman el piso.
 
 ### Alcance
 

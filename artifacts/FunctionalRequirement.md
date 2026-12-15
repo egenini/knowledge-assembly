@@ -12,7 +12,7 @@
 | **Requiring roles** | Architecture, Design, QA |
 | **Predominant text type** | Descriptive |
 | **Predominant text function** | Declarative |
-| **Obligation** | Mandatory |
+| **Obligation** | Conditional: the change adds or modifies a capability. A fix of a behavior that an accepted requirement already asks for cites that requirement and adds the missing test case |
 | **Scope** | Work unit |
 | **Life cycle** | By states: proposed, accepted, superseded, discarded. Integrated into the Specification when delivered. |
 | **Medium** | Markdown with a YAML header, one file per requirement in the project's `requirements/` folder, named `RF-NNN-title.md`. When the organization uses a requirements or modeling tool, the requirement lives in it with the same identifier |

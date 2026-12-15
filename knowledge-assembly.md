@@ -384,6 +384,8 @@ Each artifact has five attributes that indicate when it must exist, what it is a
 - **Conditional:** the artifact exists when a condition is met. The requirement grows with what is at stake.
 - **Optional:** the artifact exists when it adds value for its recipients.
 
+**What a change produces.** Obligation says which artifacts a system has; a change creates or updates only the ones its scope asks for, never a fixed set. Every change has a common floor: its origin (the request, the question or the incident it comes from), its verification (at least one test case, or the recipient check when it changes no behavior) and its entry in the record of changes of the system. Beyond the floor, the change updates the existing artifacts it touches, which the impact analysis lists ([retrieval-and-composition.md](retrieval-and-composition.md), section 5), and creates the ones whose condition it activates. The role that takes the change writes that list in the work unit, each artifact with whether it is created or updated and the reason, so that the other roles and the person can review it. What grows with what is at stake is the rigor, through the triggers of the roles and the recipient check, not a scale of complexity. The application of the framework to each domain says which artifacts make up the floor.
+
 ### Scope
 
 - **Work unit:** the artifact describes a bounded part of the work, such as a feature or a change. It has a beginning and an end.

@@ -111,7 +111,7 @@ Each artifact has its own file, in the `artifacts/` folder, that describes its b
 
 | Artifact | Obligation | Scope | Life cycle | Medium |
 |---|---|---|---|---|
-| **FunctionalRequirement** | Mandatory | Work unit | Integrated into the Specification when delivered. | Text |
+| **FunctionalRequirement** | Conditional: the change adds or modifies a capability | Work unit | Integrated into the Specification when delivered. | Text |
 | **NonFunctionalRequirement** | Mandatory | System | Accumulative. | Table |
 | **ActivityModel** | Conditional: processes with several steps or actors | Work unit | Integrated into the Reference when delivered. | Activity diagram or BPMN |
 | **DomainModel** | Mandatory | System | Accumulative. | Class diagram |
@@ -154,6 +154,16 @@ Each artifact has its own file, in the `artifacts/` folder, that describes its b
 | **Role** | Conditional: an agent exercises the role | System | Accumulative, with versions. The role skill and its subagent are regenerated when it changes. | Markdown, one file per role in the `roles/` folder of the framework |
 
 Currency belongs to each concrete artifact and changes over time: it is recorded in each artifact, with the mechanisms of section 5.
+
+### What a change produces
+
+Every change has the floor of the framework (section 6, What a change produces): its origin, cited by identifier (a Request, a Question or an incident of the IncidentLog); at least one case of the TestExecutionGuide that verifies it, or the recipient check when it changes no behavior, as in the correction of a guide; and its entry in the Changelog. Beyond the floor:
+
+- It updates the existing artifacts it touches: the impact query of the artifact-index skill lists them from what the change modifies.
+- It creates the artifacts whose condition in the table above it activates: a new screen activates the UIModel; exposing an interface to another system activates the API, its entry in the ConsumerRegistry and the review of the ThreatModel; a decision about the structure activates an ArchitectureDecision.
+- It creates or updates a FunctionalRequirement when it adds or modifies a capability. A fix of a behavior that an accepted requirement already asks for cites that requirement and adds the case that was missing.
+
+Analysis, when it takes the change, writes in the work unit a section **Artifacts**: a table with each artifact, whether it is created or updated, and the reason (the floor, the impact or the condition it activates). The work unit is the task of the task tool (task-map) or the issue of the organization's tool. The other roles add what their triggers find. The rigor grows through the triggers of the roles, not by a scale of complexity: the recipient check when an artifact is accepted (section 5, Recipient check) and the review of Security when the change touches what is exposed or sensitive data.
 
 ---
 

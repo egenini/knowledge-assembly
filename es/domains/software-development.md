@@ -1,4 +1,4 @@
-<!-- source: domains/software-development.md | source-hash: sha256:588c170bb08e1567de48975e7eac3a31c5d227e315dc6ec18aa10927bba69eb8 -->
+<!-- source: domains/software-development.md | source-hash: sha256:c0233f96636486c96ca01bc1046821686ce0a80cd19a3366566188ec1a95908a -->
 # Artefactos del desarrollo de software
 
 Este documento aplica [Knowledge Assembly](../knowledge-assembly.md) al desarrollo de software. Define los roles del ciclo de desarrollo, los artefactos concretos que proveen y requieren, sus atributos y las técnicas propias del dominio. Los conceptos de receptor, propósito, configuración textual, función textual, bloque, técnica, rol y atributos son los del marco.
@@ -112,7 +112,7 @@ Cada artefacto tiene un archivo propio, en la carpeta `artefactos/`, que describ
 
 | Artefacto | Obligatoriedad | Alcance | Ciclo de vida | Soporte |
 |---|---|---|---|---|
-| **RequisitoFuncional** | Obligatorio | Unidad de trabajo | Se integra a la Especificación al entregarse. | Texto |
+| **RequisitoFuncional** | Condicional: el cambio agrega o modifica una capacidad | Unidad de trabajo | Se integra a la Especificación al entregarse. | Texto |
 | **RequisitoNoFuncional** | Obligatorio | Sistema | Acumulativo. | Tabla |
 | **Actividades** | Condicional: procesos con varios pasos o actores | Unidad de trabajo | Se integra a la GuíaReferencia al entregarse. | Diagrama de actividades o BPMN |
 | **Dominio** | Obligatorio | Sistema | Acumulativo. | Diagrama de clases |
@@ -155,6 +155,16 @@ Cada artefacto tiene un archivo propio, en la carpeta `artefactos/`, que describ
 | **Rol** | Condicional: un agente ejerce el rol | Sistema | Acumulativo, con versiones. La skill del rol y su subagente se regeneran cuando cambia. | Markdown, un archivo por rol en la carpeta `roles/` del marco |
 
 La vigencia es propia de cada artefacto concreto y cambia con el tiempo: se registra en cada artefacto, con los mecanismos de la sección 5.
+
+### Qué produce un cambio
+
+Todo cambio tiene el piso del marco (sección 6, Qué produce un cambio): su origen, citado por identificador (un Pedido, una Cuestión o un incidente del RegistroIncidentes); al menos un caso de la GuíaEjecuciónCasos que lo verifica, o la prueba del receptor cuando no cambia comportamiento, como en la corrección de una guía; y su entrada en el RegistroCambios. Además del piso:
+
+- Actualiza los artefactos existentes que toca: la consulta de impacto de la skill artifact-index los lista a partir de lo que el cambio modifica.
+- Crea los artefactos cuya condición de la tabla anterior activa: una pantalla nueva activa la UI; exponer una interfaz a otro sistema activa la API, su entrada en el RegistroConsumidores y la revisión del ModeloAmenazas; una decisión sobre la estructura activa una DecisiónArquitectura.
+- Crea o actualiza un RequisitoFuncional cuando agrega o modifica una capacidad. El arreglo de un comportamiento que un requisito aceptado ya pide cita ese requisito y agrega el caso que faltaba.
+
+Análisis, al tomar el cambio, escribe en la unidad de trabajo una sección **Artefactos**: una tabla con cada artefacto, si se crea o se actualiza, y el motivo (el piso, el impacto o la condición que activa). La unidad de trabajo es la tarea de la herramienta de tareas (task-map) o el ítem de la herramienta de la organización. Los demás roles agregan lo que encuentran sus disparadores. El rigor crece por los disparadores de los roles, no por una escala de complejidad: la prueba del receptor cuando se acepta un artefacto (sección 5, Prueba del receptor) y la revisión de Seguridad cuando el cambio toca lo expuesto o datos sensibles.
 
 ---
 

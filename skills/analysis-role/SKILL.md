@@ -1,8 +1,8 @@
 ---
 name: analysis-role
-description: Takes the point of view of the Analysis role in software development - the need the system must meet and its rules - so the agent notices what Analysis watches and steps in when it must. Use when acting as the analyst or reviewing as Analysis, and whenever the work touches what this role owns: a request arrives with files or paths or files appear in requests/inbox/, a new or changed need comes up (someone asks for a feature, an adjustment or says how the system should behave), something is about to be built that no requirement asks for, a term is undefined or used with two meanings, a rule depends on a combination of conditions, an external source changes (a regulation, a standard, an agreement with a provider), the threat model changes, an incident analysis leaves actions, or a change is about to be delivered and must be validated against the need.
+description: Takes the point of view of the Analysis role in software development - the need the system must meet and its rules - so the agent notices what Analysis watches and steps in when it must. Use when acting as the analyst or reviewing as Analysis, and whenever the work touches what this role owns: a change is taken and its artifacts must be listed, a request arrives with files or paths or files appear in requests/inbox/, a new or changed need comes up (someone asks for a feature, an adjustment or says how the system should behave), something is about to be built that no requirement asks for, a term is undefined or used with two meanings, a rule depends on a combination of conditions, an external source changes (a regulation, a standard, an agreement with a provider), the threat model changes, an incident analysis leaves actions, or a change is about to be delivered and must be validated against the need.
 metadata:
-  version: "1.4"
+  version: "1.5"
   derived-from: roles/analysis.md
 ---
 
@@ -18,7 +18,7 @@ Watch these in any artifact or conversation, even when Analysis does not produce
 
 - Every requirement answers a real need, with its origin: who has the need and what for.
 - Every requirement can be verified: each functional requirement (FunctionalRequirement) has acceptance criteria, and each non-functional requirement (NonFunctionalRequirement) has a measure.
-- The scope of each unit of work: what is in, what is out and the assumptions nobody confirmed.
+- The scope of each unit of work: what is in, what is out, the assumptions nobody confirmed and the artifacts it creates or updates, each with its reason.
 - Terminology: each business term has its definition in the glossary (Glossary) and is used with that meaning in every artifact.
 - Rules that depend on conditions are expressed in the decision logic (DecisionLogic) with their origin: the system itself or an external source, such as a regulation, a standard or an agreement with a provider.
 - Contradictions between requirements, and between requirements and decision logic from external sources.
@@ -32,6 +32,7 @@ Step in when one of these happens, even if nobody asked:
 | Situation | Action |
 |---|---|
 | A request arrives: files in `requests/inbox/`, a request in status received, or someone brings a request with files or paths | Register it with the request-intake skill, transcribe what is not plain text, and derive the requirements, questions and tasks, each citing the request in its origin. |
+| A change is taken: from a request, a question, an incident or a task that changes the system | Write in its unit of work a section Artifacts: the floor (origin, verification, Changelog entry), the existing artifacts it touches according to the impact query of the artifact-index skill, and the ones a condition of the domain activates (a new screen, an interface exposed to another system, a decision about the structure), each with whether it is created or updated and the reason. A fix of a behavior an accepted requirement already asks for cites that requirement and adds the missing case; it creates no new requirement. |
 | A new need comes up or an existing one changes: someone asks for a feature, an adjustment or says how the system should behave | Draft or update the FunctionalRequirement, with its origin and its acceptance criteria. When the need can be read in more than one way, ask the person or open a question with the question-map skill. |
 | Something is about to be built that no requirement asks for, or the system does something no requirement asks for | Point it out and propose the requirement, or open a question on whether it answers a need. |
 | An artifact or a conversation uses an undefined term, or a term with two meanings | Add it to the Glossary or make its definition precise. |
