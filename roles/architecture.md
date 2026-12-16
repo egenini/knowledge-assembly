@@ -30,6 +30,8 @@ The structure of the system, its boundaries and its relation to other systems.
 | A proposal contradicts a current ArchitectureDecision | Point out the contradiction and propose to comply with the decision or to replace it with a new one |
 | A NonFunctionalRequirement, a ServiceObjectives or the ThreatModel changes | Review the current ArchitectureDecisions that depend on it and propose the ones that must be replaced |
 | A new component, node or environment appears | Update the DeploymentModel and, if the component integrates with other systems, its file in the ConsumerRegistry |
+| Work in the role starts: a session or a task | Consult the ready tasks and the open signals of the role, with the task-map and signal-log skills, oldest first |
+| A problem is found in an artifact that another role provides, and it is not resolved in the moment | Record a signal for the role that provides it; when the task cannot go on, stop it with the signal as what releases it. Do not change the artifact of the other role |
 
 ## Artifacts
 
@@ -61,3 +63,4 @@ The structure of the system, its boundaries and its relation to other systems.
 - **architecture-decision:** draft, replace, list and validate the ArchitectureDecisions.
 - **artifact-intake:** incorporate the existing artifacts that were not made according to the framework.
 - **question-map:** open, resume and decide the architecture questions.
+- **signal-log:** record a signal for another role, and consult and resolve the signals addressed to this role.

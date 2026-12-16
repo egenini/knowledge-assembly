@@ -16,4 +16,4 @@
 
 - One specification per component.
 - Gathered artifacts are referenced by id; their content lives in the source artifact.
-- The component's TODO.md is derived from Coverage and regenerated when the analysis changes. The component's README describes what the component is.
+- Each gap of Coverage is resolved by the role that provides the missing artifact. The component's TODO.md, when the project uses it, is a view generated from the open work of the component. The component's README describes what the component is.

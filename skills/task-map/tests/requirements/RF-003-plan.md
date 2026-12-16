@@ -2,7 +2,7 @@
 id: RF-003
 title: Plan in waves
 status: proposed
-source: C-048, C-055
+source: C-048, C-055, C-066
 related: [RF-002]
 ---
 
@@ -19,6 +19,7 @@ As a person or an agent planning the work, I want the open tasks grouped in wave
 3. Within a wave the tasks are ordered as in `ready` (RF-002).
 4. It adds a Mermaid diagram with every task shown: a solid arrow from each dependency to the task, and a dotted arrow from each subtask to its parent.
 5. It prints the plan and writes it to `tasks/PLAN.md`.
+6. `--role` and `--person` keep the tasks as in `ready` (RF-002); the waves are computed over every task, a wave with none of the kept tasks is left out, the plan says whom it lists, and it is printed without writing `tasks/PLAN.md` (C-066).
 
 ## Rules
 
@@ -49,6 +50,12 @@ Then wave 1 has only T-006, and T-002, T-003 and T-004 are under Waiting for blo
 Given T-001 is in progress and T-002 depends on it
 When plan runs
 Then T-001 is in wave 1 and T-002 in wave 2
+
+### By role
+
+Given T-002 is for QA and the other tasks for other roles
+When plan --role QA runs
+Then it lists T-002 with "Only the tasks of QA" and does not write tasks/PLAN.md
 
 ## Scope
 

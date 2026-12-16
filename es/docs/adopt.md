@@ -1,4 +1,4 @@
-<!-- source: docs/adopt.md | source-hash: sha256:a73a51397fec936427ddd4095de702994d6ab05efadd734c365498517722ebfd -->
+<!-- source: docs/adopt.md | source-hash: sha256:78e2b60539d84d04de6ac54dbe5ca1a283bd3fc61d15a9ee85709c531de74077 -->
 # Adoptar Knowledge Assembly en un proyecto
 
 No escribís los artefactos: decís qué necesitás, respondés lo que el agente pregunta y aceptás o rechazás lo que propone. Esta guía te lleva, paso a paso, de un proyecto que no usa el [marco](../knowledge-assembly.md) a uno donde cualquier agente de IA encuentra el conocimiento del sistema, recibe un pedido con sus archivos y hace un primer cambio chico con solo los artefactos que ese cambio necesita. Está escrita para una persona y para un agente: un agente puede seguirla para preparar el proyecto, y vos confirmás cada paso.
@@ -38,6 +38,7 @@ This project uses Knowledge Assembly, in <clone>. Its skills are in <clone>/skil
 
 - At the start of a session, run `python <clone>/skills/request-intake/scripts/request_map.py list`; what is in the inbox and every request in status received is taken by Analysis with the request-intake skill.
 - To resume work, run `python <clone>/skills/question-map/scripts/question_map.py overview` and `python <clone>/skills/task-map/scripts/task_map.py ready`.
+- When work in a role starts, run `python <clone>/skills/task-map/scripts/task_map.py ready --role <role>` and `python <clone>/skills/signal-log/scripts/signal_log.py list --role <role>`. A problem found in an artifact that another role provides is recorded as a signal for that role with the signal-log skill.
 - Each change lists in its task, in a section Artifacts, the artifacts it creates or updates and the reason of each one (<clone>/domains/software-development.md, section 3, What a change produces).
 - Agents propose; only a person accepts a decision or moves an artifact to accepted.
 ```
@@ -47,6 +48,17 @@ This project uses Knowledge Assembly, in <clone>. Its skills are in <clone>/skil
 ```
 python <clon>/skills/request-intake/scripts/request_map.py --lang es init
 ```
+
+**Declará los roles del proyecto.** Creá `docs/roles.md` con una tabla de los roles, con los nombres del dominio, y las personas que ejercen cada uno; de ahí se listan las tareas y las señales de un rol o de una persona ([mejora](../knowledge-assembly.md#mejora)):
+
+```markdown
+| Rol | Personas |
+|---|---|
+| Análisis | Ana |
+| Construcción | Luis, un agente |
+```
+
+Después, apuntá a ese archivo el mapa de tareas y el registro de señales, y hacé que el mapa de tareas sepa cuándo se resuelve una señal: `tasks/task-map.json` con `{"roles-file": "../docs/roles.md", "references": [{"prefix": "S", "root": "..", "paths": ["signals/S-*.md"], "field": "status", "closed": ["resolved", "discarded"]}]}`, y `signals/signal-log.json` con `{"roles-file": "../docs/roles.md"}`.
 
 **Configurar el índice de artefactos.** Creá `<proyecto>/artifact-index.json`; toma la configuración del dominio de desarrollo de software del marco, con una ruta relativa al proyecto, o absoluta cuando el marco está en otra unidad:
 
@@ -67,7 +79,7 @@ Responde con los artefactos de cada tipo y sus relaciones: ninguno en un proyect
 
 **Empezar el catálogo de artefactos.** Pedile al agente: *"Creá el catálogo de artefactos."* Con la skill artifact-catalog escribe `docs/artifact-catalog.md`, la lista que le dice a cualquier agente qué artefactos tiene el proyecto y dónde; mientras no existe, el chequeo del índice avisa.
 
-Las demás carpetas aparecen cuando se escribe su primer artefacto: `requirements/`, `questions/`, `tasks/`, `test-cases/`, `architecture-decisions/`, `models/` y las demás que lista el dominio. No se crean de antemano.
+Las demás carpetas aparecen cuando se escribe su primer artefacto: `requirements/`, `questions/`, `tasks/`, `signals/`, `test-cases/`, `architecture-decisions/`, `models/` y las demás que lista el dominio. No se crean de antemano.
 
 ## 4. Si el proyecto ya tiene documentación
 
@@ -130,6 +142,8 @@ Cada uno termina con 1 cuando encuentra un error, así que un hook o la integrac
 | `test-cases/` | Las guías de ejecución de casos |
 | `questions/` | La memoria de la conversación: cada tema con lo que se decidió y dónde quedó, para que ninguna sesión dependa de un contexto largo |
 | `tasks/` | La memoria del trabajo: cada tarea con su avance, lo que espera y su sección Artefactos |
+| `docs/roles.md` | Los roles del proyecto y quién ejerce cada uno |
+| `signals/` | Lo que un rol encontró en un artefacto de otro rol, con cómo se resolvió; se conserva para ver qué se repite |
 | `docs/intake/` | Los informes de incorporación de lo que ya existía |
 
 ## Siguiente

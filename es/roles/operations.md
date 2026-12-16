@@ -1,4 +1,4 @@
-<!-- source: roles/operations.md | source-hash: sha256:1d025316b5bd220f539c18ab2b94896cb9ecec30bb8428a0a9d82701f2ae8e87 -->
+<!-- source: roles/operations.md | source-hash: sha256:fee90c09a481080de2aaa1df283079b6ec87e8fe09d067d9b0aecd273577dff1 -->
 # Operación
 
 Rol del ciclo de desarrollo descrito según la ficha [Rol](../artifacts/Role.md). El foco y los artefactos se toman de [Artefactos del desarrollo de software](../domains/software-development.md), sección 1.
@@ -32,6 +32,8 @@ El funcionamiento diario del sistema: observarlo, responder ante fallas y cumpli
 | Se va a comprometer un nivel de servicio | Proponer el ObjetivosServicio con su medida y comprobar con Arquitectura y QA que es alcanzable y medible |
 | Llega una versión nueva | Revisar en el RegistroCambios qué cambia en la operación y actualizar la GuíaOperación y el CatálogoMonitoreo |
 | Una tarea manual se repite | Proponer automatizarla |
+| Empieza el trabajo en el rol: una sesión o una tarea | Consultar las tareas listas y las señales abiertas del rol, con las skills task-map y signal-log, las más antiguas primero |
+| Se encuentra un problema en un artefacto que provee otro rol, y no se resuelve en el momento | Registrar una señal para el rol que lo provee; cuando la tarea no puede seguir, detenerla con la señal como lo que la destraba. No cambiar el artefacto del otro rol |
 
 ## Artefactos
 
@@ -64,3 +66,4 @@ El funcionamiento diario del sistema: observarlo, responder ante fallas y cumpli
 - **operations-guide:** redactar, corregir y validar los procedimientos de la GuíaOperación.
 - **artifact-intake:** incorporar los artefactos existentes que no se confeccionaron según el marco.
 - **question-map:** abrir, retomar y decidir las cuestiones de operación.
+- **signal-log:** registrar una señal para otro rol, y consultar y resolver las señales dirigidas a este rol.

@@ -1,10 +1,10 @@
-# Method Management
+# Framework Management
 
 Role of every domain that applies the framework, described according to the [Role](../artifacts/Role.md) sheet. The focus is taken from [Knowledge Assembly](../knowledge-assembly.md), section 5, Improvement.
 
 ## Identification
 
-Method Management.
+Framework Management.
 
 ## Focus
 
@@ -26,7 +26,7 @@ The framework itself: Knowledge Assembly, its application to each domain, the ar
 
 | Situation | Action |
 |---|---|
-| The same improvement signal repeats in several artifacts or projects | Look for the cause in the sheet, the role or the skill and propose the change with a Question |
+| The same improvement signal repeats in several artifacts or projects: the count of repeated signals of the signal log shows it | Look for the cause in the sheet, the role or the skill and propose the change with a Question |
 | Something produced fits no sheet | Propose a new artifact type, with its sheet according to the Artifact template and its place in the domain tables |
 | An agent keeps in its private memory something that is a principle of the framework | Write it in the framework and leave only the reference in the memory |
 | An external reference changes: a regulation, a standard or a specification | Review what the framework takes from it and propose the changes |
@@ -36,7 +36,9 @@ The framework itself: Knowledge Assembly, its application to each domain, the ar
 | A project has artifacts that were not made according to the framework | Agree with the roles on the scope of the intake, with the artifact-intake skill, and receive what fits no sheet |
 | A project applies the framework to a new domain | Support the application: its roles, its artifacts by role and its attributes |
 | An expected effect of a question that changed the framework reaches its review | Observe the result and write it in the Expected effect; when it was not met, open a question that arises from the decided one |
-| The period of the periodic review ends | Review the framework with the accumulated signals and propose the improvements |
+| The period of the periodic review ends | Review the framework with the accumulated signals, counting the ones that repeat by kind, artifact type and role, and propose the improvements |
+| Work in the role starts: a session or a task | Consult the ready tasks and the open signals of the role, with the task-map and signal-log skills, oldest first |
+| A problem is found in an artifact that another role provides, and it is not resolved in the moment | Record a signal for the role that provides it; when the task cannot go on, stop it with the signal as what releases it. Do not change the artifact of the other role |
 
 ## Artifacts
 
@@ -55,11 +57,12 @@ The framework itself: Knowledge Assembly, its application to each domain, the ar
 
 ## Authority
 
-- Method Management has authority over Knowledge Assembly, the application of the framework to each domain, the artifact sheets, the Roles, the Writing rules, the Artifact template and the framework's skills and subagents.
-- The person responsible for the method in the organization exercises it, or whoever the organization designates. A change in the behavior of a role is also agreed with whoever exercises authority over that role.
-- An agent that exercises Method Management delivers each change to the framework as a proposal. A person with authority over Method Management accepts it.
+- Framework Management has authority over Knowledge Assembly, the application of the framework to each domain, the artifact sheets, the Roles, the Writing rules, the Artifact template and the framework's skills and subagents.
+- The person responsible for the framework in the organization exercises it, or whoever the organization designates. A change in the behavior of a role is also agreed with whoever exercises authority over that role.
+- An agent that exercises Framework Management delivers each change to the framework as a proposal. A person with authority over Framework Management accepts it.
 - No decisions are delegated to agents.
 
 ## Skills
 
-- **question-map:** open, resume and decide the questions about the method.
+- **question-map:** open, resume and decide the questions about the framework.
+- **signal-log:** record a signal for another role, and consult and resolve the signals addressed to this role.

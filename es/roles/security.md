@@ -1,4 +1,4 @@
-<!-- source: roles/security.md | source-hash: sha256:1c553d0023b4494f7dd6afa53704fb0c5fa05eb1e7d4e065d4448670e655d96a -->
+<!-- source: roles/security.md | source-hash: sha256:f77311b99bb8253e16ba0c28aa5aafd5e670dba82772bd5a8f5c776d865888cf -->
 # Seguridad
 
 Rol del ciclo de desarrollo descrito según la ficha [Rol](../artifacts/Role.md). El foco y los artefactos se toman de [Artefactos del desarrollo de software](../domains/software-development.md), sección 1.
@@ -33,6 +33,8 @@ La gestión de las amenazas: su identificación, su evaluación y los controles 
 | Aparece un secreto en el código, en un artefacto o en una conversación | Señalarlo de inmediato y pedir que se quite y se rote |
 | Se publica una vulnerabilidad de una dependencia que el sistema usa | Evaluar su impacto y proponer la acción |
 | Un incidente compromete la seguridad | Participar en el AnálisisIncidente y actualizar el ModeloAmenazas |
+| Empieza el trabajo en el rol: una sesión o una tarea | Consultar las tareas listas y las señales abiertas del rol, con las skills task-map y signal-log, las más antiguas primero |
+| Se encuentra un problema en un artefacto que provee otro rol, y no se resuelve en el momento | Registrar una señal para el rol que lo provee; cuando la tarea no puede seguir, detenerla con la señal como lo que la destraba. No cambiar el artefacto del otro rol |
 
 ## Artefactos
 
@@ -63,3 +65,4 @@ La gestión de las amenazas: su identificación, su evaluación y los controles 
 - **threat-model:** redactar y revisar el ModeloAmenazas.
 - **artifact-intake:** incorporar los artefactos existentes que no se confeccionaron según el marco.
 - **question-map:** abrir, retomar y decidir las cuestiones de seguridad.
+- **signal-log:** registrar una señal para otro rol, y consultar y resolver las señales dirigidas a este rol.

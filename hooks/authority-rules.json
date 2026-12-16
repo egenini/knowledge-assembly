@@ -15,6 +15,15 @@
       ]
     },
     {
+      "artifact": "Signal",
+      "sheet": "artifacts/Signal.md",
+      "path": "(^|/)signals/S-\\d+[^/]*\\.md$",
+      "pattern": "^status:[ \\t]*([A-Za-z-]+)",
+      "authority_states": [
+        "discarded"
+      ]
+    },
+    {
       "artifact": "ArchitectureDecision",
       "sheet": "artifacts/ArchitectureDecision.md",
       "path": "(^|/)architecture-decisions/DA-\\d+[^/]*\\.md$",

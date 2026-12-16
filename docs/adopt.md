@@ -37,6 +37,7 @@ This project uses Knowledge Assembly, in <clone>. Its skills are in <clone>/skil
 
 - At the start of a session, run `python <clone>/skills/request-intake/scripts/request_map.py list`; what is in the inbox and every request in status received is taken by Analysis with the request-intake skill.
 - To resume work, run `python <clone>/skills/question-map/scripts/question_map.py overview` and `python <clone>/skills/task-map/scripts/task_map.py ready`.
+- When work in a role starts, run `python <clone>/skills/task-map/scripts/task_map.py ready --role <role>` and `python <clone>/skills/signal-log/scripts/signal_log.py list --role <role>`. A problem found in an artifact that another role provides is recorded as a signal for that role with the signal-log skill.
 - Each change lists in its task, in a section Artifacts, the artifacts it creates or updates and the reason of each one (<clone>/domains/software-development.md, section 3, What a change produces).
 - Agents propose; only a person accepts a decision or moves an artifact to accepted.
 ```
@@ -46,6 +47,17 @@ This project uses Knowledge Assembly, in <clone>. Its skills are in <clone>/skil
 ```
 python <clone>/skills/request-intake/scripts/request_map.py --lang en init
 ```
+
+**Declare the roles of the project.** Create `docs/roles.md` with a table of the roles, with the names of the domain, and the people who exercise each one; the tasks and the signals of a role or a person are listed from it ([improvement](../knowledge-assembly.md#improvement)):
+
+```markdown
+| Role | People |
+|---|---|
+| Analysis | Ana |
+| Construction | Luis, an agent |
+```
+
+Then point the task map and the signal log to it, and let the task map know when a signal is resolved: `tasks/task-map.json` with `{"roles-file": "../docs/roles.md", "references": [{"prefix": "S", "root": "..", "paths": ["signals/S-*.md"], "field": "status", "closed": ["resolved", "discarded"]}]}`, and `signals/signal-log.json` with `{"roles-file": "../docs/roles.md"}`.
 
 **Configure the index of artifacts.** Create `<project>/artifact-index.json`; it takes the configuration of the software development domain from the framework, with a path relative to the project, or an absolute one when the framework is on another drive:
 
@@ -66,7 +78,7 @@ It answers with the artifacts of each type and their relations: none in a new pr
 
 **Start the catalog of artifacts.** Ask the agent: *"Create the artifact catalog."* With the artifact-catalog skill it writes `docs/artifact-catalog.md`, the list that tells any agent which artifacts the project has and where; until it exists, the check of the index warns about it.
 
-The other folders appear when their first artifact is written: `requirements/`, `questions/`, `tasks/`, `test-cases/`, `architecture-decisions/`, `models/` and the rest that the domain lists. You do not create them in advance.
+The other folders appear when their first artifact is written: `requirements/`, `questions/`, `tasks/`, `signals/`, `test-cases/`, `architecture-decisions/`, `models/` and the rest that the domain lists. You do not create them in advance.
 
 ## 4. If the project already has documentation
 
@@ -129,6 +141,8 @@ Each one exits with 1 when it finds an error, so a hook or continuous integratio
 | `test-cases/` | The test execution guides |
 | `questions/` | The memory of the conversation: each topic with what was decided and where it was left, so no session depends on a long context |
 | `tasks/` | The memory of the work: each task with its progress, what it waits for and its section Artifacts |
+| `docs/roles.md` | The roles of the project and who exercises each one |
+| `signals/` | What a role found in an artifact of another role, with how it was resolved; kept to see what repeats |
 | `docs/intake/` | The intake reports of what already existed |
 
 ## Next

@@ -1,11 +1,11 @@
-<!-- source: roles/method-management.md | source-hash: sha256:aa6f7dbe02f296b24cfda700f6e41400eabb801a399ce978f07856985e9270c7 -->
-# Gestión del método
+<!-- source: roles/framework-management.md | source-hash: sha256:f44e99fa06a05d368be296d5aee9d46cce71edc42f05a63a810da68e3dcb09a3 -->
+# Gestión del marco
 
 Rol de todo dominio que aplica el marco, descrito según la ficha [Rol](../artifacts/Role.md). El foco se toma de [Knowledge Assembly](../knowledge-assembly.md), sección 5, Mejora.
 
 ## Identificación
 
-Gestión del método.
+Gestión del marco.
 
 ## Foco
 
@@ -27,7 +27,7 @@ El marco mismo: Knowledge Assembly, su aplicación a cada dominio, las fichas de
 
 | Situación | Acción |
 |---|---|
-| La misma señal de mejora se repite en varios artefactos o proyectos | Buscar la causa en la ficha, el rol o la skill y proponer el cambio con una Cuestión |
+| La misma señal de mejora se repite en varios artefactos o proyectos: lo muestra el conteo de señales repetidas del registro de señales | Buscar la causa en la ficha, el rol o la skill y proponer el cambio con una Cuestión |
 | Algo producido no encaja en ninguna ficha | Proponer un tipo de artefacto nuevo, con su ficha según la Plantilla de artefacto y su lugar en las tablas del dominio |
 | Un agente guarda en su memoria privada algo que es un principio del marco | Escribirlo en el marco y dejar en la memoria solo la referencia |
 | Cambia una referencia externa: una norma, un estándar o una especificación | Revisar lo que el marco toma de ella y proponer los cambios |
@@ -37,7 +37,9 @@ El marco mismo: Knowledge Assembly, su aplicación a cada dominio, las fichas de
 | Un proyecto tiene artefactos que no se confeccionaron según el marco | Acordar con los roles el alcance de la incorporación, con la skill artifact-intake, y recibir lo que no encaja en ninguna ficha |
 | Un proyecto aplica el marco a un dominio nuevo | Acompañar la aplicación: sus roles, sus artefactos por rol y sus atributos |
 | Un efecto esperado de una cuestión que cambió el marco llega a su revisión | Observar el resultado y escribirlo en el Efecto esperado; si no se cumplió, abrir una cuestión que surge de la decidida |
-| Pasa el plazo de la revisión periódica | Revisar el marco con las señales acumuladas y proponer las mejoras |
+| Pasa el plazo de la revisión periódica | Revisar el marco con las señales acumuladas, contando las que se repiten por tipo, tipo de artefacto y rol, y proponer las mejoras |
+| Empieza el trabajo en el rol: una sesión o una tarea | Consultar las tareas listas y las señales abiertas del rol, con las skills task-map y signal-log, las más antiguas primero |
+| Se encuentra un problema en un artefacto que provee otro rol, y no se resuelve en el momento | Registrar una señal para el rol que lo provee; cuando la tarea no puede seguir, detenerla con la señal como lo que la destraba. No cambiar el artefacto del otro rol |
 
 ## Artefactos
 
@@ -56,11 +58,12 @@ El marco mismo: Knowledge Assembly, su aplicación a cada dominio, las fichas de
 
 ## Autoridad
 
-- Gestión del método tiene autoridad sobre Knowledge Assembly, la aplicación del marco a cada dominio, las fichas de artefacto, los Rol, las Reglas de redacción, la Plantilla de artefacto y las skills y subagentes del marco.
-- La ejerce el responsable del método en la organización, o quien la organización designe. Un cambio en la conducta de un rol se acuerda además con quien ejerce la autoridad sobre ese rol.
-- Un agente que ejerce Gestión del método entrega cada cambio del marco como propuesta. Una persona con autoridad sobre Gestión del método lo acepta.
+- Gestión del marco tiene autoridad sobre Knowledge Assembly, la aplicación del marco a cada dominio, las fichas de artefacto, los Rol, las Reglas de redacción, la Plantilla de artefacto y las skills y subagentes del marco.
+- La ejerce el responsable del marco en la organización, o quien la organización designe. Un cambio en la conducta de un rol se acuerda además con quien ejerce la autoridad sobre ese rol.
+- Un agente que ejerce Gestión del marco entrega cada cambio del marco como propuesta. Una persona con autoridad sobre Gestión del marco lo acepta.
 - No hay decisiones delegadas en agentes.
 
 ## Skills
 
 - **question-map:** abrir, retomar y decidir las cuestiones de método.
+- **signal-log:** registrar una señal para otro rol, y consultar y resolver las señales dirigidas a este rol.

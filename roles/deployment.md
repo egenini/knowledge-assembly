@@ -29,6 +29,8 @@ Putting the system into service.
 | What is deployed differs from the DeploymentModel | Report it to Architecture to correct the model or the deployment |
 | A deployment fails | Revert it as planned and inform Operations |
 | The DeploymentModel changes | Update the RuntimeEnvironmentGuide and the ConfigurationGuide |
+| Work in the role starts: a session or a task | Consult the ready tasks and the open signals of the role, with the task-map and signal-log skills, oldest first |
+| A problem is found in an artifact that another role provides, and it is not resolved in the moment | Record a signal for the role that provides it; when the task cannot go on, stop it with the signal as what releases it. Do not change the artifact of the other role |
 
 ## Artifacts
 
@@ -57,3 +59,4 @@ Putting the system into service.
 - **configuration-guide:** set the values of each environment in the ConfigurationGuide.
 - **artifact-intake:** incorporate the existing artifacts that were not made according to the framework.
 - **question-map:** open, resume and decide the deployment questions.
+- **signal-log:** record a signal for another role, and consult and resolve the signals addressed to this role.

@@ -1,4 +1,4 @@
-<!-- source: artifacts/Role.md | source-hash: sha256:9cdf5df790cb6662c54db4d8cadf8c2bef8aa9c11c58122dbb25c2a0a2ac3c33 -->
+<!-- source: artifacts/Role.md | source-hash: sha256:0de71ab90c5aa87f7e70e5a1c23c35c73f8fdb812ed7754892c3c367bfc7a685 -->
 # Rol
 
 ## Ficha
@@ -9,7 +9,7 @@
 | **Composición** | Simple |
 | **Necesidad** | Consultar, para actuar desde un rol: qué atender, cuándo intervenir y con qué autoridad |
 | **Receptores** | Persona y agente |
-| **Rol que lo provee** | Gestión del método, al aplicar el marco a un dominio. El foco y los artefactos de cada rol se toman de la aplicación al dominio; la conducta se acuerda con quien ejerce la autoridad sobre cada rol |
+| **Rol que lo provee** | Gestión del marco, al aplicar el marco a un dominio. El foco y los artefactos de cada rol se toman de la aplicación al dominio; la conducta se acuerda con quien ejerce la autoridad sobre cada rol |
 | **Roles que lo requieren** | El rol que describe, para cualquier actor que lo ejerce; los demás roles, para saber qué esperar de él |
 | **Configuración predominante** | Descriptiva |
 | **Función predominante** | Apelativa |
@@ -75,7 +75,7 @@ Las skills se organizan en dos capas. La skill del rol, generada desde este arte
 - El cuerpo del subagente está escrito para recibir tareas delegadas. Cuando una sesión entera corre como el rol (`claude --agent <nombre>`), ese cuerpo reemplaza las instrucciones de sistema de Claude Code, por lo que ese uso requiere un cuerpo propio.
 - La fuente del subagente está en `agents/<nombre>/<nombre>.md`, en la carpeta del marco. Se instala con `python skills/catalog.py --install`, que enlaza `~/.claude/agents/<nombre>` a su carpeta, y figura en el [Catálogo de skills](../skill-catalog.md).
 - La regla "el agente propone, la persona decide" se hace cumplir con el hook `hooks/authority_guard.py` del marco, instalado en la configuración del usuario como `PreToolUse` sobre Edit, Write, NotebookEdit, Bash y PowerShell, y como `PostToolUse` sobre Bash y PowerShell. Cuando una edición lleva un artefacto a un estado de autoridad (declarado en `hooks/authority-rules.json`, por ejemplo una Cuestión decidida o una DecisiónArquitectura aceptada), la niega si viene de un subagente y pide confirmación a la persona si viene de la sesión principal. Cuando un comando de Bash o PowerShell lleva un artefacto a un estado de autoridad, el hook devuelve el archivo a su texto anterior y le indica al agente que haga el cambio con Edit. Una ficha con un estado de autoridad nuevo agrega su regla a ese archivo. El mismo archivo lista las rutas que ninguna regla cubre, como los proyectos de ejemplo de las pruebas (`tests/fixtures/`). El hook protege contra errores: no ve lo que un comando escribe fuera del directorio de trabajo, lo que escribe un comando que sigue en segundo plano ni lo que hacen programas fuera de Claude Code.
-- Cada rol mejora lo que origina según el proceso de mejora de Knowledge Assembly, sección 5: la skill del rol incluye las señales de mejora que le llegan y el criterio para resolverlas con un arreglo directo o con una Cuestión. Gestión del método mejora este archivo, las skills y los subagentes de los roles.
+- Cada rol mejora lo que origina según el proceso de mejora de Knowledge Assembly, sección 5: la skill del rol incluye las señales de mejora que le llegan y el criterio para resolverlas con un arreglo directo o con una Cuestión. Gestión del marco mejora este archivo, las skills y los subagentes de los roles.
 - Un actor que ejerce varios roles rotula cada aporte con el rol desde el que lo hace, según Knowledge Assembly, sección 5.
 
 ## Ejemplo

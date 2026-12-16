@@ -18,7 +18,7 @@ Quality assurance: the system meets what was specified.
 - The ServiceObjectives, which are measured before they are committed.
 - The controls of the ThreatModel, which are verified.
 - The UserGuide matches the system.
-- Each task delegated to an agent has the criteria that let its result be checked.
+- Each task delegated to an agent has the criteria that let its result be checked; each construction task has acceptance cases written before the code, which are its done criterion.
 
 ## Triggers
 
@@ -31,7 +31,11 @@ Quality assurance: the system meets what was specified.
 | A DecisionLogic changes | Cover each combination of conditions that changed |
 | A defect is found | Record it with the steps to reproduce it and add the case that detects it |
 | A ServiceObjectives is about to be committed | Check that a way to measure it exists |
+| A component is about to be built | Write its acceptance cases before the code; the construction tasks name them as their done criterion ([Software development artifacts](../domains/software-development.md), section 3, How a component is built) |
+| A construction task is finished | Run the cases it names and record the result with its evidence in the Log of the task |
 | A coding task is delegated to an agent | Accompany it with the criteria that let its result be checked |
+| Work in the role starts: a session or a task | Consult the ready tasks and the open signals of the role, with the task-map and signal-log skills, oldest first |
+| A problem is found in an artifact that another role provides, and it is not resolved in the moment | Record a signal for the role that provides it; when the task cannot go on, stop it with the signal as what releases it. Do not change the artifact of the other role |
 
 ## Artifacts
 
@@ -65,3 +69,4 @@ Quality assurance: the system meets what was specified.
 - **consumer-registry:** look up what the consumers of a changing API or SharedResource use.
 - **artifact-intake:** incorporate existing artifacts that were not made according to the framework.
 - **question-map:** open, resume and decide the questions about quality.
+- **signal-log:** record a signal for another role, and consult and resolve the signals addressed to this role.

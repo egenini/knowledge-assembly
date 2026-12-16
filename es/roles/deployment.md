@@ -1,4 +1,4 @@
-<!-- source: roles/deployment.md | source-hash: sha256:dcdbfeeaade53bf7998d2f60b90e392fb5da2caab8261e6e79f54be1d80fbdbb -->
+<!-- source: roles/deployment.md | source-hash: sha256:49a2110fb0fc6b4a8b47da2cd381766ef045be5cea91f9590514e66f082801b1 -->
 # Despliegue
 
 Rol del ciclo de desarrollo descrito según la ficha [Rol](../artifacts/Role.md). El foco y los artefactos se toman de [Artefactos del desarrollo de software](../domains/software-development.md), sección 1.
@@ -30,6 +30,8 @@ La puesta en funcionamiento del sistema.
 | Lo desplegado difiere del Despliegue (modelo) | Informarlo a Arquitectura para corregir el modelo o el despliegue |
 | Un despliegue falla | Revertirlo según lo previsto e informar a Operación |
 | Cambia el Despliegue (modelo) | Actualizar la GuíaEntornoEjecución y la GuíaConfiguración |
+| Empieza el trabajo en el rol: una sesión o una tarea | Consultar las tareas listas y las señales abiertas del rol, con las skills task-map y signal-log, las más antiguas primero |
+| Se encuentra un problema en un artefacto que provee otro rol, y no se resuelve en el momento | Registrar una señal para el rol que lo provee; cuando la tarea no puede seguir, detenerla con la señal como lo que la destraba. No cambiar el artefacto del otro rol |
 
 ## Artefactos
 
@@ -58,3 +60,4 @@ La puesta en funcionamiento del sistema.
 - **configuration-guide:** fijar los valores de cada entorno en la GuíaConfiguración.
 - **artifact-intake:** incorporar los artefactos existentes que no se confeccionaron según el marco.
 - **question-map:** abrir, retomar y decidir las cuestiones de despliegue.
+- **signal-log:** registrar una señal para otro rol, y consultar y resolver las señales dirigidas a este rol.

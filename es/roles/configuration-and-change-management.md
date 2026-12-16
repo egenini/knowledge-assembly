@@ -1,4 +1,4 @@
-<!-- source: roles/configuration-and-change-management.md | source-hash: sha256:aa376a98c6fe1a39d0b4810a06f1af2affcc6e2fe71f555d957bf84c492ecdf6 -->
+<!-- source: roles/configuration-and-change-management.md | source-hash: sha256:b000dcf305d38216c03c735bf71b7ff199c222339b7a34a2c8a8de954860e9cc -->
 # Gestión de configuración y cambios
 
 Rol del ciclo de desarrollo descrito según la ficha [Rol](../artifacts/Role.md). El foco y los artefactos se toman de [Artefactos del desarrollo de software](../domains/software-development.md), sección 1.
@@ -32,6 +32,8 @@ Las versiones, las entregas y el control de los cambios.
 | Una DecisiónArquitectura cambia la estrategia de versiones, de ramas o de entregas | Aplicarla en el proceso de entrega |
 | Una evolución o una unidad de trabajo debe incluirse en una rama creada para otra unidad de trabajo | Decidir si se incluye, porque cambia lo que se entrega junto, y registrar la rama y el motivo en la unidad que se incorpora |
 | Alguien necesita saber qué cambió entre dos versiones | Responder desde el RegistroCambios y el control de versiones |
+| Empieza el trabajo en el rol: una sesión o una tarea | Consultar las tareas listas y las señales abiertas del rol, con las skills task-map y signal-log, las más antiguas primero |
+| Se encuentra un problema en un artefacto que provee otro rol, y no se resuelve en el momento | Registrar una señal para el rol que lo provee; cuando la tarea no puede seguir, detenerla con la señal como lo que la destraba. No cambiar el artefacto del otro rol |
 
 ## Artefactos
 
@@ -58,3 +60,4 @@ Las versiones, las entregas y el control de los cambios.
 - **artifact-intake:** incorporar los artefactos existentes que no se confeccionaron según el marco.
 - **artifact-catalog:** mantener el CatálogoArtefactos.
 - **question-map:** abrir, retomar y decidir las cuestiones de versiones y entregas.
+- **signal-log:** registrar una señal para otro rol, y consultar y resolver las señales dirigidas a este rol.

@@ -2,7 +2,7 @@
 id: RF-005
 title: Check the tasks
 status: proposed
-source: C-048, C-052, C-055
+source: C-048, C-052, C-055, C-066
 related: [RF-001, RF-002]
 ---
 
@@ -29,6 +29,7 @@ As a person or an agent closing a block of work, I want the tasks checked so tha
 | Unknown status | The status is not pending, in-progress, blocked, done or cancelled | Error |
 | Unknown priority | The priority is not high, normal or low | Error |
 | Bad due date | due is not a date YYYY-MM-DD | Error |
+| Unknown role | The role is not in the roles file that `tasks/task-map.json` names; only when it names one | Warning |
 | No trigger | The trigger is empty | Warning |
 | Unknown trigger kind | The trigger does not start with task, person, decision, event or schedule | Error |
 | No order | An open task with an empty Order | Warning |
@@ -49,6 +50,12 @@ As a person or an agent closing a block of work, I want the tasks checked so tha
 
 An open task is pending, in progress or blocked. What breaks the graph or the format is an error; what asks for a review is a warning (C-052).
 ## Acceptance criteria
+
+### Unknown role
+
+Given the roles file has Design, QA and Construction and T-001 has role Desing
+When check runs
+Then it warns "T-001: role 'Desing' is not among the roles of the project (../docs/roles.md)." and exits with 0
 
 ### Clean project
 

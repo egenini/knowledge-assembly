@@ -31,6 +31,8 @@ Versions, deliveries and the control of changes.
 | An ArchitectureDecision changes the versioning, branching or delivery strategy | Apply it in the delivery process |
 | An evolution or a work unit must be included in a branch created for another work unit | Decide whether it is included, since it changes what is delivered together, and record the branch and the reason in the work unit that joins |
 | Someone needs to know what changed between two versions | Answer from the Changelog and version control |
+| Work in the role starts: a session or a task | Consult the ready tasks and the open signals of the role, with the task-map and signal-log skills, oldest first |
+| A problem is found in an artifact that another role provides, and it is not resolved in the moment | Record a signal for the role that provides it; when the task cannot go on, stop it with the signal as what releases it. Do not change the artifact of the other role |
 
 ## Artifacts
 
@@ -57,3 +59,4 @@ Versions, deliveries and the control of changes.
 - **artifact-intake:** incorporate existing artifacts that were not made according to the framework.
 - **artifact-catalog:** keep the ArtifactCatalog.
 - **question-map:** open, resume and decide the questions about versions and deliveries.
+- **signal-log:** record a signal for another role, and consult and resolve the signals addressed to this role.

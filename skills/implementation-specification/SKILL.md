@@ -1,14 +1,14 @@
 ---
 name: implementation-specification
-description: Builds and updates the implementation specification of a component (ImplementationSpecification) - everything whoever codes the component needs, person or agent - by defining the target, analyzing what already exists (generated code, contracts, artifacts) and listing each gap with its sources in the Coverage block, from which the component's TODO.md is derived. Use before coding a component or a change to it, when a component is coded without a specification or with unreported gaps, when generated code leaves spaces to complete, or when the specification or its coverage must be checked.
+description: Builds and updates the implementation specification of a component (ImplementationSpecification) - everything whoever codes the component needs, person or agent - by defining the target, analyzing what already exists (generated code, contracts, artifacts) and listing each gap with its sources in the Coverage block, each resolved by the role that provides the missing artifact. Use before coding a component or a change to it, when a component is coded without a specification or with unreported gaps, when generated code leaves spaces to complete, or when the specification or its coverage must be checked.
 metadata:
-  version: "1.0"
+  version: "1.1"
   derived-from: artifacts/ImplementationSpecification.md
 ---
 
 # Implementation specification
 
-The ImplementationSpecification gathers everything needed to code one component: a service, an internal component, a user interface or an agent. It holds three blocks of its own (Identification, Purpose, Coverage) and references by id the artifacts it gathers; their content lives in their own artifacts. One file per component, in the component's folder, named `implementation-spec.md` unless the project sets another name. The component's `TODO.md` is derived from Coverage: it lists the gaps with their sources and is regenerated when the analysis changes.
+The ImplementationSpecification gathers everything needed to code one component: a service, an internal component, a user interface or an agent. It holds three blocks of its own (Identification, Purpose, Coverage) and references by id the artifacts it gathers; their content lives in their own artifacts. One file per component, in the component's folder, named `implementation-spec.md` unless the project sets another name. Each gap of Coverage is resolved by the role that provides the missing artifact. The component's `TODO.md`, when the project uses it, is a view of the open work of the component generated from its tasks (`todo` of the task-map skill), not a list of its own.
 
 ## Authority
 
@@ -28,8 +28,8 @@ Whoever drafts acts in the Design role; the design-role skill says when Design s
    A generated part counts as solved when its generated tests verify it. A gathered artifact counts as solved when it meets the acceptance criteria of its own sheet and is in force.
 3. **Identify the sources.** For each gap, name where it comes from: the sheet of the missing artifact says its sources and the role that provides it.
 4. Write Identification, Purpose and Coverage, and reference each gathered artifact by its id and version.
-5. Regenerate `TODO.md` from Coverage.
-6. Deliver it as a proposal. Whoever codes may start with gaps, as long as they are reported.
+5. Hand each gap to the role that provides the missing artifact, and regenerate the `TODO.md` when the project uses it.
+6. Deliver it as a proposal. Construction plans its tasks from it; whoever codes may start with the gaps a person accepted, as long as they are reported.
 
 ## Structure
 
@@ -66,7 +66,7 @@ A complete example is in `references/example.md`.
 | A gathered artifact exists but does not meet its sheet's criteria | Mark it missing, with what fails, and report it to the role that provides it. |
 | A gap's source does not exist either | Name the role that provides it; do not invent the content. |
 | The component is coded before the specification is complete | Allowed: the delivery lists the gaps from Coverage. |
-| The generator changes what it covers | Redo the analysis and regenerate `TODO.md`. |
+| The generator changes what it covers | Redo the analysis, hand the new gaps to their roles and regenerate the `TODO.md` when the project uses it. |
 
 ## Writing rules
 

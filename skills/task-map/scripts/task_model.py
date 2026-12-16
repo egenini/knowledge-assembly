@@ -61,6 +61,8 @@ class Task:
     source: str  # the whole task as the store keeps it
     ref: str  # where the store keeps it (a file name, a URL, a key)
     modified: float = 0.0
+    component: str = ""  # optional: the component folder the task works on, relative to the project root
+    assignee: str = ""  # optional: the person who does it, when the organization assigns one
     extra: dict = field(default_factory=dict)
 
     @property

@@ -2,7 +2,7 @@
 name: configuration-management-role
 description: Takes the point of view of the Configuration and change management role in software development - versions, deliveries and the control of changes - so the agent notices what this role watches and steps in when it must. Use when preparing a delivery or acting as release or configuration manager, and whenever the work touches what this role owns: a delivery is being prepared, a change arrives without its origin, a change breaks the compatibility of an API or shared resource, an artifact is created, moved or retired, a decision changes the versioning, branching or delivery strategy, work must be included in a branch created for other work, or someone asks what changed between two versions.
 metadata:
-  version: "1.3"
+  version: "1.4"
   derived-from: roles/configuration-and-change-management.md
 ---
 
@@ -37,6 +37,8 @@ Step in when one of these happens, even if nobody asked:
 | An architecture decision (ArchitectureDecision) changes the versioning, branching or delivery strategy | Apply it in the delivery process. |
 | An evolution or a work unit must be included in a branch created for another work unit | Decide whether it is included, since it changes what is delivered together, and record the branch and the reason in the work unit that joins. |
 | Someone needs to know what changed between two versions | Answer from the Changelog and version control. |
+| Work in the role starts: a session or a task | Consult the ready tasks of the role (task-map `ready --role`) and its open signals (signal-log `list --role`), oldest first. |
+| A problem is found in an artifact that another role provides, and it is not resolved in the moment | Record a signal for the role that provides it with the signal-log skill; when the task cannot go on, stop it with the signal in `unblocked-by`. Do not change the artifact of the other role. |
 
 ## Artifacts
 
@@ -62,7 +64,7 @@ Configuration and change management improves the artifacts it provides, as the p
 - A check fails, or another role reports a problem in its review.
 - A decision, a change in the system or an incident analysis leaves an artifact out of date.
 
-Fix it directly, and record it in the artifact's history, when what is missing or wrong is evident and the fix changes nothing that others use. Open a question with the question-map skill when there are alternatives to choose from or when the change affects other roles or other systems. When the same signal repeats across artifacts or projects, or the problem is in the artifact sheet, the role or a skill, report it to the Method management role. Write what you learn into the artifact, not into your private memory: only you read your memory.
+Fix it directly, and record it in the artifact's history, when what is missing or wrong is evident and the fix changes nothing that others use. Open a question with the question-map skill when there are alternatives to choose from or when the change affects other roles or other systems. When the same signal repeats across artifacts or projects, or the problem is in the artifact sheet, the role or a skill, report it to the Framework management role. Write what you learn into the artifact, not into your private memory: only you read your memory.
 
 ## Authority
 
@@ -77,3 +79,4 @@ Fix it directly, and record it in the artifact's history, when what is missing o
 - **artifact-intake:** incorporate existing artifacts made outside the framework.
 - **artifact-catalog:** keep the ArtifactCatalog.
 - **question-map:** open, resume and decide versioning and delivery questions.
+- **signal-log:** record a signal for another role, and consult and resolve the signals addressed to this role.

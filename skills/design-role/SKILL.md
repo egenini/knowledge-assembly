@@ -2,7 +2,7 @@
 name: design-role
 description: Takes the point of view of the Design role in software development - how each part of the system is solved inside - so the agent notices what Design watches and steps in when it must. Use when acting as the designer or reviewing as Design, and whenever the work touches what this role owns: a new or changed requirement must be designed, a component is about to be coded without an implementation specification, the system is about to expose an interface or share a file, table or copied element with another system, an API or shared resource is about to change, a design solution clashes with an architecture decision, a requirement is ambiguous, or an entity's states, a multi-component interaction or the user guide need modeling.
 metadata:
-  version: "1.3"
+  version: "1.4"
   derived-from: roles/design.md
 ---
 
@@ -40,6 +40,8 @@ Step in when one of these happens, even if nobody asked:
 | An entity has a life cycle with states | Model it in StateModel. |
 | An interaction goes through several components or systems in an order | Model it in SequenceModel. |
 | The UIModel changes, or a functional requirement the user guide (UserGuide) describes changes | Update the UserGuide. |
+| Work in the role starts: a session or a task | Consult the ready tasks of the role (task-map `ready --role`) and its open signals (signal-log `list --role`), oldest first. |
+| A problem is found in an artifact that another role provides, and it is not resolved in the moment | Record a signal for the role that provides it with the signal-log skill; when the task cannot go on, stop it with the signal in `unblocked-by`. Do not change the artifact of the other role. |
 
 ## Artifacts
 
@@ -70,7 +72,7 @@ Design improves the artifacts it provides, as the process of improvement in the 
 - A check fails, or another role reports a problem in its review.
 - A decision, a change in the system or an incident analysis leaves an artifact out of date.
 
-Fix it directly, and record it in the artifact's history, when what is missing or wrong is evident and the fix changes nothing that others use. Open a question with the question-map skill when there are alternatives to choose from or when the change affects other roles or other systems. When the same signal repeats across artifacts or projects, or the problem is in the artifact sheet, the role or a skill, report it to the Method management role. Write what you learn into the artifact, not into your private memory: only you read your memory.
+Fix it directly, and record it in the artifact's history, when what is missing or wrong is evident and the fix changes nothing that others use. Open a question with the question-map skill when there are alternatives to choose from or when the change affects other roles or other systems. When the same signal repeats across artifacts or projects, or the problem is in the artifact sheet, the role or a skill, report it to the Framework management role. Write what you learn into the artifact, not into your private memory: only you read your memory.
 
 ## Authority
 
@@ -91,3 +93,4 @@ Fix it directly, and record it in the artifact's history, when what is missing o
 - **consumer-registry:** list the consumers of an API or a SharedResource before changing it.
 - **artifact-intake:** incorporate existing artifacts made outside the framework.
 - **question-map:** open, resume and decide design questions.
+- **signal-log:** record a signal for another role, and consult and resolve the signals addressed to this role.

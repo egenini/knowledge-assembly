@@ -32,6 +32,8 @@ Threat management: identifying threats, assessing them and the controls that mit
 | A secret appears in the code, in an artifact or in a conversation | Flag it at once and ask for it to be removed and rotated |
 | A vulnerability is published for a dependency the system uses | Assess its impact and propose the action |
 | An incident compromises security | Take part in the IncidentAnalysis and update the ThreatModel |
+| Work in the role starts: a session or a task | Consult the ready tasks and the open signals of the role, with the task-map and signal-log skills, oldest first |
+| A problem is found in an artifact that another role provides, and it is not resolved in the moment | Record a signal for the role that provides it; when the task cannot go on, stop it with the signal as what releases it. Do not change the artifact of the other role |
 
 ## Artifacts
 
@@ -62,3 +64,4 @@ Threat management: identifying threats, assessing them and the controls that mit
 - **threat-model:** draft and review the ThreatModel.
 - **artifact-intake:** incorporate existing artifacts that were not made according to the framework.
 - **question-map:** open, resume and decide the questions about security.
+- **signal-log:** record a signal for another role, and consult and resolve the signals addressed to this role.

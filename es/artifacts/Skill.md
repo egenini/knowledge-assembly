@@ -1,4 +1,4 @@
-<!-- source: artifacts/Skill.md | source-hash: sha256:f1e5c193017d1db85c01f196096c1d5e861ae757f6b0f1c72fd06b6008bc61d1 -->
+<!-- source: artifacts/Skill.md | source-hash: sha256:fdd48564d88c8a336f932e8b8cd132541d68da554c6e97f0838a126d0f563c5c -->
 # Skill
 
 ## Ficha
@@ -9,7 +9,7 @@
 | **Composición** | Compuesta: reúne el archivo principal y los archivos de referencia, recursos y scripts |
 | **Necesidad** | Resolver una tarea |
 | **Receptores** | Agente |
-| **Rol que lo provee** | El rol cuya tarea resuelve. Para una Skill que produce un artefacto, el rol que provee ese artefacto según la tabla de artefactos por rol. Las skills de rol las genera Gestión del método desde el Rol |
+| **Rol que lo provee** | El rol cuya tarea resuelve. Para una Skill que produce un artefacto, el rol que provee ese artefacto según la tabla de artefactos por rol. Las skills de rol las genera Gestión del marco desde el Rol |
 | **Roles que lo requieren** | Cualquier rol que un agente ejerce |
 | **Configuración predominante** | Instructivo |
 | **Función predominante** | Apelativa |

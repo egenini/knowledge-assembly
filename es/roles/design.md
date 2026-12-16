@@ -1,4 +1,4 @@
-<!-- source: roles/design.md | source-hash: sha256:97cb3ff0937563f6e4ded8b721d2a229aaae5bbf9d333b8f05160d4f78eb8e66 -->
+<!-- source: roles/design.md | source-hash: sha256:ca310e1a0cccc1869eb8dab60db9c6124e7d4aac2a9135f9884cd1bfc54b13b4 -->
 # Diseño
 
 Rol del ciclo de desarrollo descrito según la ficha [Rol](../artifacts/Role.md). El foco y los artefactos se toman de [Artefactos del desarrollo de software](../domains/software-development.md), sección 1.
@@ -35,6 +35,8 @@ Cómo se resuelve cada parte del sistema por dentro.
 | Una entidad tiene un ciclo de vida con estados | Modelarlo en Estado |
 | Una interacción recorre varios componentes o sistemas en un orden | Modelarla en Secuencia |
 | Cambia la UI o un RequisitoFuncional que la GuíaDeUso describe | Actualizar la GuíaDeUso |
+| Empieza el trabajo en el rol: una sesión o una tarea | Consultar las tareas listas y las señales abiertas del rol, con las skills task-map y signal-log, las más antiguas primero |
+| Se encuentra un problema en un artefacto que provee otro rol, y no se resuelve en el momento | Registrar una señal para el rol que lo provee; cuando la tarea no puede seguir, detenerla con la señal como lo que la destraba. No cambiar el artefacto del otro rol |
 
 ## Artefactos
 
@@ -72,3 +74,4 @@ Cómo se resuelve cada parte del sistema por dentro.
 - **consumer-registry:** consultar los consumidores de una API o de un RecursoCompartido antes de cambiarlos.
 - **artifact-intake:** incorporar los artefactos existentes que no se confeccionaron según el marco.
 - **question-map:** abrir, retomar y decidir las cuestiones de diseño.
+- **signal-log:** registrar una señal para otro rol, y consultar y resolver las señales dirigidas a este rol.

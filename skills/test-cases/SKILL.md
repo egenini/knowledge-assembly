@@ -2,7 +2,7 @@
 name: test-cases
 description: Writes and runs the test execution guide (TestExecutionGuide) - the cases that verify each requirement, decision rule and contract, their preparation, how to run them and the evidence of each run - and the criteria that let an agent check the result of a task. Use when a requirement is accepted or changes, when a change is about to be delivered and must be verified, when an API, shared resource or decision logic changes, when a defect is found, when coverage must be reviewed, or when a coding task needs criteria to check its result.
 metadata:
-  version: "1.1"
+  version: "1.2"
   derived-from: artifacts/TestExecutionGuide.md
 ---
 
@@ -23,6 +23,10 @@ You report the results of the cases you ran, with their evidence, and which ones
 4. Automate what can be automated in the project's test tool; Gherkin scenarios from the requirements become `.feature` files without changes. Write the manual ones step by step.
 5. Write the preparation (environment, test data that is not real sensitive data, access) and the commands to run them.
 6. Apply `references/writing-rules.md` and deliver the cases as a proposal.
+
+## Criteria for a construction task
+
+When a component is about to be built, write its acceptance cases before the code, from the requirements, the decision logic and the contracts, not from the code. Construction plans its tasks with them: the done criterion of each construction task names its cases by identifier. Whoever codes does not change those cases; a case that turns out to be wrong is corrected by QA, with a Log entry in the task. What a generator verifies with its own tests counts as solved; the internal unit tests are written by whoever codes. When the task is finished, run the cases it names and record the result with its evidence in the Log of the task.
 
 ## Verify a change
 

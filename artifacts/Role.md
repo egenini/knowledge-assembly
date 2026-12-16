@@ -8,7 +8,7 @@
 | **Composition** | Simple |
 | **Need** | Look up, to act from a role: what to attend to, when to step in and with what authority |
 | **Recipients** | Person and agent |
-| **Providing role** | Method Management, when applying the framework to a domain. The focus and the artifacts of each role are taken from the application to the domain; the conduct is agreed with whoever exercises authority over each role |
+| **Providing role** | Framework Management, when applying the framework to a domain. The focus and the artifacts of each role are taken from the application to the domain; the conduct is agreed with whoever exercises authority over each role |
 | **Requiring roles** | The role it describes, for any actor that exercises it; the other roles, to know what to expect from it |
 | **Predominant text type** | Descriptive |
 | **Predominant text function** | Appellative |
@@ -74,7 +74,7 @@ Skills are organized in two layers. The role skill, generated from this artifact
 - The body of the subagent is written to receive delegated tasks. When a whole session runs as the role (`claude --agent <name>`), that body replaces Claude Code's system instructions, so that use requires a body of its own.
 - The source of the subagent is in `agents/<name>/<name>.md`, in the framework's folder. It is installed with `python skills/catalog.py --install`, which links `~/.claude/agents/<name>` to its folder, and it appears in the [Skill catalog](../skill-catalog.md).
 - The rule "the agent proposes, the person decides" is enforced with the framework's hook `hooks/authority_guard.py`, installed in the user's configuration as `PreToolUse` on Edit, Write, NotebookEdit, Bash and PowerShell, and as `PostToolUse` on Bash and PowerShell. When an edit moves an artifact to an authority state (declared in `hooks/authority-rules.json`, for example a decided Question or an accepted ArchitectureDecision), the hook denies it if it comes from a subagent and asks the person for confirmation if it comes from the main session. When a Bash or PowerShell command moves an artifact to an authority state, the hook returns the file to its previous text and tells the agent to make the change with Edit. A sheet with a new authority state adds its rule to that file. The same file lists the paths that no rule covers, such as the example projects of the tests (`tests/fixtures/`). The hook protects against mistakes: it does not see what a command writes outside the working directory, what a command that keeps running in the background writes, or what programs outside Claude Code do.
-- Each role improves what it originates according to the improvement process of Knowledge Assembly, section 5: the role skill includes the improvement signals that reach it and the criterion to resolve them with a direct fix or with a Question. Method Management improves this file, the skills and the subagents of the roles.
+- Each role improves what it originates according to the improvement process of Knowledge Assembly, section 5: the role skill includes the improvement signals that reach it and the criterion to resolve them with a direct fix or with a Question. Framework Management improves this file, the skills and the subagents of the roles.
 - An actor that exercises several roles labels each contribution with the role from which it makes it, according to Knowledge Assembly, section 5.
 
 ## Example

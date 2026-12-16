@@ -550,6 +550,32 @@
       ]
     },
     {
+      "prefix": "S",
+      "type": "Signal",
+      "paths": [
+        "signals/S-*.md"
+      ],
+      "required-fields": [
+        "id",
+        "title",
+        "status",
+        "kind",
+        "artifact",
+        "role"
+      ],
+      "statuses": [
+        "open",
+        "resolved",
+        "discarded"
+      ],
+      "required-blocks": [
+        {
+          "en": "Observed",
+          "es": "Observado"
+        }
+      ]
+    },
+    {
       "prefix": "C",
       "type": "Question",
       "paths": [

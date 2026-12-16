@@ -1,4 +1,4 @@
-<!-- source: roles/analysis.md | source-hash: sha256:166f3949bc74792088314d900bd33ab54ef2ddb5bdfe1768a3d96b2d7551da65 -->
+<!-- source: roles/analysis.md | source-hash: sha256:8f433be41039a4f1d0083ad24705eefcdccae32a5f49210e6213063cb05f0adb -->
 # Análisis
 
 Rol del ciclo de desarrollo descrito según la ficha [Rol](../artifacts/Role.md). El foco y los artefactos se toman de [Artefactos del desarrollo de software](../domains/software-development.md), sección 1.
@@ -38,6 +38,8 @@ La necesidad: qué debe resolver el sistema y con qué reglas. Valida, con apoyo
 | Un proceso tiene varios pasos o actores | Modelarlo en Actividades |
 | Se agrega, cambia o quita una capacidad, o el sistema va a ser usado o adoptado por personas que no lo construyeron | Redactar o revisar la Presentación, con la skill presentation |
 | Se va a entregar un cambio | Validar con QA que cumple los criterios de aceptación de sus requisitos y que resuelve la necesidad que les dio origen |
+| Empieza el trabajo en el rol: una sesión o una tarea | Consultar las tareas listas y las señales abiertas del rol, con las skills task-map y signal-log, las más antiguas primero |
+| Se encuentra un problema en un artefacto que provee otro rol, y no se resuelve en el momento | Registrar una señal para el rol que lo provee; cuando la tarea no puede seguir, detenerla con la señal como lo que la destraba. No cambiar el artefacto del otro rol |
 
 ## Artefactos
 
@@ -74,3 +76,4 @@ La necesidad: qué debe resolver el sistema y con qué reglas. Valida, con apoyo
 - **request-intake:** registrar los pedidos con sus originales y transcripciones.
 - **artifact-intake:** incorporar los artefactos existentes que no se confeccionaron según el marco.
 - **question-map:** abrir, retomar y decidir las cuestiones sobre la necesidad y el alcance.
+- **signal-log:** registrar una señal para otro rol, y consultar y resolver las señales dirigidas a este rol.

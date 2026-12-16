@@ -37,6 +37,8 @@ The need: what the system must solve and with which rules. It validates, with th
 | A process has several steps or actors | Model it in an ActivityModel |
 | A capability is added, changed or removed, or the system is about to be used or adopted by people who did not build it | Write or review the Presentation, with the presentation skill |
 | A change is about to be delivered | Validate with QA that it meets the acceptance criteria of its requirements and that it solves the need that gave rise to them |
+| Work in the role starts: a session or a task | Consult the ready tasks and the open signals of the role, with the task-map and signal-log skills, oldest first |
+| A problem is found in an artifact that another role provides, and it is not resolved in the moment | Record a signal for the role that provides it; when the task cannot go on, stop it with the signal as what releases it. Do not change the artifact of the other role |
 
 ## Artifacts
 
@@ -73,3 +75,4 @@ The need: what the system must solve and with which rules. It validates, with th
 - **request-intake:** register the requests with their originals and transcriptions.
 - **artifact-intake:** incorporate the existing artifacts that were not made according to the framework.
 - **question-map:** open, resume and decide the questions about the need and the scope.
+- **signal-log:** record a signal for another role, and consult and resolve the signals addressed to this role.

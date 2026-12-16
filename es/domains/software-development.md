@@ -1,4 +1,4 @@
-<!-- source: domains/software-development.md | source-hash: sha256:c0233f96636486c96ca01bc1046821686ce0a80cd19a3366566188ec1a95908a -->
+<!-- source: domains/software-development.md | source-hash: sha256:ee1a72375456677a106dd50280ace8f24575ef9f117f8d8d49cba485bc0bcf26 -->
 # Artefactos del desarrollo de software
 
 Este documento aplica [Knowledge Assembly](../knowledge-assembly.md) al desarrollo de software. Define los roles del ciclo de desarrollo, los artefactos concretos que proveen y requieren, sus atributos y las técnicas propias del dominio. Los conceptos de receptor, propósito, configuración textual, función textual, bloque, técnica, rol y atributos son los del marco.
@@ -37,7 +37,9 @@ El conjunto de roles toma como referencia los procesos técnicos de ISO/IEC/IEEE
 
 Esta tabla es la fuente de las fichas de cada artefacto: el rol que lo provee, los roles que lo requieren y las fuentes de sus bloques se toman de ella. Un rol puede requerir artefactos que él mismo provee, cuando los usa para su trabajo.
 
-La Especificación es un artefacto compuesto que reúne los requisitos y los modelos que proveen Análisis, Arquitectura y Diseño. La Explicación, el Tutorial y el Ejemplo los produce cualquier rol sobre su propio tema, y la Cuestión la abre cualquier rol sobre su propio tema. El InformeIncorporación lo provee el rol que incorpora los artefactos que provee (Knowledge Assembly, sección 5). La Skill la provee el rol cuya tarea resuelve; cuando produce un artefacto, el rol que provee ese artefacto. El Rol lo provee Gestión del método al aplicar el marco al dominio, y describe la conducta de cada rol: sus preocupaciones, cuándo interviene, qué revisa y su autoridad. Gestión del método es un rol de todo dominio que aplica el marco (Knowledge Assembly, sección 5).
+La Especificación es un artefacto compuesto que reúne los requisitos y los modelos que proveen Análisis, Arquitectura y Diseño. La Explicación, el Tutorial y el Ejemplo los produce cualquier rol sobre su propio tema, y la Cuestión la abre cualquier rol sobre su propio tema. El InformeIncorporación lo provee el rol que incorpora los artefactos que provee (Knowledge Assembly, sección 5). La Skill la provee el rol cuya tarea resuelve; cuando produce un artefacto, el rol que provee ese artefacto. El Rol lo provee Gestión del marco al aplicar el marco al dominio, y describe la conducta de cada rol: sus preocupaciones, cuándo interviene, qué revisa y su autoridad. Gestión del marco es un rol de todo dominio que aplica el marco (Knowledge Assembly, sección 5).
+
+Cualquier rol registra una Señal sobre un artefacto que provee otro rol, y la resuelve el rol que provee el artefacto (Knowledge Assembly, sección 5, Mejora). El proyecto declara sus roles y quién ejerce cada uno en `docs/roles.md`: una tabla con el rol, con el nombre que le da esta sección, y las personas que lo ejercen, separadas por comas. Las tareas y las señales nombran su rol con ese nombre y, cuando la organización asigna a alguien, una persona; las herramientas que listan el trabajo de un rol o de una persona leen ese archivo.
 
 ---
 
@@ -84,6 +86,7 @@ Cada artefacto concreto es un tipo de artefacto por propósito del marco. Los re
 | **CatálogoArtefactos** | CatálogoArtefactos | Descriptiva | Informativa | Dice qué artefactos tiene el sistema, dónde está cada uno, de qué tipo es, quién lo provee, si está vigente y, para los incorporados, su fuente original y su InformeIncorporación. Registra también las fuentes externas, con el hash que permite saber si cambiaron. |
 | **InformeIncorporación** | Registro | Narrativa | Informativa | Registra una incorporación de artefactos que no se confeccionaron según el marco: lo revisado, la evaluación de cada artefacto contra su ficha, la decisión con su motivo y las confirmaciones de lo aprobado fuera del marco. |
 | **Pedido** | Registro | Narrativa | Informativa | Registra lo que alguien pide, con los archivos que lo acompañan y sus transcripciones, y lo que salió de él. Es el origen que citan los requisitos y el disparador del trabajo: lo que llega a la bandeja y cada pedido recibido están pendientes (Knowledge Assembly, sección 5). |
+| **Señal** | Registro | Narrativa | Informativa | Registra lo que un rol encuentra en un artefacto que provee otro rol (un faltante, una contradicción, un error), dirigido al rol que lo resuelve, con su tipo, artefacto, bloque y resolución. Se conserva después de resolverse, para contar las señales que se repiten (Knowledge Assembly, sección 5). |
 
 Los modelos de análisis y diseño (actividades, clases, estados, secuencia, despliegue) usan la notación [UML](https://www.omg.org/spec/UML/) del OMG.
 
@@ -94,7 +97,7 @@ Las necesidades y las propiedades transversales que el marco agrega para el agen
 | Necesidad o propiedad | Artefactos |
 |---|---|
 | Consultar | CatálogoArtefactos, en forma de AGENTS.md o llms.txt |
-| Conocer lo sucedido | RegistroCambios, RegistroIncidentes, Cuestión, InformeIncorporación, Pedido |
+| Conocer lo sucedido | RegistroCambios, RegistroIncidentes, Cuestión, InformeIncorporación, Pedido, Señal |
 | Conocer los límites | DecisiónArquitectura, LógicaDecisión, RequisitoNoFuncional, ObjetivosServicio |
 | Verificar el resultado | GuíaEjecuciónCasos, que para un agente acompaña cada tarea con los criterios que permiten comprobar su resultado |
 
@@ -147,10 +150,11 @@ Cada artefacto tiene un archivo propio, en la carpeta `artefactos/`, que describ
 | **CatálogoArtefactos** | Condicional: trabajan agentes | Sistema | Acumulativo. Se actualiza con cada artefacto nuevo, movido, incorporado o retirado. | Tabla; archivo legible por máquina, como AGENTS.md o llms.txt |
 | **InformeIncorporación** | Condicional: se incorporan artefactos que no se confeccionaron según el marco | Evento | Por estados: en curso, cerrado. | Markdown con encabezado YAML, un archivo por incorporación en `docs/intake/` |
 | **Pedido** | Condicional: el trabajo empieza con un pedido que trae archivos, o con un pedido que hay que poder rastrear | Evento | Por estados: recibido, en análisis, analizado, cerrado, descartado. Los originales no se editan. | Una carpeta por pedido en `requests/`, con el registro en Markdown con encabezado YAML, los originales y sus transcripciones |
+| **Señal** | Condicional: un rol encuentra un problema en un artefacto de otro rol y no lo resuelve en el momento | Evento | Por estados: abierta, resuelta, descartada. Se conserva después de resolverse. | Markdown con encabezado YAML, un archivo por señal en `signals/`, o un issue de la herramienta de la organización con etiquetas |
 | **Ejemplo** | Condicional: trabajan agentes | Sistema | Acumulativo. | El soporte del artefacto que ejemplifica |
 | **Tutorial** | Opcional | Sistema | Acumulativo. | Texto con código |
 | **Explicación** | Opcional | Sistema | Acumulativo. | Texto |
-| **EspecificaciónImplementación** | Obligatorio para cada componente que se codifica | Sistema, por componente | Acumulativo, con versiones. Cada unidad de trabajo actualiza su cobertura. | Texto con referencias por identificador; TODO.md como soporte derivado de la cobertura |
+| **EspecificaciónImplementación** | Obligatorio para cada componente que se codifica | Sistema, por componente | Acumulativo, con versiones. Cada unidad de trabajo actualiza su cobertura. | Texto con referencias por identificador; TODO.md como vista generada del trabajo abierto del componente |
 | **Skill** | Condicional: un agente produce el artefacto o realiza la tarea | Sistema | Acumulativo, con versiones. Se regenera cuando cambia la ficha de la que deriva. | Carpeta con `SKILL.md`, según la especificación Agent Skills |
 | **Rol** | Condicional: un agente ejerce el rol | Sistema | Acumulativo, con versiones. La skill del rol y su subagente se regeneran cuando cambia. | Markdown, un archivo por rol en la carpeta `roles/` del marco |
 
@@ -165,6 +169,17 @@ Todo cambio tiene el piso del marco (sección 6, Qué produce un cambio): su ori
 - Crea o actualiza un RequisitoFuncional cuando agrega o modifica una capacidad. El arreglo de un comportamiento que un requisito aceptado ya pide cita ese requisito y agrega el caso que faltaba.
 
 Análisis, al tomar el cambio, escribe en la unidad de trabajo una sección **Artefactos**: una tabla con cada artefacto, si se crea o se actualiza, y el motivo (el piso, el impacto o la condición que activa). La unidad de trabajo es la tarea de la herramienta de tareas (task-map) o el ítem de la herramienta de la organización. Los demás roles agregan lo que encuentran sus disparadores. El rigor crece por los disparadores de los roles, no por una escala de complejidad: la prueba del receptor cuando se acepta un artefacto (sección 5, Prueba del receptor) y la revisión de Seguridad cuando el cambio toca lo expuesto o datos sensibles.
+
+### Cómo se construye un componente
+
+Un componente se construye a partir de su EspecificaciónImplementación cuando su Cobertura está completa, o con los faltantes que aceptó una persona. Cada rol crea sus propias tareas en la unidad de trabajo del cambio:
+
+- **QA** escribe los casos de aceptación de la GuíaEjecuciónCasos a partir de los requisitos, la lógica de decisión y los contratos, antes del código. Lo que un generador ya verifica con sus propias pruebas cuenta como resuelto; las pruebas unitarias internas las escribe quien codifica.
+- **Construcción** divide el componente en tareas de construcción, subtareas de la unidad de trabajo. Cada una es un tramo que termina con casos pasando: su orden referencia por identificador los criterios de aceptación, reglas y operaciones de la especificación que cubre, y su criterio de terminada nombra los casos. Cada criterio, regla y operación de la especificación queda asignado a una tarea. Las dependencias dan las tandas del plan.
+- **Quien codifica** detiene la tarea con su causa (falta, contradicción, ambigüedad) cuando la especificación no dice algo, en vez de suponerlo, y registra una Señal para el rol que provee el artefacto; la tarea la espera.
+- **Verifican otros.** QA ejecuta los casos. Un agente de Construcción que no codificó la tarea, con contexto limpio y solo la tarea, la especificación con sus referencias y el cambio, revisa si el cambio cumple lo que se le asignó, si hace algo no pedido y si lo que no cumple figura entre los faltantes. Los dos resultados van al Registro de la tarea, que se cierra con esa evidencia; la acepta una persona con autoridad sobre Construcción.
+
+Cada faltante de la Cobertura lo resuelve el rol que aporta el artefacto que falta, y las tareas de construcción que lo necesitan esperan a que se resuelva; un faltante encontrado al codificar le llega a ese rol como una Señal. El TODO.md del componente es optativo: una vista de su trabajo abierto generada a partir de las tareas (el comando `todo` de task-map), no una lista propia.
 
 ---
 

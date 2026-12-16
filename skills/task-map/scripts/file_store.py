@@ -19,6 +19,7 @@ from pathlib import Path
 from task_model import SECTIONS, Task, format_id, id_number
 
 PLAN_FILENAME = "PLAN.md"
+TODO_FILENAME = "TODO.md"
 CONFIG_FILENAME = "task-map.json"
 LOCK_FILENAME = ".create.lock"
 LOCK_WAIT_SECONDS = 10
@@ -73,6 +74,31 @@ def slugify(text, limit=50):
     return slug[:limit].rstrip("-") or "task"
 
 
+def read_roles_table(path):
+    """Roles of the project from the first Markdown table of a file: {role: [people]}.
+
+    The first column is the role, as the domain names it; the second, when there is one,
+    the people who exercise it, separated by commas.
+    """
+    roles, in_table = {}, False
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if not stripped.startswith("|"):
+            if in_table:
+                break
+            continue
+        cells = [cell.strip().strip("*`").strip() for cell in stripped.strip("|").split("|")]
+        if not in_table:
+            in_table = True  # header row
+            continue
+        if all(set(cell) <= set("-: ") for cell in cells):
+            continue
+        if cells and cells[0]:
+            people = cells[1] if len(cells) > 1 else ""
+            roles[cells[0]] = [person.strip() for person in people.split(",") if person.strip()]
+    return roles
+
+
 class FileStore:
     def __init__(self, folder):
         self.folder = Path(folder)
@@ -91,6 +117,14 @@ class FileStore:
         if not path.is_file():
             return {}
         return json.loads(path.read_text(encoding="utf-8"))
+
+    def roles(self):
+        """{role: [people]} from the roles file the configuration names (roles-file); None when it names none."""
+        roles_file = self.config().get("roles-file")
+        if not roles_file:
+            return None
+        path = (self.folder / roles_file).resolve()
+        return read_roles_table(path) if path.is_file() else {}
 
     def detect_language(self, languages):
         for path in self._files():
@@ -128,6 +162,8 @@ class FileStore:
                 source=text,
                 ref=path.name,
                 modified=path.stat().st_mtime,
+                component=(data.get("component", "") or "").strip("/"),
+                assignee=data.get("assignee", "") or "",
             ))
         return tasks, issues
 
@@ -219,6 +255,8 @@ class FileStore:
             f"part-of: {fields.get('part_of') or ''}",
             f"priority: {fields.get('priority') or 'normal'}",
             f"due: {fields.get('due') or ''}",
+            *([f"component: {fields['component']}"] if fields.get("component") else []),
+            *([f"assignee: {fields['assignee']}"] if fields.get("assignee") else []),
             "cause: ",
             "unblocked-by: []",
             f"created: {today}",
@@ -237,6 +275,14 @@ class FileStore:
             f"- {today}: {texts.get('new.created', trigger=fields.get('trigger') or '—')}",
             "",
         ])
+
+    def write_todo(self, component, content):
+        """Write the TODO.md of a component, a view generated from its open tasks."""
+        folder = self.folder.parent / component
+        folder.mkdir(parents=True, exist_ok=True)
+        path = folder / TODO_FILENAME
+        path.write_text(content, encoding="utf-8")
+        return str(path)
 
     def write_plan(self, content):
         self.folder.mkdir(parents=True, exist_ok=True)

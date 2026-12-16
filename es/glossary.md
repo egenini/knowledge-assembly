@@ -1,4 +1,4 @@
-<!-- source: glossary.md | source-hash: sha256:f5e934f4b63cb4d4eb4dcbca9459718b16321911893fbbd65f9c94d43aaaa8ee -->
+<!-- source: glossary.md | source-hash: sha256:a2a49db7441eadd095443d53203346a2ed59ea4caef06cb2cf986076fd08613d -->
 # Diccionario
 
 Los términos de Knowledge Assembly, con su nombre en inglés. Es el Diccionario (Glossary) propio del marco: cada traducción, ficha, rol y skill usa estos términos. Los nombres en castellano surgen de la decisión de traducción registrada en la cuestión C-009 del marco.
@@ -29,7 +29,7 @@ Los términos de Knowledge Assembly, con su nombre en inglés. Es el Diccionario
 | Diseño | Design | Rol responsable de cómo se resuelve por dentro cada parte del sistema. |  | Tabla del dominio, sección 1 |  |
 | Dominio | Domain model | Modelo de los conceptos de negocio que maneja el sistema, sus atributos y relaciones, con los términos del diccionario. |  | Tabla del dominio | Diccionario |
 | Ejemplo | Example | Tipo general: una instancia completa y real de un artefacto que muestra cómo se escribe. | Muestra | Knowledge Assembly, sección 2 | Ficha |
-| Ensamble de conocimiento | Knowledge assembly | Artefacto compuesto raíz que reúne los artefactos de comunicación sobre un sistema, de los tipos que cubren cada necesidad, para comunicar a cada receptor lo que necesita para actuar. El marco, Knowledge Assembly, es el método para construirlo. | Documentación (como su nombre) | Knowledge Assembly, sección 2 | Artefacto, Especificación |
+| Ensamble de conocimiento | Knowledge assembly | Artefacto compuesto raíz que reúne los artefactos de comunicación sobre un sistema, de los tipos que cubren cada necesidad, para comunicar a cada receptor lo que necesita para actuar. El marco, Knowledge Assembly, lo describe y da las fichas para construirlo. | Documentación (como su nombre) | Knowledge Assembly, sección 2 | Artefacto, Especificación |
 | Especificación | Specification | Tipo general y artefacto compuesto que reúne lo que se debe cumplir. |  | Knowledge Assembly, sección 2 | GuíaReferencia |
 | EspecificaciónImplementación | Implementation specification | Artefacto compuesto con todo lo que necesita quien codifica un componente, y un bloque de cobertura con lo resuelto y lo que falta. |  | Tabla del dominio | Skill |
 | Estado | State model | Modelo del ciclo de vida de una entidad: estados, eventos y transiciones. |  | Tabla del dominio | Dominio |
@@ -38,7 +38,7 @@ Los términos de Knowledge Assembly, con su nombre en inglés. Es el Diccionario
 | Fuente externa | External source | Artefacto con otro responsable que el sistema usa pero no incorpora; se referencia, se registra su hash y se verifica antes de usarlo. |  | Knowledge Assembly, sección 5 | CatálogoArtefactos |
 | Función textual | Text function | Lo que un texto hace con su receptor: informativa, apelativa, vinculante, de contacto, declarativa. |  | Knowledge Assembly, sección 4 | Configuración textual |
 | Gestión de configuración y cambios | Configuration and Change Management | Rol responsable de las versiones, las entregas y el control de los cambios. |  | Tabla del dominio, sección 1 |  |
-| Gestión del método | Method Management | Rol responsable del marco mismo: su aplicación a cada dominio, las fichas, los roles, las skills y los subagentes, y su mejora. |  | Knowledge Assembly, sección 5 | Mejora |
+| Gestión del marco | Framework Management | Rol responsable del marco mismo: su aplicación a cada dominio, las fichas, los roles, las skills y los subagentes, y su mejora. |  | Knowledge Assembly, sección 5 | Mejora |
 | GuíaBuenasPrácticas | Good-practices guide | Guía práctica con las prácticas que el equipo adopta para una tecnología, cada una con su razón y un ejemplo. | Estándar de codificación (solo) | Tabla del dominio | Clase |
 | GuíaConfiguración | Configuration guide | Guía práctica con cada parámetro que lee el sistema, su valor u origen en cada entorno y cómo aplicarlo. |  | Tabla del dominio | GuíaEntornoEjecución |
 | GuíaDeUso | User guide | Guía práctica que les dice a los usuarios finales cómo usar el sistema, una tarea por página. | Manual | Tabla del dominio | UI |
@@ -69,6 +69,7 @@ Los términos de Knowledge Assembly, con su nombre en inglés. Es el Diccionario
 | Rol | Role | Conjunto de preocupaciones, situaciones y autoridad que ejerce una persona o un agente; también el artefacto que lo describe y es la fuente de su skill de rol. | Actor (como sinónimo) | Knowledge Assembly, sección 5 | Autoridad, Skill |
 | Secuencia | Sequence model | Modelo de una interacción entre componentes o sistemas en el orden de sus mensajes. |  | Tabla del dominio | API |
 | Seguridad | Security | Rol responsable de la gestión de las amenazas y la protección de los datos. |  | Tabla del dominio, sección 1 |  |
+| Señal | Signal | Registro de un problema que un rol encuentra en un artefacto que provee otro rol, dirigido al rol que lo resuelve, con su tipo, artefacto, bloque y resolución; se conserva para contar las que se repiten. | Ticket, bug (como sinónimos) | Knowledge Assembly, sección 5 | Rol, Cuestión |
 | Skill | Skill | Artefacto compuesto que le dice a un agente cómo realizar una tarea o producir un artefacto, según la especificación Agent Skills. |  | Tabla del dominio | Ficha, Rol |
 | Soporte | Medium | La forma que toma un artefacto y dónde vive: un documento, una especificación formal como un contrato OpenAPI, un modelo en una herramienta de modelado, un diagrama, un video. | Formato (solo) | Knowledge Assembly, sección 6 | Estructura, Artefacto |
 | Suficiencia | Sufficiency | Si un artefacto contiene todo lo que su receptor necesita para la necesidad a la que sirve. | Completitud | Knowledge Assembly, sección 6 |  |

@@ -36,7 +36,9 @@ The set of roles takes as reference the technical processes of ISO/IEC/IEEE 1220
 
 This table is the source of the sheet of each artifact: the role that provides it, the roles that require it and the sources of its blocks are taken from it. A role can require artifacts that it provides itself, when it uses them for its work.
 
-The Specification is a composite artifact that gathers the requirements and the models that Analysis, Architecture and Design provide. Any role produces the Explanation, the Tutorial and the Example on its own topic, and any role opens the Question on its own topic. The role that incorporates the artifacts it provides provides the IntakeReport (Knowledge Assembly, section 5). The role whose task the Skill solves provides it; when the Skill produces an artifact, the role that provides that artifact provides it. Method Management provides the Role when it applies the framework to the domain, and the Role describes the conduct of each role: its concerns, when it steps in, what it reviews and its authority. Method Management is a role of every domain that applies the framework (Knowledge Assembly, section 5).
+The Specification is a composite artifact that gathers the requirements and the models that Analysis, Architecture and Design provide. Any role produces the Explanation, the Tutorial and the Example on its own topic, and any role opens the Question on its own topic. The role that incorporates the artifacts it provides provides the IntakeReport (Knowledge Assembly, section 5). The role whose task the Skill solves provides it; when the Skill produces an artifact, the role that provides that artifact provides it. Framework Management provides the Role when it applies the framework to the domain, and the Role describes the conduct of each role: its concerns, when it steps in, what it reviews and its authority. Framework Management is a role of every domain that applies the framework (Knowledge Assembly, section 5).
+
+Any role records a Signal about an artifact that another role provides, and the role that provides the artifact resolves it (Knowledge Assembly, section 5, Improvement). The project declares its roles and who exercises each one in `docs/roles.md`: a table with the role, with the name this section gives it, and the people who exercise it, separated by commas. Tasks and signals name their role with that name and, when the organization assigns one, a person; the tools that list the work of a role or a person read that file.
 
 ---
 
@@ -83,6 +85,7 @@ Each concrete artifact is a type of artifact of the framework by purpose. The re
 | **ArtifactCatalog** | ArtifactCatalog | Descriptive | Informative | Says which artifacts the system has, where each one is, of which type it is, who provides it, whether it is current and, for the incorporated ones, their original source and their IntakeReport. It also records the external sources, with the hash that tells whether they changed. |
 | **IntakeReport** | Record | Narrative | Informative | Records an intake of artifacts that were not made according to the framework: what was reviewed, the evaluation of each artifact against its sheet, the decision with its reason and the confirmations of what was approved outside the framework. |
 | **Request** | Record | Narrative | Informative | Records what someone asks for, with the files that came with it and their transcriptions, and what came out of it. It is the origin that requirements cite and the trigger of the work: what arrives in the inbox and every request received are pending (Knowledge Assembly, section 5). |
+| **Signal** | Record | Narrative | Informative | Records what a role finds in an artifact that another role provides (a gap, a contradiction, an error), addressed to the role that resolves it, with its kind, artifact, block and resolution. It is kept after it is resolved, so the signals that repeat can be counted (Knowledge Assembly, section 5). |
 
 The analysis and design models (activities, classes, states, sequence, deployment) use the [UML](https://www.omg.org/spec/UML/) notation of the OMG.
 
@@ -93,7 +96,7 @@ The needs and the cross-cutting properties that the framework adds for the agent
 | Need or property | Artifacts |
 |---|---|
 | Look up | ArtifactCatalog, in the form of AGENTS.md or llms.txt |
-| Know what happened | Changelog, IncidentLog, Question, IntakeReport, Request |
+| Know what happened | Changelog, IncidentLog, Question, IntakeReport, Request, Signal |
 | Know the limits | ArchitectureDecision, DecisionLogic, NonFunctionalRequirement, ServiceObjectives |
 | Verify the result | TestExecutionGuide, which for an agent accompanies each task with the criteria that allow checking its result |
 
@@ -146,10 +149,11 @@ Each artifact has its own file, in the `artifacts/` folder, that describes its b
 | **ArtifactCatalog** | Conditional: agents work on the system | System | Accumulative. It is updated with each new, moved, incorporated or retired artifact. | Table; machine-readable file, such as AGENTS.md or llms.txt |
 | **IntakeReport** | Conditional: artifacts that were not made according to the framework are taken in | Event | By states: in progress, closed. | Markdown with a YAML header, one file per intake in `docs/intake/` |
 | **Request** | Conditional: work starts from a request with files, or from a request that must be traced | Event | By states: received, in analysis, analyzed, closed, discarded. The originals are not edited. | A folder per request in `requests/`, with the record in Markdown with a YAML header, the originals and their transcriptions |
+| **Signal** | Conditional: a role finds a problem in an artifact of another role and does not resolve it in the moment | Event | By states: open, resolved, discarded. It is kept after it is resolved. | Markdown with a YAML header, one file per signal in `signals/`, or an issue of the organization's tool with labels |
 | **Example** | Conditional: agents work on the system | System | Accumulative. | The medium of the artifact it exemplifies |
 | **Tutorial** | Optional | System | Accumulative. | Text with code |
 | **Explanation** | Optional | System | Accumulative. | Text |
-| **ImplementationSpecification** | Mandatory for each component that is coded | System, by component | Accumulative, with versions. Each work unit updates its coverage. | Text with references by identifier; TODO.md as a medium derived from the coverage |
+| **ImplementationSpecification** | Mandatory for each component that is coded | System, by component | Accumulative, with versions. Each work unit updates its coverage. | Text with references by identifier; TODO.md as a view generated from the open work of the component |
 | **Skill** | Conditional: an agent produces the artifact or performs the task | System | Accumulative, with versions. It is regenerated when the sheet it derives from changes. | Folder with `SKILL.md`, following the Agent Skills specification |
 | **Role** | Conditional: an agent exercises the role | System | Accumulative, with versions. The role skill and its subagent are regenerated when it changes. | Markdown, one file per role in the `roles/` folder of the framework |
 
@@ -164,6 +168,17 @@ Every change has the floor of the framework (section 6, What a change produces):
 - It creates or updates a FunctionalRequirement when it adds or modifies a capability. A fix of a behavior that an accepted requirement already asks for cites that requirement and adds the case that was missing.
 
 Analysis, when it takes the change, writes in the work unit a section **Artifacts**: a table with each artifact, whether it is created or updated, and the reason (the floor, the impact or the condition it activates). The work unit is the task of the task tool (task-map) or the issue of the organization's tool. The other roles add what their triggers find. The rigor grows through the triggers of the roles, not by a scale of complexity: the recipient check when an artifact is accepted (section 5, Recipient check) and the review of Security when the change touches what is exposed or sensitive data.
+
+### How a component is built
+
+A component is built from its ImplementationSpecification once its Coverage is complete, or with the gaps a person accepted. Each role creates its own tasks in the work unit of the change:
+
+- **QA** writes the acceptance cases of the TestExecutionGuide from the requirements, the decision logic and the contracts, before the code. What a generator already verifies with its own tests counts as solved; whoever codes writes the internal unit tests.
+- **Construction** splits the component into construction tasks, subtasks of the work unit. Each one is a stretch that ends with cases passing: its order references by identifier the acceptance criteria, rules and operations of the specification it covers, and its done criterion names the cases. Every criterion, rule and operation of the specification is assigned to a task. The dependencies give the waves of the plan.
+- **Whoever codes** stops the task with its cause (missing, contradiction, ambiguity) when the specification does not say something, instead of assuming it, and records a Signal for the role that provides the artifact; the task waits for it.
+- **Others verify.** QA runs the cases. An agent of Construction that did not code the task, with a clean context and only the task, the specification with its references and the change, reviews whether the change meets what was assigned to it, whether it does something not asked for, and whether what it does not meet appears among the gaps. Both results go to the Log of the task, which closes with that evidence; a person with authority over Construction accepts it.
+
+Each gap of the Coverage is resolved by the role that provides the missing artifact, and the construction tasks that need it wait until it is resolved; a gap found while coding reaches that role as a Signal. The TODO.md of the component is optional: a view of its open work generated from the tasks (the `todo` command of task-map), not a list of its own.
 
 ---
 

@@ -2,7 +2,7 @@
 name: analysis-role
 description: Takes the point of view of the Analysis role in software development - the need the system must meet and its rules - so the agent notices what Analysis watches and steps in when it must. Use when acting as the analyst or reviewing as Analysis, and whenever the work touches what this role owns: a change is taken and its artifacts must be listed, a request arrives with files or paths or files appear in requests/inbox/, a new or changed need comes up (someone asks for a feature, an adjustment or says how the system should behave), something is about to be built that no requirement asks for, a term is undefined or used with two meanings, a rule depends on a combination of conditions, an external source changes (a regulation, a standard, an agreement with a provider), the threat model changes, an incident analysis leaves actions, or a change is about to be delivered and must be validated against the need.
 metadata:
-  version: "1.5"
+  version: "1.6"
   derived-from: roles/analysis.md
 ---
 
@@ -43,6 +43,8 @@ Step in when one of these happens, even if nobody asked:
 | A process has several steps or actors | Model it in an activity model (ActivityModel). |
 | A capability is added, changed or removed, or the system is about to be used or adopted by people who did not build it | Write or review the Presentation (README), with the presentation skill. |
 | A change is about to be delivered | Validate with QA that it meets the acceptance criteria of its requirements and the need they came from. |
+| Work in the role starts: a session or a task | Consult the ready tasks of the role (task-map `ready --role`) and its open signals (signal-log `list --role`), oldest first. |
+| A problem is found in an artifact that another role provides, and it is not resolved in the moment | Record a signal for the role that provides it with the signal-log skill; when the task cannot go on, stop it with the signal in `unblocked-by`. Do not change the artifact of the other role. |
 
 ## Artifacts
 
@@ -72,7 +74,7 @@ Analysis improves the artifacts it provides, as the process of improvement in th
 - A check fails, or another role reports a problem in its review.
 - A decision, a change in the system or an incident analysis leaves an artifact out of date.
 
-Fix it directly, and record it in the artifact's history, when what is missing or wrong is evident and the fix changes nothing that others use. Open a question with the question-map skill when there are alternatives to choose from or when the change affects other roles or other systems. When the same signal repeats across artifacts or projects, or the problem is in the artifact sheet, the role or a skill, report it to the Method management role. Write what you learn into the artifact, not into your private memory: only you read your memory.
+Fix it directly, and record it in the artifact's history, when what is missing or wrong is evident and the fix changes nothing that others use. Open a question with the question-map skill when there are alternatives to choose from or when the change affects other roles or other systems. When the same signal repeats across artifacts or projects, or the problem is in the artifact sheet, the role or a skill, report it to the Framework management role. Write what you learn into the artifact, not into your private memory: only you read your memory.
 
 ## Authority
 
@@ -93,3 +95,4 @@ Fix it directly, and record it in the artifact's history, when what is missing o
 - **request-intake:** register requests with their originals and transcriptions.
 - **artifact-intake:** incorporate existing artifacts made outside the framework.
 - **question-map:** open, resume and decide questions about the need and the scope.
+- **signal-log:** record a signal for another role, and consult and resolve the signals addressed to this role.

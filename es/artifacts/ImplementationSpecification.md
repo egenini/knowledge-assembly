@@ -1,4 +1,4 @@
-<!-- source: artifacts/ImplementationSpecification.md | source-hash: sha256:cf7e35d649af710cf00e2f2aabfcdcf541868037bbac6391b15e7c8c0cdfc50c -->
+<!-- source: artifacts/ImplementationSpecification.md | source-hash: sha256:56b08a60842d949929700f1ffdf97ac45e9674c1ee95501c78e9f7e9d916cebc -->
 # EspecificaciónImplementación
 
 ## Ficha
@@ -88,7 +88,9 @@ Cada artefacto reunido cumple los criterios de aceptación de su propia ficha y 
 
 - Una EspecificaciónImplementación por componente.
 - Los artefactos reunidos se referencian por identificador; su contenido vive en el artefacto de origen.
-- El archivo TODO.md del componente es un soporte derivado del bloque Cobertura: lista los faltantes con sus fuentes y se regenera cuando cambia el análisis. El README del componente describe lo que el componente es.
+- Cada faltante del bloque Cobertura lo resuelve el rol que aporta el artefacto que falta; las tareas de construcción que lo necesitan esperan a que se resuelva. Un faltante encontrado al codificar le llega a ese rol como una [Señal](Signal.md).
+- El archivo TODO.md del componente, cuando el proyecto lo usa, es una vista generada del trabajo abierto del componente, no una lista propia. El README del componente describe lo que el componente es.
+- El componente se construye en tareas de construcción que cubren cada criterio de aceptación, regla y operación de la especificación ([Artefactos del desarrollo de software](../domains/software-development.md), sección 3, Cómo se construye un componente).
 
 ## Ejemplo
 

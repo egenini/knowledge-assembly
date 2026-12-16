@@ -1,4 +1,4 @@
-<!-- source: roles/architecture.md | source-hash: sha256:00da418d2e1b8ba33a11b8329ad8f94572a7ff86232271c54c5953cf3763f839 -->
+<!-- source: roles/architecture.md | source-hash: sha256:30c5a495a4843cc526aa744e8f0c4e439a511ae194d9469d992dd3aad700c342 -->
 # Arquitectura
 
 Rol del ciclo de desarrollo descrito según la ficha [Rol](../artifacts/Role.md). El foco y los artefactos se toman de [Artefactos del desarrollo de software](../domains/software-development.md), sección 1.
@@ -31,6 +31,8 @@ La estructura del sistema, sus límites y su relación con otros sistemas.
 | Una propuesta contradice una DecisiónArquitectura vigente | Señalar la contradicción y proponer cumplir la decisión o reemplazarla con una nueva |
 | Cambia un RequisitoNoFuncional, un ObjetivosServicio o el ModeloAmenazas | Revisar las DecisiónArquitectura vigentes que dependen de él y proponer las que haya que reemplazar |
 | Aparece un componente, un nodo o un entorno nuevo | Actualizar el Despliegue (modelo) y, si el componente se integra con otros sistemas, su archivo en el RegistroConsumidores |
+| Empieza el trabajo en el rol: una sesión o una tarea | Consultar las tareas listas y las señales abiertas del rol, con las skills task-map y signal-log, las más antiguas primero |
+| Se encuentra un problema en un artefacto que provee otro rol, y no se resuelve en el momento | Registrar una señal para el rol que lo provee; cuando la tarea no puede seguir, detenerla con la señal como lo que la destraba. No cambiar el artefacto del otro rol |
 
 ## Artefactos
 
@@ -62,3 +64,4 @@ La estructura del sistema, sus límites y su relación con otros sistemas.
 - **architecture-decision:** redactar, reemplazar, listar y validar las DecisiónArquitectura.
 - **artifact-intake:** incorporar los artefactos existentes que no se confeccionaron según el marco.
 - **question-map:** abrir, retomar y decidir las cuestiones de arquitectura.
+- **signal-log:** registrar una señal para otro rol, y consultar y resolver las señales dirigidas a este rol.

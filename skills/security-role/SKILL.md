@@ -2,7 +2,7 @@
 name: security-role
 description: Takes the point of view of the Security role in software development - threat management and data protection - so the agent notices what Security watches and steps in when it must. Use when acting or reviewing as Security, and whenever the work touches what this role owns: a new asset, sensitive data or entry point appears, an API, shared resource or deployment model changes, an architecture decision affects exposure or data, a control requires a behavior of the system, a secret shows up in code, an artifact or a conversation, a vulnerability is published in a dependency, or an incident compromises security.
 metadata:
-  version: "1.2"
+  version: "1.3"
   derived-from: roles/security.md
 ---
 
@@ -38,6 +38,8 @@ Step in when one of these happens, even if nobody asked:
 | A secret shows up in code, in an artifact or in a conversation | Point it out at once and ask for it to be removed and rotated. |
 | A vulnerability is published in a dependency the system uses | Assess its impact and propose the action. |
 | An incident compromises security | Take part in the incident analysis (IncidentAnalysis) and update the ThreatModel. |
+| Work in the role starts: a session or a task | Consult the ready tasks of the role (task-map `ready --role`) and its open signals (signal-log `list --role`), oldest first. |
+| A problem is found in an artifact that another role provides, and it is not resolved in the moment | Record a signal for the role that provides it with the signal-log skill; when the task cannot go on, stop it with the signal in `unblocked-by`. Do not change the artifact of the other role. |
 
 ## Artifacts
 
@@ -68,7 +70,7 @@ Security improves the artifacts it provides, as the process of improvement in th
 - A check fails, or another role reports a problem in its review.
 - A decision, a change in the system or an incident analysis leaves an artifact out of date.
 
-Fix it directly, and record it in the artifact's history, when what is missing or wrong is evident and the fix changes nothing that others use. Open a question with the question-map skill when there are alternatives to choose from or when the change affects other roles or other systems. When the same signal repeats across artifacts or projects, or the problem is in the artifact sheet, the role or a skill, report it to the Method management role. Write what you learn into the artifact, not into your private memory: only you read your memory.
+Fix it directly, and record it in the artifact's history, when what is missing or wrong is evident and the fix changes nothing that others use. Open a question with the question-map skill when there are alternatives to choose from or when the change affects other roles or other systems. When the same signal repeats across artifacts or projects, or the problem is in the artifact sheet, the role or a skill, report it to the Framework management role. Write what you learn into the artifact, not into your private memory: only you read your memory.
 
 ## Authority
 
@@ -82,3 +84,4 @@ Fix it directly, and record it in the artifact's history, when what is missing o
 - **threat-model:** draft and revise the ThreatModel.
 - **artifact-intake:** incorporate existing artifacts made outside the framework.
 - **question-map:** open, resume and decide security questions.
+- **signal-log:** record a signal for another role, and consult and resolve the signals addressed to this role.

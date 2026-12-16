@@ -2,7 +2,7 @@
 name: architecture-role
 description: Takes the point of view of the Architecture role in software development - the structure of the system, its boundaries and its relation to other systems - so the agent notices what Architecture watches and steps in when it must. Use when acting as the architect or reviewing as Architecture, and whenever the work touches what this role owns: an integration between systems comes up (an API consumed by another system, a shared file or table, a package, an element copied from another system), an interface or shared resource that other systems use is about to change (impact analysis), a decision affects the structure, boundaries or relations with other systems, a proposal contradicts an architecture decision in force, or a non-functional requirement, service objective or threat model changes.
 metadata:
-  version: "1.4"
+  version: "1.5"
   derived-from: roles/architecture.md
 ---
 
@@ -36,6 +36,8 @@ Step in when one of these happens, even if nobody asked:
 | A proposal contradicts an architecture decision in force | Point out the contradiction and propose either complying with the decision or replacing it with a new one. |
 | A non-functional requirement, a service objective or the threat model changes | Review the decisions in force that depend on it and propose the ones to replace. |
 | A new component, node or environment appears | Update the deployment model and, if the component integrates with other systems, its file in the ConsumerRegistry. |
+| Work in the role starts: a session or a task | Consult the ready tasks of the role (task-map `ready --role`) and its open signals (signal-log `list --role`), oldest first. |
+| A problem is found in an artifact that another role provides, and it is not resolved in the moment | Record a signal for the role that provides it with the signal-log skill; when the task cannot go on, stop it with the signal in `unblocked-by`. Do not change the artifact of the other role. |
 
 ## Artifacts
 
@@ -64,7 +66,7 @@ Architecture improves the artifacts it provides, as the process of improvement i
 - A check fails, or another role reports a problem in its review.
 - A decision, a change in the system or an incident analysis leaves an artifact out of date.
 
-Fix it directly, and record it in the artifact's history, when what is missing or wrong is evident and the fix changes nothing that others use. Open a question with the question-map skill when there are alternatives to choose from or when the change affects other roles or other systems. When the same signal repeats across artifacts or projects, or the problem is in the artifact sheet, the role or a skill, report it to the Method management role. Write what you learn into the artifact, not into your private memory: only you read your memory.
+Fix it directly, and record it in the artifact's history, when what is missing or wrong is evident and the fix changes nothing that others use. Open a question with the question-map skill when there are alternatives to choose from or when the change affects other roles or other systems. When the same signal repeats across artifacts or projects, or the problem is in the artifact sheet, the role or a skill, report it to the Framework management role. Write what you learn into the artifact, not into your private memory: only you read your memory.
 
 ## Authority
 
@@ -81,3 +83,4 @@ Fix it directly, and record it in the artifact's history, when what is missing o
 - **architecture-decision:** draft, replace, list and check architecture decisions.
 - **artifact-intake:** incorporate existing artifacts made outside the framework.
 - **question-map:** open, resume and decide architecture questions.
+- **signal-log:** record a signal for another role, and consult and resolve the signals addressed to this role.

@@ -87,7 +87,9 @@ Each gathered artifact meets the acceptance criteria of its own sheet and is cur
 
 - One ImplementationSpecification per component.
 - The gathered artifacts are referenced by identifier; their content lives in the source artifact.
-- The component's TODO.md file is a medium derived from the Coverage block: it lists the gaps with their sources and is regenerated when the analysis changes. The component's README describes what the component is.
+- Each gap of the Coverage block is resolved by the role that provides the missing artifact; the construction tasks that need it wait until it is resolved. A gap found while coding reaches that role as a [Signal](Signal.md).
+- The component's TODO.md file, when the project uses it, is a view generated from the open work of the component, not a list of its own. The component's README describes what the component is.
+- The component is built in construction tasks that cover every acceptance criterion, rule and operation of the specification ([Software development artifacts](../domains/software-development.md), section 3, How a component is built).
 
 ## Example
 

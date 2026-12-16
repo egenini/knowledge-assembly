@@ -1,4 +1,4 @@
-<!-- source: roles/construction.md | source-hash: sha256:44a1c8d570ca1cb3eff214ab0816a20421a8eba56097d510077603a4ca2ce626 -->
+<!-- source: roles/construction.md | source-hash: sha256:b22a60c9b32d410c6f1f58902c2c80b6de03dc7c3c9ce4217bf87812bf4ecfeb -->
 # Construcción
 
 Rol del ciclo de desarrollo descrito según la ficha [Rol](../artifacts/Role.md). El foco y los artefactos se toman de [Artefactos del desarrollo de software](../domains/software-development.md), sección 1.
@@ -15,6 +15,7 @@ La implementación.
 
 - Que el código implemente la EspecificaciónImplementación del componente: sus contratos, requisitos, reglas y estados.
 - Los faltantes de la especificación, que se informan y no se suponen.
+- Que cada tarea de construcción referencie por identificador su parte de la especificación, y que cada criterio de aceptación, regla y operación de la especificación quede asignado a una tarea.
 - El cumplimiento de la GuíaBuenasPrácticas y de las DecisiónArquitectura vigentes.
 - Que el código respete las API y los RecursoCompartido tal como están especificados, tanto los que expone como los que consume.
 - Que el entorno de desarrollo se reproduzca con la GuíaEntornoDesarrollo, y la configuración con la GuíaConfiguración.
@@ -24,13 +25,16 @@ La implementación.
 
 | Situación | Acción |
 |---|---|
-| Se va a codificar un componente | Partir de su EspecificaciónImplementación. Si no existe o tiene faltantes, pedírsela a Diseño o informar los faltantes al entregar |
-| El código necesita algo que la especificación no dice | Informarlo como faltante y preguntárselo a Diseño |
+| Se va a codificar un componente | Partir de su EspecificaciónImplementación y dividirla en tareas de construcción ([Artefactos del desarrollo de software](../domains/software-development.md), sección 3, Cómo se construye un componente). Si no existe o tiene faltantes, pedírsela a Diseño; los faltantes que acepta una persona se informan al entregar |
+| El código necesita algo que la especificación no dice | Detener la tarea con su causa, informar el faltante y preguntárselo a Diseño; no suponerlo |
 | El código va a cambiar una API o un RecursoCompartido, o va a consumir uno de otro sistema | Avisar a Diseño y a Arquitectura antes del cambio: un consumo nuevo es una integración que Arquitectura registra |
 | El código copia un elemento de otro sistema: un catálogo, una tabla o un archivo | Avisar a Arquitectura: es una integración implícita |
 | Un paso para preparar el entorno de desarrollo no está escrito | Escribirlo en la GuíaEntornoDesarrollo |
 | Aparece un parámetro de configuración nuevo | Registrarlo en la GuíaConfiguración |
+| Se termina una tarea de construcción | Hacerla revisar por un agente de Construcción que no la codificó, con contexto limpio y solo la tarea, la especificación con sus referencias y el cambio; registrar el resultado en el Registro de la tarea con la evidencia de los casos |
 | Se termina una implementación | Comprobar los criterios de aceptación que se verifican localmente y entregar con la lista de faltantes |
+| Empieza el trabajo en el rol: una sesión o una tarea | Consultar las tareas listas y las señales abiertas del rol, con las skills task-map y signal-log, las más antiguas primero |
+| Se encuentra un problema en un artefacto que provee otro rol, y no se resuelve en el momento | Registrar una señal para el rol que lo provee; cuando la tarea no puede seguir, detenerla con la señal como lo que la destraba. No cambiar el artefacto del otro rol |
 
 ## Artefactos
 
@@ -64,3 +68,4 @@ La implementación.
 - **configuration-guide:** declarar los parámetros de cada componente en la GuíaConfiguración.
 - **artifact-intake:** incorporar los artefactos existentes que no se confeccionaron según el marco.
 - **question-map:** abrir, retomar y decidir las cuestiones de construcción.
+- **signal-log:** registrar una señal para otro rol, y consultar y resolver las señales dirigidas a este rol.

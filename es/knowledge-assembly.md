@@ -1,4 +1,4 @@
-<!-- source: knowledge-assembly.md | source-hash: sha256:63ee2724dd9f41bdd111fde90a6a67f85c64443747f95be831fea8220594a03f -->
+<!-- source: knowledge-assembly.md | source-hash: sha256:a20728b92427ba65e02b3f1792a9c7cf423d630625da752df644ea1391631320 -->
 # Knowledge Assembly
 
 Este marco clasifica los artefactos de comunicación que llevan el conocimiento sobre un sistema. Su objetivo es comunicar, no documentar: tiene éxito cuando quien recibe un artefacto, persona o agente, actúa correctamente con él (sección 1, Éxito de la comunicación). *Sistema* designa aquí, en sentido amplio, aquello sobre lo que tratan los artefactos: un sistema de software, un proceso de una organización o una normativa. La aplicación del marco al desarrollo de software está en [Artefactos del desarrollo de software](domains/software-development.md).
@@ -10,7 +10,7 @@ flowchart LR
     R[Receptor] --> P[Propósito] --> C[Configuración textual] --> T[Técnica] --> S[Soporte]
 ```
 
-El marco es una aproximación y está en evolución. El artefacto compuesto que reúne a todos los demás es el **ensamble de conocimiento** de un sistema (sección 2); el marco, Knowledge Assembly, es el método para construirlo.
+El marco es una aproximación y está en evolución. El artefacto compuesto que reúne a todos los demás es el **ensamble de conocimiento** de un sistema (sección 2). El marco, Knowledge Assembly, lo describe: qué artefactos llevan el conocimiento de un sistema, qué contiene cada uno, quién lo provee y quién lo recibe. No prescribe una serie de pasos.
 
 ---
 
@@ -311,7 +311,7 @@ El conocimiento sobre un sistema se construye de forma iterativa e incremental: 
 La mejora ocurre en dos niveles:
 
 - **Cada rol mejora lo que origina.** Es un proceso que ejerce cada rol, porque tiene autoridad sobre sus artefactos.
-- **El rol [Gestión del método](roles/method-management.md) mejora el marco:** sus fichas, sus roles, sus skills y la aplicación del marco a cada dominio. Es un rol de todo dominio que aplica el marco. Mantiene el marco genérico: un proyecto donde se aplica aporta requisitos, y sus particularidades quedan en ese proyecto. Toma como referencia el *Process Engineer* de la disciplina *Environment* de RUP, el proceso de gestión del modelo de ciclo de vida de ISO/IEC/IEEE 12207 y la práctica de mejora continua de ITIL 4.
+- **El rol [Gestión del marco](roles/framework-management.md) mejora el marco:** sus fichas, sus roles, sus skills y la aplicación del marco a cada dominio. Es un rol de todo dominio que aplica el marco. Mantiene el marco genérico: un proyecto donde se aplica aporta requisitos, y sus particularidades quedan en ese proyecto. Toma como referencia el *Process Engineer* de la disciplina *Environment* de RUP, el proceso de gestión del modelo de ciclo de vida de ISO/IEC/IEEE 12207 y la práctica de mejora continua de ITIL 4.
 
 Cada señal llega al rol que la resuelve:
 
@@ -325,13 +325,15 @@ Cada señal llega al rol que la resuelve:
 | Se decide algo que deja desactualizados otros artefactos. | Los roles que proveen esos artefactos |
 | El sistema cambia y un artefacto deja de describirlo. | El rol que provee el artefacto |
 | Un AnálisisIncidente deja acciones sobre artefactos. | Los roles que proveen esos artefactos |
-| La misma señal se repite en varios artefactos o proyectos: el problema está en la ficha, el rol o la skill. | Gestión del método |
-| Algo producido no encaja en ninguna ficha: falta un tipo de artefacto. | Gestión del método |
-| Un agente guarda en su memoria privada algo que es un principio del marco. | Gestión del método |
-| Cambia una referencia externa, como una norma o un estándar. | Gestión del método |
-| Pasa el plazo de la revisión periódica, para lo que ninguna señal disparó. | Cada rol y Gestión del método |
+| La misma señal se repite en varios artefactos o proyectos: el problema está en la ficha, el rol o la skill. | Gestión del marco |
+| Algo producido no encaja en ninguna ficha: falta un tipo de artefacto. | Gestión del marco |
+| Un agente guarda en su memoria privada algo que es un principio del marco. | Gestión del marco |
+| Cambia una referencia externa, como una norma o un estándar. | Gestión del marco |
+| Pasa el plazo de la revisión periódica, para lo que ninguna señal disparó. | Cada rol y Gestión del marco |
 
 La señal se resuelve con un arreglo directo, registrado en el ciclo de vida del artefacto, cuando lo que falta o está mal es evidente y no cambia nada que otro use. Se resuelve con una Cuestión cuando hay que elegir entre alternativas o cuando el cambio afecta a otros roles o a otros sistemas.
+
+Una señal que un rol encuentra en un artefacto que provee otro rol, y que no se resuelve en el momento, se registra como una Señal (`signals/S-NNN-titulo.md`, ficha en `artifacts/Signal.md`), un issue dirigido al rol que provee el artefacto: su tipo de la tabla anterior, el artefacto y el bloque, lo observado, quién la encontró y en qué tarea. El rol que la encuentra no cambia el artefacto de otro rol, y la tarea que la necesita la espera. El rol que la resuelve elige un arreglo directo, una tarea propia, una Cuestión o un descarte con su motivo, y la resolución queda en la señal. Las señales se conservan después de resolverse: Gestión del marco cuenta las que se repiten por tipo, tipo de artefacto y rol, y una repetición es la señal de que el problema está en una ficha, un rol o una skill. Cada rol consulta sus tareas y sus señales cuando empieza su trabajo; los avisos (un chat, un correo, la herramienta de issues) pueden agregarse más adelante como un lector más de las mismas señales. Las tareas y las señales se asignan a un rol, con el nombre que le da el dominio, y, cuando la organización asigna a alguien, a una persona; el proyecto declara quién ejerce cada rol. La skill signal-log registra, lista, cuenta y chequea señales.
 
 Lo que se aprende en una conversación se escribe en el artefacto que corresponde. La memoria privada de un agente la consulta solo ese agente; el artefacto lo recibe cualquier actor.
 
@@ -341,7 +343,7 @@ Un sistema suele tener artefactos que no se confeccionaron según el marco: docu
 
 1. **Clasificación.** Cada artefacto se asigna al tipo del marco que le corresponde. Un artefacto que mezcla tipos se reparte por bloques entre varios tipos.
 2. **Evaluación contra la ficha.** Cada bloque de la ficha queda resuelto, resuelto en otro formato, faltante o no vigente.
-3. **Decisión.** El artefacto que cumple se incorpora tal cual, con su identificador. El que cumple en otro formato queda donde está, con una correspondencia en el CatálogoArtefactos que dice dónde está cada bloque, o se migra al soporte del marco cuando conviene. El que cumple en parte se incorpora con sus faltantes listados. El que no encaja en ninguna ficha se usa como fuente para redactar los artefactos del marco y es una señal para Gestión del método. El que no está vigente queda como obsoleto.
+3. **Decisión.** El artefacto que cumple se incorpora tal cual, con su identificador. El que cumple en otro formato queda donde está, con una correspondencia en el CatálogoArtefactos que dice dónde está cada bloque, o se migra al soporte del marco cuando conviene. El que cumple en parte se incorpora con sus faltantes listados. El que no encaja en ninguna ficha se usa como fuente para redactar los artefactos del marco y es una señal para Gestión del marco. El que no está vigente queda como obsoleto.
 4. **Autoridad.** Lo declarativo que ya estaba aprobado fuera del marco lo confirma una persona con autoridad sobre el rol, que puede hacerlo en bloque.
 
 Cada incorporación queda en un InformeIncorporación (`docs/intake/INT-NN-scope.md`, ficha en `artifacts/IntakeReport.md`), un registro con el alcance revisado, la evaluación de cada bloque, la decisión sobre cada artefacto con su motivo y las confirmaciones, con quién confirmó y cuándo. El CatálogoArtefactos registra cada artefacto incorporado con su fuente original, con su versión o fecha, y el informe que lo trajo.

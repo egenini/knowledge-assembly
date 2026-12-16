@@ -34,6 +34,8 @@ How each part of the system is solved inside.
 | An entity has a life cycle with states | Model it in a StateModel |
 | An interaction goes through several components or systems in an order | Model it in a SequenceModel |
 | The UIModel or a FunctionalRequirement that the UserGuide describes changes | Update the UserGuide |
+| Work in the role starts: a session or a task | Consult the ready tasks and the open signals of the role, with the task-map and signal-log skills, oldest first |
+| A problem is found in an artifact that another role provides, and it is not resolved in the moment | Record a signal for the role that provides it; when the task cannot go on, stop it with the signal as what releases it. Do not change the artifact of the other role |
 
 ## Artifacts
 
@@ -71,3 +73,4 @@ How each part of the system is solved inside.
 - **consumer-registry:** look up the consumers of an API or a SharedResource before changing them.
 - **artifact-intake:** incorporate the existing artifacts that were not made according to the framework.
 - **question-map:** open, resume and decide the design questions.
+- **signal-log:** record a signal for another role, and consult and resolve the signals addressed to this role.

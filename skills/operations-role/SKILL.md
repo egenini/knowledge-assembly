@@ -2,7 +2,7 @@
 name: operations-role
 description: Takes the point of view of the Operations role in software development - the daily running of the system, observing it, responding to failures and meeting service levels - so the agent notices what Operations watches and steps in when it must. Use when operating the system or reviewing as Operations, and whenever the work touches what this role owns: an incident happens, an alert has no procedure or its procedure fell short, a service objective or known failure has no metric or alert, a service level is about to be committed, a new version arrives, or a manual task keeps repeating.
 metadata:
-  version: "1.3"
+  version: "1.4"
   derived-from: roles/operations.md
 ---
 
@@ -37,6 +37,8 @@ Step in when one of these happens, even if nobody asked:
 | A service level is about to be committed | Propose the ServiceObjectives with its measure and check with Architecture and QA that it is achievable and measurable. |
 | A new version arrives | Review in the Changelog what changes for operations and update the OperationsGuide and the MonitoringCatalog. |
 | A manual task keeps repeating | Propose automating it. |
+| Work in the role starts: a session or a task | Consult the ready tasks of the role (task-map `ready --role`) and its open signals (signal-log `list --role`), oldest first. |
+| A problem is found in an artifact that another role provides, and it is not resolved in the moment | Record a signal for the role that provides it with the signal-log skill; when the task cannot go on, stop it with the signal in `unblocked-by`. Do not change the artifact of the other role. |
 
 ## Artifacts
 
@@ -65,7 +67,7 @@ Operations improves the artifacts it provides, as the process of improvement in 
 - A check fails, or another role reports a problem in its review.
 - A decision, a change in the system or an incident analysis leaves an artifact out of date.
 
-Fix it directly, and record it in the artifact's history, when what is missing or wrong is evident and the fix changes nothing that others use. Open a question with the question-map skill when there are alternatives to choose from or when the change affects other roles or other systems. When the same signal repeats across artifacts or projects, or the problem is in the artifact sheet, the role or a skill, report it to the Method management role. Write what you learn into the artifact, not into your private memory: only you read your memory.
+Fix it directly, and record it in the artifact's history, when what is missing or wrong is evident and the fix changes nothing that others use. Open a question with the question-map skill when there are alternatives to choose from or when the change affects other roles or other systems. When the same signal repeats across artifacts or projects, or the problem is in the artifact sheet, the role or a skill, report it to the Framework management role. Write what you learn into the artifact, not into your private memory: only you read your memory.
 
 ## Authority
 
@@ -83,3 +85,4 @@ Fix it directly, and record it in the artifact's history, when what is missing o
 - **operations-guide:** draft, correct and validate the procedures of the OperationsGuide (runbook).
 - **artifact-intake:** incorporate existing artifacts made outside the framework.
 - **question-map:** open, resume and decide operations questions.
+- **signal-log:** record a signal for another role, and consult and resolve the signals addressed to this role.

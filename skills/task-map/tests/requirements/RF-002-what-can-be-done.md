@@ -2,7 +2,7 @@
 id: RF-002
 title: List what can be done
 status: proposed
-source: C-047, C-048
+source: C-047, C-048, C-066
 related: [RF-003, RF-005]
 ---
 
@@ -26,7 +26,9 @@ As a person or an agent choosing the next work, I want to see what can be starte
 5. For each thing that releases a blocked task:
    - a question or an artifact that `tasks/task-map.json` locates and that is closed gives "is <status>: read it and return the task to pending", or, when other things still release the task, "read it and take it out of unblocked-by" with what still releases it;
    - a name that no configured prefix covers gives "no script knows its status; ask whether it is resolved".
-6. `ready` changes no file.
+6. `--role A,B` keeps the tasks of those roles; `--person NAME` keeps the tasks of the roles NAME exercises, read from the roles file that `tasks/task-map.json` names (`roles-file`, relative to `tasks/`), plus the tasks assigned to NAME. The title says whom it lists; a person who exercises no role in that file gets a note and only the tasks assigned to them (C-066).
+7. A task line shows its assignee next to its role.
+8. `ready` changes no file.
 
 ## Rules
 
@@ -70,6 +72,18 @@ Then it says "C-043 is decided: read it and return the task to pending" and the 
 Given T-001 pending low, T-002 pending high with due 2027-01-31, T-003 pending normal with role QA, T-004 in-progress and T-005 done
 When ready runs
 Then Ready to start lists T-002, T-003, T-001 in that order, with "high, due 2027-01-31" and "QA" in their lines, In progress lists T-004 and T-005 is not listed
+
+### By role and by person
+
+Given the roles file says Design: Ana; QA: Ana, Luis; Construction: Luis; T-001 is for Design, T-002 for QA and T-003 for Construction assigned to Pia
+When ready --role Design runs, ready --person Ana and ready --person Pia
+Then the first lists T-001 under the title "What can be done of Design"; Ana sees T-001 and T-002; Pia sees T-003 with "Construction (Pia)" and a note that she exercises no role
+
+### Released by a signal
+
+Given T-001 is blocked by S-004 and the configuration locates the signals of signal-log
+When S-004 is resolved and ready runs
+Then it says "S-004 is resolved: read it and return the task to pending"
 
 ## Scope
 

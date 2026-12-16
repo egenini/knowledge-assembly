@@ -9,7 +9,7 @@ flowchart LR
     R[Recipient] --> P[Purpose] --> C[Text type] --> T[Technique] --> S[Medium]
 ```
 
-The framework is an approximation and is evolving. The composite artifact that gathers all the others is the **knowledge assembly** of a system (section 2); the framework, Knowledge Assembly, is the method to build it.
+The framework is an approximation and is evolving. The composite artifact that gathers all the others is the **knowledge assembly** of a system (section 2). The framework, Knowledge Assembly, describes it: which artifacts carry the knowledge of a system, what each one contains, who provides it and who receives it. It does not prescribe a series of steps.
 
 ---
 
@@ -310,7 +310,7 @@ Knowledge about a system is built iteratively and incrementally: work produces k
 Improvement happens at two levels:
 
 - **Each role improves what it originates.** It is a process each role exercises, because it has authority over its artifacts.
-- **The [Method Management](roles/method-management.md) role improves the framework:** its sheets, its roles, its skills and the application of the framework to each domain. It is a role of every domain that applies the framework. It keeps the framework generic: a project where it is applied contributes requirements, and its particularities stay in that project. It takes as reference the *Process Engineer* of RUP's *Environment* discipline, the life cycle model management process of ISO/IEC/IEEE 12207 and the continual improvement practice of ITIL 4.
+- **The [Framework Management](roles/framework-management.md) role improves the framework:** its sheets, its roles, its skills and the application of the framework to each domain. It is a role of every domain that applies the framework. It keeps the framework generic: a project where it is applied contributes requirements, and its particularities stay in that project. It takes as reference the *Process Engineer* of RUP's *Environment* discipline, the life cycle model management process of ISO/IEC/IEEE 12207 and the continual improvement practice of ITIL 4.
 
 Each signal reaches the role that resolves it:
 
@@ -324,13 +324,15 @@ Each signal reaches the role that resolves it:
 | Something is decided that leaves other artifacts outdated. | The roles that provide those artifacts |
 | The system changes and an artifact no longer describes it. | The role that provides the artifact |
 | An IncidentAnalysis leaves actions on artifacts. | The roles that provide those artifacts |
-| The same signal repeats across several artifacts or projects: the problem is in the sheet, the role or the skill. | Method Management |
-| Something produced fits no sheet: an artifact type is missing. | Method Management |
-| An agent saves in its private memory something that is a principle of the framework. | Method Management |
-| An external reference changes, such as a regulation or a standard. | Method Management |
-| The period of the periodic review elapses, for what no signal triggered. | Each role and Method Management |
+| The same signal repeats across several artifacts or projects: the problem is in the sheet, the role or the skill. | Framework Management |
+| Something produced fits no sheet: an artifact type is missing. | Framework Management |
+| An agent saves in its private memory something that is a principle of the framework. | Framework Management |
+| An external reference changes, such as a regulation or a standard. | Framework Management |
+| The period of the periodic review elapses, for what no signal triggered. | Each role and Framework Management |
 
 The signal is resolved with a direct fix, recorded in the life cycle of the artifact, when what is missing or wrong is evident and changes nothing that someone else uses. It is resolved with a Question when a choice between alternatives is needed or when the change affects other roles or other systems.
+
+A signal that a role finds in an artifact another role provides, and that is not resolved in the moment, is recorded as a Signal (`signals/S-NNN-title.md`, sheet in `artifacts/Signal.md`), an issue addressed to the role that provides the artifact: its kind from the table above, the artifact and the block, what was observed, who found it and in which task. The role that finds it does not change the artifact of another role, and the task that needs it waits for it. The role that resolves it chooses a direct fix, a task of its own, a Question or a discard with its reason, and the resolution stays in the signal. Signals are kept after they are resolved: Framework Management counts the ones that repeat by kind, artifact type and role, and a repetition is the signal that the problem is in a sheet, a role or a skill. Each role consults its tasks and its signals when its work starts; notifications (a chat, a mail, the issue tool) can be added later as one more reader of the same signals. Tasks and signals are assigned to a role, with the name the domain gives it, and, when the organization assigns one, to a person; the project declares who exercises each role. The signal-log skill records, lists, counts and checks signals.
 
 What is learned in a conversation is written in the corresponding artifact. Only that agent consults an agent's private memory; any actor receives the artifact.
 
@@ -340,7 +342,7 @@ A system usually has artifacts that were not made according to the framework: re
 
 1. **Classification.** Each artifact is assigned to the framework type that corresponds to it. An artifact that mixes types is split by blocks among several types.
 2. **Evaluation against the sheet.** Each block of the sheet ends up solved, solved in another format, missing or not current.
-3. **Decision.** The artifact that complies is incorporated as is, with its identifier. The one that complies in another format stays where it is, with a correspondence in the ArtifactCatalog that says where each block is, or is migrated to the framework's medium when it is worth it. The one that complies in part is incorporated with its gaps listed. The one that fits no sheet is used as a source to draft the framework's artifacts and is a signal for Method Management. The one that is not current stays as obsolete.
+3. **Decision.** The artifact that complies is incorporated as is, with its identifier. The one that complies in another format stays where it is, with a correspondence in the ArtifactCatalog that says where each block is, or is migrated to the framework's medium when it is worth it. The one that complies in part is incorporated with its gaps listed. The one that fits no sheet is used as a source to draft the framework's artifacts and is a signal for Framework Management. The one that is not current stays as obsolete.
 4. **Authority.** A person with authority over the role confirms the declarative content that was already approved outside the framework, and can do it in bulk.
 
 Each intake is recorded in an IntakeReport (`docs/intake/INT-NN-scope.md`, sheet in `artifacts/IntakeReport.md`), a record with the scope reviewed, the evaluation of each block, the decision on each artifact with its reason and the confirmations, with who confirmed and when. The ArtifactCatalog records each incorporated artifact with its original source, with its version or date, and the report that brought it.

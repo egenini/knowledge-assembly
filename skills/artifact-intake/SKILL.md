@@ -12,7 +12,7 @@ Incorporates artifacts that exist in a system but were not made according to the
 
 ## Authority
 
-Each role incorporates the artifacts it provides; act in that role, with its role skill. Method management defines this process and receives what fits no sheet. You deliver every classification, evaluation and decision as a proposal. Declarative content that was already approved outside the framework (requirements, decisions, rules) is not accepted by you: a person with authority over the role confirms it, and may confirm a whole set at once. Until then it stays `proposed`, with a note of where and when it was approved. The intake report records who confirmed it and when.
+Each role incorporates the artifacts it provides; act in that role, with its role skill. Framework management defines this process and receives what fits no sheet. You deliver every classification, evaluation and decision as a proposal. Declarative content that was already approved outside the framework (requirements, decisions, rules) is not accepted by you: a person with authority over the role confirms it, and may confirm a whole set at once. Until then it stays `proposed`, with a note of where and when it was approved. The intake report records who confirmed it and when.
 
 ## Steps
 
@@ -36,7 +36,7 @@ Each role incorporates the artifacts it provides; act in that role, with its rol
    | Every required block solved | Incorporate as is: give it a stable id (in its header or in the catalog) and an entry in the catalog. |
    | Solved, in another format | Keep it where it is, with a correspondence in the catalog that says where each block is; propose migrating it to the framework's support only when it will be maintained there. |
    | Some blocks missing | Incorporate it with its gaps listed; the gaps are completed with the artifact's skill. |
-   | Fits no sheet | Use it as a source for drafting framework artifacts, and report it to Method management: a type may be missing. |
+   | Fits no sheet | Use it as a source for drafting framework artifacts, and report it to Framework management: a type may be missing. |
    | Not current | Record it as obsolete in the catalog, with its replacement when there is one, to know what happened. |
 | External (decided by the person) | Register it as an external source: reference it, hash it, transcribe what it imposes into own artifacts and cite what it explains. |
 
@@ -53,7 +53,7 @@ The report is an IntakeReport; its sheet is `artifacts/IntakeReport.md` in Knowl
 | `## Artefactos` / `## Artifacts` | One row per artifact, with the columns below. | Each artifact has its original source with version or date, a decision and a reason. | Yes |
 | `## Evaluación` / `## Evaluation` | Per artifact, the status of each block of its sheet and the evidence. | Each required block has its status and evidence, or appears as not verified. | Yes |
 | `## Confirmaciones` / `## Confirmations` | Approved content confirmed by a person: what, where and when it had been approved, who confirmed it and when. | Nothing declarative becomes accepted without one. | When there is declarative content approved outside the framework |
-| `## Señales` / `## Signals` | What fits no sheet, reported to Method management. | Each signal says what was found and why it does not fit. | When something fits no sheet |
+| `## Señales` / `## Signals` | What fits no sheet, reported to Framework management. | Each signal says what was found and why it does not fit. | When something fits no sheet |
 | `## Registro` / `## Log` | Dated entries: start, decisions, confirmations, close. | Each entry has its date and a single fact. | Yes |
 
 | Artifact | Original source (location, version or date) | Type (or types, by part) | Blocks solved / other format / missing / not current | Decision | Gaps and their sources | Needs confirmation |

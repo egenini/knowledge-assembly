@@ -1,4 +1,4 @@
-<!-- source: artifacts/IntakeReport.md | source-hash: sha256:90ae01f8a69ca97ffa20343d43cd45c0510fcf0132308b16c3bbad07b9dd4572 -->
+<!-- source: artifacts/IntakeReport.md | source-hash: sha256:d651a8dc6acb432d60e8fea27c22598be958a4c91acf88fbe31141793348dc87 -->
 # InformeIncorporación
 
 ## Ficha
@@ -10,7 +10,7 @@
 | **Necesidad** | Conocer lo sucedido |
 | **Receptores** | Persona y agente |
 | **Rol que lo provee** | El rol que provee los artefactos incorporados |
-| **Roles que lo requieren** | Gestión de configuración y cambios, para el CatálogoArtefactos; Gestión del método, para lo que no encaja en ninguna ficha |
+| **Roles que lo requieren** | Gestión de configuración y cambios, para el CatálogoArtefactos; Gestión del marco, para lo que no encaja en ninguna ficha |
 | **Configuración predominante** | Narrativa |
 | **Función predominante** | Informativa |
 | **Obligatoriedad** | Condicional: se incorporan artefactos que no se confeccionaron según el marco |
@@ -33,7 +33,7 @@ El InformeIncorporación registra una incorporación de artefactos existentes qu
 | **Artefactos** | Cada artefacto con su fuente original (ubicación y versión o fecha), su tipo o sus tipos por parte, el resumen de su evaluación, la decisión, su motivo y el identificador que recibe. Un artefacto que la persona decide tratar como externo lleva la decisión Fuente externa y su identificador EXT-NN. | Descriptiva | Informativa | Tabla | Obligatorio |
 | **Evaluación** | Para cada artefacto, el estado de cada bloque de su ficha (resuelto, resuelto en otro formato, faltante, no vigente) con su evidencia. | Descriptiva | Informativa | Tabla por artefacto | Obligatorio |
 | **Confirmaciones** | El contenido declarativo aprobado fuera del marco: qué es, dónde y cuándo se había aprobado, quién lo confirmó y cuándo. | Descriptiva | Informativa | Tabla | Condicional: hay contenido declarativo aprobado fuera del marco |
-| **Señales** | Lo que no encaja en ninguna ficha, informado a Gestión del método. | Descriptiva | Informativa | Lista | Condicional: algo no encaja en ninguna ficha |
+| **Señales** | Lo que no encaja en ninguna ficha, informado a Gestión del marco. | Descriptiva | Informativa | Lista | Condicional: algo no encaja en ninguna ficha |
 | **Registro** | Entradas fechadas: inicio, decisiones, confirmaciones y cierre. | Narrativa | Informativa | Entradas fechadas | Obligatorio |
 
 ## Fuentes y criterios de aceptación

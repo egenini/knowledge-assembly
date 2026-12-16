@@ -1,7 +1,7 @@
 ---
 id: GEC-01
 title: Cases of task-map
-covers: [RF-001, RF-002, RF-003, RF-004, RF-005]
+covers: [RF-001, RF-002, RF-003, RF-004, RF-005, RF-006]
 ---
 
 # GEC-01 · Cases of task-map
@@ -13,6 +13,7 @@ covers: [RF-001, RF-002, RF-003, RF-004, RF-005]
 | RF-001, ids and contents | C01 |
 | RF-001, next id | C14 |
 | RF-001, fields | C15 |
+| RF-001, component | C29 |
 | RF-001, language | C12 |
 | RF-001, unknown reference | C27 |
 | RF-001, lock between sessions | Not covered |
@@ -22,10 +23,13 @@ covers: [RF-001, RF-002, RF-003, RF-004, RF-005]
 | RF-002, blocked | C06 |
 | RF-002, released | C07, C13 |
 | RF-002, in progress, order and details | C16 |
+| RF-002, by role and by person | C32 |
+| RF-002, released by a signal | C34 |
 | RF-003, waves | C08 |
 | RF-003, diagram of a subtask | C17 |
 | RF-003, in progress | C17 |
 | RF-003, waiting for a blocked task | C25 |
+| RF-003, by role | C32 |
 | RF-004, around the task | C11 |
 | RF-004, parent and dependencies | C18 |
 | RF-004, unknown id | C19 |
@@ -39,6 +43,9 @@ covers: [RF-001, RF-002, RF-003, RF-004, RF-005]
 | RF-005, cycle through a parent | C23 |
 | RF-005, errors first | C24 |
 | RF-005, released | C07 |
+| RF-005, unknown role | C33 |
+| RF-006, open tasks of the component | C30 |
+| RF-006, nothing open | C31 |
 
 ## Preparation
 

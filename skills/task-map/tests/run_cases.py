@@ -24,7 +24,7 @@ def run(root, *args):
 
 def task(root, tid, title, status="pending", trigger="person Ana", depends_on=(), part_of="", cause="",
          unblocked_by=(), order="Do it.", done_when="It is done.", steps="", evidence="", log_date="2026-12-13",
-         priority="normal"):
+         priority="normal", component=""):
     folder = root / "tasks"
     folder.mkdir(parents=True, exist_ok=True)
     body = [f"## Order\n\n{order}\n", f"## Done when\n\n{done_when}\n"]
@@ -37,7 +37,8 @@ def task(root, tid, title, status="pending", trigger="person Ana", depends_on=()
         "---\n" + "\n".join([
             f"id: {tid}", f"title: {title}", f"status: {status}", f"trigger: {trigger}",
             f"depends-on: [{', '.join(depends_on)}]", f"part-of: {part_of}", f"priority: {priority}",
-            f"cause: {cause}", f"unblocked-by: [{', '.join(unblocked_by)}]", "created: 2026-12-13"]) + "\n---\n\n"
+            f"cause: {cause}", f"unblocked-by: [{', '.join(unblocked_by)}]", "created: 2026-12-13"]
+            + ([f"component: {component}"] if component else [])) + "\n---\n\n"
         + f"# {tid} · {title}\n\n" + "\n".join(body), encoding="utf-8")
 
 
@@ -331,6 +332,88 @@ task(root, "T-003", "Closed child", part_of="T-001", status="cancelled")
 code, out = run(root, "check")
 case("C28 RF-005 an open subtask of a cancelled task is warned, a closed one is not",
      code == 0 and "WARNING: T-002: is part of T-001, which is cancelled" in out and "T-003" not in out, out)
+
+# C29 new records the component
+root = project()
+run(root, "--lang", "en", "new", "Code the invoice rules", "--component", "services\\invoices\\", "--assignee", "Pia")
+text = next((root / "tasks").glob("T-001-*.md")).read_text(encoding="utf-8")
+case("C29 RF-001 new records the component as a folder relative to the root, and the assignee",
+     "component: services/invoices\n" in text and "assignee: Pia\n" in text, text)
+
+# C30 todo of a component
+root = project()
+task(root, "T-001", "Rules", component="services/invoices")
+task(root, "T-002", "Errors", component="services/invoices", depends_on=["T-001"])
+task(root, "T-003", "Missing state", component="services/invoices", status="blocked", cause="missing",
+     unblocked_by=["Design"])
+task(root, "T-004", "Done part", component="services/invoices", status="done", evidence="ok")
+task(root, "T-005", "Other component", component="services/collections")
+task(root, "T-006", "No component")
+code, out = run(root, "todo", "services/invoices")
+todo_path = root / "services" / "invoices" / "TODO.md"
+written = todo_path.read_text(encoding="utf-8") if todo_path.is_file() else ""
+case("C30 RF-006 todo writes the open tasks of the component in its folder, grouped as in ready",
+     code == 0 and written.startswith("# Open work of services/invoices") and "do not edit it" in written
+     and "**T-001**" in section(written, "Ready to start") and "**T-002**" in section(written, "Waiting for other tasks")
+     and "**T-003**" in section(written, "Blocked") and "cause missing" in written
+     and all(ref not in written for ref in ("T-004", "T-005", "T-006")) and "TODO written:" in out, out + written)
+
+# C31 todo of a component with no open tasks
+root = project()
+task(root, "T-001", "Closed", component="ui", status="done", evidence="ok")
+code, out = run(root, "--lang", "es", "todo", "ui/")
+written = (root / "ui" / "TODO.md").read_text(encoding="utf-8")
+case("C31 RF-006 todo of a component without open tasks writes every group as empty",
+     code == 0 and written.startswith("# Trabajo abierto de ui") and written.count("Ninguna.") == 5, written)
+
+# C32 ready and plan by role and by person
+root = project()
+(root / "docs").mkdir(parents=True, exist_ok=True)
+(root / "docs" / "roles.md").write_text("| Role | People |\n|---|---|\n| Design | Ana |\n| QA | Ana, Luis |\n| Construction | Luis |\n",
+                                        encoding="utf-8")
+(root / "tasks").mkdir(parents=True, exist_ok=True)
+(root / "tasks" / "task-map.json").write_text(json.dumps({"roles-file": "../docs/roles.md"}), encoding="utf-8")
+for tid, title, role in (("T-001", "Model", "Design"), ("T-002", "Cases", "QA"), ("T-003", "Code", "Construction")):
+    task(root, tid, title)
+    path = next((root / "tasks").glob(f"{tid}-*.md"))
+    path.write_text(path.read_text(encoding="utf-8").replace("priority: normal", f"priority: normal\nrole: {role}"), encoding="utf-8")
+path = next((root / "tasks").glob("T-003-*.md"))
+path.write_text(path.read_text(encoding="utf-8").replace("role: Construction", "role: Construction\nassignee: Pia"), encoding="utf-8")
+_, by_role = run(root, "ready", "--role", "Design")
+_, ana = run(root, "ready", "--person", "Ana")
+_, pia = run(root, "ready", "--person", "Pia")
+code, plan_out = run(root, "plan", "--role", "QA")
+case("C32 RF-002 RF-003 ready and plan keep the tasks of some roles, or of a person through the roles file and the assignee",
+     by_role.startswith("# What can be done of Design") and "T-001" in by_role and "T-002" not in by_role
+     and "T-001" in ana and "T-002" in ana and "T-003" not in ana
+     and "T-003" in pia and "(Construction (Pia)" not in pia and "Construction (Pia)" in pia and "Pia does not exercise any role" in pia
+     and "T-002" in plan_out and "T-001" not in plan_out.split("```")[0] and "Only the tasks of QA" in plan_out
+     and not (root / "tasks" / "PLAN.md").exists(), by_role + ana + pia + plan_out)
+
+# C33 a role outside the roles file is warned
+code, out = run(root, "check")
+path = next((root / "tasks").glob("T-001-*.md"))
+path.write_text(path.read_text(encoding="utf-8").replace("role: Design", "role: Desing"), encoding="utf-8")
+code2, out2 = run(root, "check")
+case("C33 RF-005 check warns of a role that is not in the roles file",
+     "role '" not in out and code2 == 0 and "WARNING: T-001: role 'Desing' is not among the roles of the project (../docs/roles.md)." in out2,
+     out + out2)
+
+# C34 a task stopped by a signal is reported as released when the signal is resolved
+root = project()
+task(root, "T-001", "Code rule 3", status="blocked", cause="missing", unblocked_by=["S-004"])
+(root / "tasks" / "task-map.json").write_text(json.dumps({"references": [
+    {"prefix": "S", "root": "..", "paths": ["signals/S-*.md"], "field": "status", "closed": ["resolved", "discarded"]}]}),
+    encoding="utf-8")
+(root / "signals").mkdir(parents=True, exist_ok=True)
+signal_path = root / "signals" / "S-004-no-transition.md"
+signal_path.write_text("---\nid: S-004\nstatus: open\n---\n", encoding="utf-8")
+_, before = run(root, "ready")
+signal_path.write_text("---\nid: S-004\nstatus: resolved\n---\n", encoding="utf-8")
+_, after = run(root, "ready")
+case("C34 RF-002 a task stopped by a signal is reported as released when the signal is resolved",
+     "released by S-004" in before and "S-004 is resolved" not in before
+     and "S-004 is resolved: read it and return the task to pending." in after, before + after)
 
 print("%d of %d cases pass" % (sum(results), len(results)))
 sys.exit(0 if all(results) else 1)

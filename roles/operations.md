@@ -31,6 +31,8 @@ The daily running of the system: observing it, responding to failures and meetin
 | A service level is about to be committed | Propose the ServiceObjectives with its measure and check with Architecture and QA that it is achievable and measurable |
 | A new version arrives | Check in the Changelog what changes in operations and update the OperationsGuide and the MonitoringCatalog |
 | A manual task repeats | Propose automating it |
+| Work in the role starts: a session or a task | Consult the ready tasks and the open signals of the role, with the task-map and signal-log skills, oldest first |
+| A problem is found in an artifact that another role provides, and it is not resolved in the moment | Record a signal for the role that provides it; when the task cannot go on, stop it with the signal as what releases it. Do not change the artifact of the other role |
 
 ## Artifacts
 
@@ -63,3 +65,4 @@ The daily running of the system: observing it, responding to failures and meetin
 - **operations-guide:** draft, correct and check the procedures of the OperationsGuide.
 - **artifact-intake:** incorporate existing artifacts that were not made according to the framework.
 - **question-map:** open, resume and decide the questions about operations.
+- **signal-log:** record a signal for another role, and consult and resolve the signals addressed to this role.

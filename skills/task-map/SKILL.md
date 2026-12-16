@@ -4,7 +4,7 @@ description: Keeps a project's tasks - each a piece of work with a verifiable re
 license: MIT (scripts) and CC-BY-4.0 (text); see LICENSE and LICENSE-CC-BY-4.0.txt
 compatibility: Requires Python 3.8 or later (standard library only).
 metadata:
-  version: "0.3"
+  version: "0.4"
 ---
 
 # Task map
@@ -16,10 +16,11 @@ Each task is a Markdown file in the `tasks/` folder at the project root. A task 
 The script `scripts/task_map.py` (in this skill's folder) creates tasks, lists what can be done, writes the plan and checks the tasks. Run it from the project root, or pass `--root`. It holds the rules only: `file_store.py` reads and writes the files, and another support (an issue tracker, a database) gets its own store with the same methods.
 
 ```
-python <skill folder>/scripts/task_map.py [--lang en|es] new "Title" [--trigger "decision C-041"] [--order TEXT] [--depends-on T-001,T-002] [--part-of T-003] [--role ROLE] [--skills a,b] [--priority high|normal|low] [--due YYYY-MM-DD]
-python <skill folder>/scripts/task_map.py ready
-python <skill folder>/scripts/task_map.py plan
+python <skill folder>/scripts/task_map.py [--lang en|es] new "Title" [--trigger "decision C-041"] [--order TEXT] [--depends-on T-001,T-002] [--part-of T-003] [--role ROLE] [--skills a,b] [--priority high|normal|low] [--due YYYY-MM-DD] [--component PATH] [--assignee NAME]
+python <skill folder>/scripts/task_map.py ready [--role ROLE[,ROLE]] [--person NAME]
+python <skill folder>/scripts/task_map.py plan [--role ROLE[,ROLE]] [--person NAME]
 python <skill folder>/scripts/task_map.py show T-NNN
+python <skill folder>/scripts/task_map.py todo PATH
 python <skill folder>/scripts/task_map.py check
 ```
 
@@ -32,10 +33,12 @@ Pass `--lang` with the language of the conversation on the first `new`; later ru
 | `id`, `title` | T-NNN and the order in short, as an action ("Correct the wording of C-037"). |
 | `status` | `pending`, `in-progress`, `blocked`, `done`, `cancelled`. |
 | `trigger` | What set it in motion: `task T-NNN`, `person NAME`, `decision ID`, `event DESCRIPTION` (an alert, a finding, an incident) or `schedule DESCRIPTION` (a periodic task). |
-| `role`, `skills` | The role that does it and the skills it needs, when they apply. |
+| `role`, `skills` | The role that does it, with the name the domain gives it, and the skills it needs, when they apply. |
+| `assignee` | Optional: the person who does it, when the organization assigns one. |
 | `depends-on` | Tasks that must be `done` before it starts. The only kind of dependency. |
 | `part-of` | Its parent task, when it is a subtask. |
 | `branch` | Optional: the version control branch where the work lives, when the project works with branches. Including the task in a branch created for another task is recorded in its Log, with the branch and the reason. |
+| `component` | Optional: the folder of the component the task works on, relative to the project root (`services/invoices`). `todo` gathers the open tasks of a component by this field. |
 | `priority`, `due` | Optional: `high`, `normal` or `low` to choose among ready tasks; `due` for an external deadline. |
 | `cause`, `unblocked-by` | Only when `blocked`: why it stopped and what releases it. |
 | `## Order` / `## Orden` | The instruction in the imperative, with what is needed to do it without asking ("Implement RF-001 according to its specification and run GEC-01"). |
@@ -51,7 +54,7 @@ A complete example is in `references/example.md`.
 ### Create a task
 
 1. Write the order before creating it: what to do, on what, and how to tell it is done. A task that needs a decision first is a question, not a task.
-2. Run `new "Title" --trigger "<kind> <ref>" --order "..."`, with `--depends-on`, `--part-of`, `--role`, `--skills` when they apply.
+2. Run `new "Title" --trigger "<kind> <ref>" --order "..."`, with `--depends-on`, `--part-of`, `--role`, `--skills`, `--component`, `--assignee` when they apply.
 3. Fill in Done when, and Steps when the work has several.
 
 `new` rejects a dependency or a parent that does not exist and writes nothing.
@@ -63,6 +66,8 @@ Use a subtask (`--part-of`) when the part has another role or other skills, its 
 ### What can be done
 
 Run `ready`. It lists the tasks ready to start (pending, with every dependency done and no open subtask), the ones in progress, the parents waiting for their subtasks, the tasks waiting for other tasks, and every blocked task with its cause, what releases it and since when. Present each group with its name; pick from the ready ones by priority.
+
+When work in a role starts, run `ready --role ROLE`; `ready --person NAME` lists the tasks of every role that person exercises, read from the roles file of the project (see Roles of the project), plus the ones assigned to them. `plan` takes the same filters; filtered, it prints the plan and does not write `tasks/PLAN.md`.
 
 ### Work on a task
 
@@ -106,13 +111,23 @@ Faced with something missing, a contradiction or an ambiguity, stop: do not gues
 
 `root` is relative to the `tasks/` folder; `paths` are relative to `root`.
 
+A task stopped by a signal of the signal-log skill names it in `unblocked-by` (`S-004`); the reference `{"prefix": "S", "root": "..", "paths": ["signals/S-*.md"], "field": "status", "closed": ["resolved", "discarded"]}` lets `ready` and `check` report when it is resolved.
+
+### Roles of the project
+
+The project declares its roles and who exercises each one in a file, for example `docs/roles.md`: its first Markdown table has the role in the first column, with the name the domain gives it, and the people, separated by commas, in the second. The key `"roles-file": "../docs/roles.md"` of `tasks/task-map.json`, relative to the `tasks/` folder, names it; `check` warns about a role that is not there, and `--person` reads it.
+
 ### Plan
 
 Run `plan`. It groups the tasks that are not blocked in waves: the first wave depends on nothing open, the second only on the first, and so on; a parent comes after its subtasks. A task that waits for a blocked one, directly, through other tasks or through a blocked subtask, stays out of the waves and is listed apart with what it waits for. The tasks of a wave can be done in parallel, for example one subagent each. It writes `tasks/PLAN.md` with a Mermaid diagram.
 
+### Open work of a component
+
+Run `todo PATH` with the folder of the component. It writes `PATH/TODO.md` with the open tasks whose `component` is that folder, grouped as in `ready`, and a line that says it is generated. The TODO.md is a view, not a source: change the tasks and run `todo` again; a project that does not want the file does not run it.
+
 ### Check
 
-Run `check`. Errors: a file without id, a task without status, cycles, dependencies or parents that do not exist, a dependency on a cancelled task, a blocked task without cause or without what releases it, a task done without evidence or with open subtasks, unknown status, priority, cause or trigger kind. Warnings: no trigger, no order, no done criterion, a task blocked by another task (it should depend on it), a blocked task whose release is already closed, an open subtask of a cancelled task (a person decides whether it is cancelled or moved). It exits with 1 when there are errors.
+Run `check`. Errors: a file without id, a task without status, cycles, dependencies or parents that do not exist, a dependency on a cancelled task, a blocked task without cause or without what releases it, a task done without evidence or with open subtasks, unknown status, priority, cause or trigger kind. Warnings: a role that is not in the roles file, no trigger, no order, no done criterion, a task blocked by another task (it should depend on it), a blocked task whose release is already closed, an open subtask of a cancelled task (a person decides whether it is cancelled or moved). It exits with 1 when there are errors.
 
 ## Authority
 
