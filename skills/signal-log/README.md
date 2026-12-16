@@ -30,12 +30,17 @@ Each signal is a short file in `signals/` with its kind, the artifact and the bl
 ## Getting started
 
 1. Install the skill in your agent (Claude Code shown; other agents that support [Agent Skills](https://agentskills.io/) load the same folder). It needs Python 3.8 or later.
+
+   ```
+   git clone https://github.com/egenini/signal-log ~/.claude/skills/signal-log
+   ```
+
 2. In your project, when an agent finds a gap in an artifact of another role, it records a signal; at the start of work in a role, ask: *"What signals do I have?"*
 
 ## Works with
 
-- **task-map**: a task stopped by a signal names it in `unblocked-by`; with the reference `S` in `tasks/task-map.json`, task-map says when the signal is resolved.
-- **question-map**: a signal that needs a decision is resolved with a question.
+- **[task-map](https://github.com/egenini/task-map)**: a task stopped by a signal names it in `unblocked-by`; with the reference `S` in `tasks/task-map.json`, task-map says when the signal is resolved.
+- **[question-map](https://github.com/egenini/question-map)**: a signal that needs a decision is resolved with a question.
 
 ## Reference
 

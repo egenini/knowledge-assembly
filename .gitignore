@@ -3,3 +3,4 @@ __pycache__/
 questions/
 tasks/
 !skills/artifact-index/tests/fixtures/ai-test/questions/
+CLAUDE.local.md
