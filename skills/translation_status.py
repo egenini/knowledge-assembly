@@ -29,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TRANSLATION_DIR = ROOT / "es"
 SOURCES = ["README.md", "knowledge-assembly.md", "glossary.md", "question-driven-conversations.md",
-           "retrieval-and-composition.md", "domains/*.md", "artifacts/*.md", "roles/*.md"]
+           "retrieval-and-composition.md", "docs/*.md", "domains/*.md", "artifacts/*.md", "roles/*.md"]
 GENERATED = {"skill-catalog.md"}  # written in both languages by skills/catalog.py
 HEADER = re.compile(r"^<!-- source: (?P<source>\S+) \| source-hash: (?P<hash>sha256:[0-9a-f]+) -->\n?")
 
