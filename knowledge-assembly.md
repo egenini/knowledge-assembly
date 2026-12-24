@@ -341,13 +341,13 @@ What is learned in a conversation is written in the corresponding artifact. Only
 A system usually has artifacts that were not made according to the framework: requirement documents, specifications, wiki pages, diagrams or guides. They are incorporated in four steps, with the same analysis of what exists that the ImplementationSpecification uses:
 
 1. **Classification.** Each artifact is assigned to the framework type that corresponds to it. An artifact that mixes types is split by blocks among several types.
-2. **Evaluation against the sheet.** Each block of the sheet ends up solved, solved in another format, missing or not current.
+2. **Evaluation against the sheet.** Each block of the sheet ends up solved, solved in another format, missing or not current. Each part of the artifact is also classified: it enters a block of that sheet, it belongs to the sheet of another type, it is data about currency or authorship, or it belongs to the format. A part that someone needs in order to act and that fits none of these is a signal for Framework Management, so that nothing is lost in silence.
 3. **Decision.** The artifact that complies is incorporated as is, with its identifier. The one that complies in another format stays where it is, with a correspondence in the ArtifactCatalog that says where each block is, or is migrated to the framework's medium when it is worth it. The one that complies in part is incorporated with its gaps listed. The one that fits no sheet is used as a source to draft the framework's artifacts and is a signal for Framework Management. The one that is not current stays as obsolete.
 4. **Authority.** A person with authority over the role confirms the declarative content that was already approved outside the framework, and can do it in bulk.
 
 Each intake is recorded in an IntakeReport (`docs/intake/INT-NN-scope.md`, sheet in `artifacts/IntakeReport.md`), a record with the scope reviewed, the evaluation of each block, the decision on each artifact with its reason and the confirmations, with who confirmed and when. The ArtifactCatalog records each incorporated artifact with its original source, with its version or date, and the report that brought it.
 
-Each role incorporates the artifacts it provides. The artifact-intake skill carries out the process. This subsection comes from question C-029 (`questions/C-029-como-se-incorporan-los-artefactos-que-existen-y-no.md`).
+Each role incorporates the artifacts it provides. The artifact-intake skill carries out the process. This subsection comes from questions C-029 (`questions/C-029-como-se-incorporan-los-artefactos-que-existen-y-no.md`) and C-070 (`questions/C-070-que-afirma-el-marco-de-las-partes-de-un-artefacto.md`).
 
 ### Requests
 

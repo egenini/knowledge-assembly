@@ -12,7 +12,8 @@ methods; the rules do not change.
 Interfaces:
   RC-NN    a RecursoCompartido; "uses" are the names of its resources.
   API-NN   an API whose specification declares x-artifact-id: API-NN; "uses"
-           are operationIds, AsyncAPI 3 operations or gRPC rpc names.
+           are operationIds, AsyncAPI 3 operations, gRPC rpc names or
+           operations of a WSDL 1.1 portType.
 
 A used part that the producer marked obsolete is a warning, with since when,
 its retirement date and its replacement (Knowledge Assembly, section 6,

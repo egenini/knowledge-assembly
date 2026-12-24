@@ -1,4 +1,4 @@
-<!-- source: artifacts/Request.md | source-hash: sha256:f736954435f4ac44d4c8a1e49692bb19a625c0090b6ff130d309b34c0b6d6b40 -->
+<!-- source: artifacts/Request.md | source-hash: sha256:f8ef056ac59656afcde4bfdff61f9e7aee42c3a507a8b9f8c33dc54147e23dce -->
 # Pedido
 
 ## Ficha
@@ -31,7 +31,7 @@ Un script asigna el identificador, así nadie numera a mano, y guarda el hash de
 | Bloque | Contenido | Configuración | Función | Técnica | Obligatoriedad |
 |---|---|---|---|---|---|
 | **Identificación** | Identificador REQ-NNN, título, estado, fecha de recepción, quién pide y rol. | Descriptiva | Informativa | Encabezado | Obligatorio |
-| **Pedido** | Qué se pide, quién lo pide y para qué, con las palabras de quien pide; cuando cambia un pedido anterior, cuál. | Descriptiva | Informativa | Párrafo | Obligatorio |
+| **Pedido** | Qué se pide, quién lo pide y para qué, con las palabras de quien pide; la fecha para la que se necesita y su motivo, cuando la hay; cuando cambia un pedido anterior, cuál. | Descriptiva | Informativa | Párrafo | Obligatorio |
 | **Originales** | Cada archivo recibido con su ruta, su hash y de dónde vino; un original registrado por referencia, con su ubicación y su hash cuando se puede leer; los archivos extraídos de un comprimido, cada uno con su fila. | Descriptiva | Informativa | Tabla | Condicional: el pedido trajo archivos |
 | **Transcripciones** | Junto a cada original que no es texto plano, su texto con el hash del original, el método, la fidelidad (exacta, interpretada o no leída) y quién la revisó. | Descriptiva | Informativa | Un archivo por original | Condicional: un original no es texto plano |
 | **Resultado** | Los requisitos, la lógica de decisión, las cuestiones y las tareas que salieron del pedido, por identificador. | Descriptiva | Informativa | Lista | Obligatorio desde el estado analizado |
@@ -42,7 +42,7 @@ Un script asigna el identificador, así nadie numera a mano, y guarda el hash de
 | Bloque | Fuentes | Criterio de aceptación |
 |---|---|---|
 | **Identificación** | El script, al registrar | El identificador lo asignó el script, y el título nombra lo que se pide. |
-| **Pedido** | Los originales; conversación con quien pide | Quien lo lee sabe qué se pide, quién y para qué sin abrir los originales. |
+| **Pedido** | Los originales; conversación con quien pide | Quien lo lee sabe qué se pide, quién, para qué y para cuándo, sin abrir los originales. |
 | **Originales** | Los archivos recibidos | Cada archivo tiene su fila, y su hash coincide con el archivo. |
 | **Transcripciones** | El original; una herramienta de conversión, un modelo o una persona | El hash coincide con el original; una transcripción interpretada tiene quien la revisó antes de que un requisito la cite; una no leída la resume o la descarta la persona antes de que el pedido quede analizado. |
 | **Resultado** | Los artefactos derivados | Cada identificador existe y cita el pedido en su origen. |

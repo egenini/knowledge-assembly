@@ -1,4 +1,4 @@
-<!-- source: artifacts/IntakeReport.md | source-hash: sha256:d651a8dc6acb432d60e8fea27c22598be958a4c91acf88fbe31141793348dc87 -->
+<!-- source: artifacts/IntakeReport.md | source-hash: sha256:7346da5ae02ad241c56e0bf21952feb7a157749d37cd58032833afbe55e98bf8 -->
 # InformeIncorporación
 
 ## Ficha
@@ -33,7 +33,7 @@ El InformeIncorporación registra una incorporación de artefactos existentes qu
 | **Artefactos** | Cada artefacto con su fuente original (ubicación y versión o fecha), su tipo o sus tipos por parte, el resumen de su evaluación, la decisión, su motivo y el identificador que recibe. Un artefacto que la persona decide tratar como externo lleva la decisión Fuente externa y su identificador EXT-NN. | Descriptiva | Informativa | Tabla | Obligatorio |
 | **Evaluación** | Para cada artefacto, el estado de cada bloque de su ficha (resuelto, resuelto en otro formato, faltante, no vigente) con su evidencia. | Descriptiva | Informativa | Tabla por artefacto | Obligatorio |
 | **Confirmaciones** | El contenido declarativo aprobado fuera del marco: qué es, dónde y cuándo se había aprobado, quién lo confirmó y cuándo. | Descriptiva | Informativa | Tabla | Condicional: hay contenido declarativo aprobado fuera del marco |
-| **Señales** | Lo que no encaja en ninguna ficha, informado a Gestión del marco. | Descriptiva | Informativa | Lista | Condicional: algo no encaja en ninguna ficha |
+| **Señales** | Lo que no encaja en ninguna ficha, y cada parte que alguien necesita para actuar y no entra en un bloque de ninguna ficha, informado a Gestión del marco. | Descriptiva | Informativa | Lista | Condicional: hay un artefacto sin ficha o una parte necesaria sin bloque |
 | **Registro** | Entradas fechadas: inicio, decisiones, confirmaciones y cierre. | Narrativa | Informativa | Entradas fechadas | Obligatorio |
 
 ## Fuentes y criterios de aceptación

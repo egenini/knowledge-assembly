@@ -13,12 +13,13 @@ standard library is used.
 """
 
 import re
+import xml.etree.ElementTree as ElementTree
 from pathlib import Path
 
 COMPONENTS_DIR = "components"
 SHARED_RESOURCES_DIR = "shared-resources"
 FRONT_MATTER = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n---", re.S)
-SPEC_SUFFIXES = {".yaml", ".yml", ".json", ".proto"}
+SPEC_SUFFIXES = {".yaml", ".yml", ".json", ".proto", ".wsdl"}
 SKIPPED_DIRS = {".git", "node_modules", "target", "build", "dist", ".venv", "venv"}
 
 # Results of interface_parts
@@ -83,6 +84,10 @@ def parse_front_matter(text):
 KEY_LINE = re.compile(r"""^(\s*)["']?([\w.\-]+)["']?\s*:\s*(.*?)\s*,?\s*$""")
 COMMENT_FIELD = re.compile(r"//\s*(x-deprecated-since|x-retirement-date|x-replaced-by)\s*:\s*(\S+)")
 RPC = re.compile(r"((?:^[ \t]*//.*\n)*)^[ \t]*rpc\s+(\w+)\s*\([^)]*\)\s*returns\s*\([^)]*\)\s*(?:\{(.*?)\}|;)", re.M | re.S)
+
+
+WSDL = "{http://schemas.xmlsoap.org/wsdl/}"
+DOCUMENTATION_FIELD = re.compile(r"^[ \t]*(deprecated|x-deprecated-since|x-retirement-date|x-replaced-by)[ \t]*:[ \t]*(\S+)", re.M)
 
 
 def indent_of(line):
@@ -156,6 +161,23 @@ def proto_operations(text):
         if re.search(r"option\s+deprecated\s*=\s*true", body):
             fields["deprecated"] = "true"
         parts[name] = obsolescence(fields, "x-")
+    return parts
+
+
+def wsdl_operations(text):
+    """Each operation of the portTypes of a WSDL 1.1 file; the lines of its documentation carry the obsolescence."""
+    try:
+        root = ElementTree.fromstring(text.encode("utf-8"))
+    except ElementTree.ParseError:
+        return {}
+    parts = {}
+    for operation in root.findall(f"{WSDL}portType/{WSDL}operation"):
+        documentation = operation.find(f"{WSDL}documentation")
+        content = "" if documentation is None else "".join(documentation.itertext())
+        data = obsolescence(dict(DOCUMENTATION_FIELD.findall(content)), "x-")
+        name = operation.get("name")
+        # The same operation can appear in several portTypes: a mark in one of them is kept.
+        parts[name] = parts.get(name) or data
     return parts
 
 
@@ -252,6 +274,8 @@ class FileStore:
                 continue
             if path.suffix.lower() == ".proto":
                 return proto_operations(text)
+            if path.suffix.lower() == ".wsdl":
+                return wsdl_operations(text)
             parts = openapi_operations(text)
             parts.update(asyncapi_operations(text))
             return parts

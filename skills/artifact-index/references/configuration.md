@@ -46,7 +46,7 @@ Each element of `types` is one of these:
 | A single artifact without identifier | `id` (fixed), `type`, `paths` | `{"id": "CHANGELOG", "type": "Changelog", "paths": ["CHANGELOG.md"]}` |
 | Identifiers of another system | `prefix`, `type`, `"external": true` | `{"prefix": "CMP", "type": "Component", "external": true}` |
 
-- The identifier of a file is, in this order: the `id` field of its YAML header; the identifier written after the key named by `id-in` (`x-artifact-id: API-03` in OpenAPI or AsyncAPI, `// x-artifact-id: API-03` in Protocol Buffers); the identifier at the start of the file name; for a `.dmn` file, the `id` of its `decision`.
+- The identifier of a file is, in this order: the `id` field of its YAML header; the identifier written after the key named by `id-in` (`x-artifact-id: API-03` in OpenAPI or AsyncAPI, `// x-artifact-id: API-03` in Protocol Buffers, a line in the `documentation` of a WSDL); the identifier at the start of the file name; for a `.dmn` file, the `id` of its `decision`.
 - The title is the `title`, `question` or `name` field of the header, `info.title` in a contract, the name of a DMN decision, or the first level-one heading without the identifier.
 - A row artifact has its identifier in the first cell and its title in the second. The other identifiers of the row are relations named by `row-relation.name` (default `mentions`); with `"reverse": true` they go from the other identifier to the row (`EXT-02` in a row whose Used by column says `RNF-007` gives `RNF-007 relies-on EXT-02`).
 - An external identifier is never reported as missing.

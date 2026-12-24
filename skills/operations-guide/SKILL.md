@@ -2,7 +2,7 @@
 name: operations-guide
 description: Drafts, corrects and checks the procedures of the operations guide (OperationsGuide, runbook) - one procedure per situation, with its trigger (an alert of the monitoring catalog, a symptom or a periodic task), prerequisites, steps, escalation, verification, rollback and a real example. Use when an alert has no procedure or its procedure fell short, when a routine operations task (start, stop, backup, certificate renewal, cleanup) is not written down, when an incident analysis leaves the action of writing or fixing a procedure, or when the runbooks must be validated.
 metadata:
-  version: "1.0"
+  version: "1.1"
   derived-from: artifacts/OperationsGuide.md
 ---
 
@@ -37,8 +37,9 @@ When an incident shows that a procedure was missing or fell short, the incident 
 | Title (`title`) | Someone looking for what to do in a situation finds the procedure by its title. | Yes |
 | Trigger (`trigger` and section) | Names the alert by its id in the MonitoringCatalog, the observable symptom or the periodicity of the task. | Yes |
 | Prerequisites | Whoever runs it has every access, permission and tool before the first step. | Yes |
+| Risk and authorization | Whoever authorizes knows what is lost, what is interrupted and for how long, and whoever runs it knows from whom to get the authorization and before which step. | When it interrupts the service, loses data or needs authorization |
 | Procedure | Each step is an action with its command or screen and its expected result; someone who does not know the system runs it without asking. | Yes |
-| Escalation decision | Each combination of conditions has whom to escalate to. | When escalation depends on conditions |
+| Escalation decision | Each combination of conditions has whom to escalate to, with their channel and their hours. | When escalation depends on conditions |
 | Escalation process | Each actor knows what they receive, what they do and to whom they hand over. | When several actors take part |
 | Verification | States what to observe and what value confirms the situation is solved. | Yes |
 | Rollback | Returns the system to its state before the procedure. | When the procedure changes the system |

@@ -1,4 +1,4 @@
-<!-- source: artifacts/OperationsGuide.md | source-hash: sha256:354e0ca890d822082ab0499b62db039a8bf0ebeaa1af4008a5ee99de9dc19d29 -->
+<!-- source: artifacts/OperationsGuide.md | source-hash: sha256:219fca5d199588d71e29638435c6bf9758a24e17530350123537d32870cba3e9 -->
 # GuíaOperación
 
 ## Ficha
@@ -30,14 +30,15 @@ La GuíaOperación, conocida como *runbook*, reúne los procedimientos para oper
 |---|---|---|---|---|---|
 | **Título** | La acción que resuelve el procedimiento, expresada como pregunta o como descripción breve. | Instructivo | Apelativa | TítuloTexto | Obligatorio |
 | **Disparador** | La situación que lleva a usar el procedimiento: la alerta del CatálogoMonitoreo, el síntoma o la tarea periódica. | Descriptiva | Informativa | Texto con referencia al CatálogoMonitoreo | Obligatorio |
-| **Requisitos previos** | Accesos, permisos y herramientas necesarios. | Descriptiva | Informativa | Lista | Obligatorio |
+| **Requisitos previos** | Accesos, permisos y herramientas necesarios, con su versión, y el estado en que debe estar el entorno, como el espacio libre. | Descriptiva | Informativa | Lista | Obligatorio |
+| **Riesgo y autorización** | Qué interrumpe o pierde el procedimiento, cuánto tarda y quién lo autoriza. | Descriptiva | Informativa | Texto o tabla | Condicional: el procedimiento interrumpe el servicio, pierde datos o necesita autorización |
 | **Procedimiento** | Los pasos para resolver la situación. | Instructivo | Apelativa | Texto paso a paso; diagrama de actividades o BPMN con condiciones, ciclos o varios actores | Obligatorio |
-| **Decisión de escalamiento** | A quién se escala según las condiciones de la situación. | Descriptiva | Declarativa | Tabla de decisión DMN; texto con pocas condiciones | Condicional: el escalamiento depende de condiciones |
+| **Decisión de escalamiento** | A quién se escala según las condiciones de la situación, y cómo ubicarlo. | Descriptiva | Declarativa | Tabla de decisión DMN; texto con pocas condiciones | Condicional: el escalamiento depende de condiciones |
 | **Proceso de escalamiento** | Cómo circula la situación entre los actores que intervienen. | Narrativa | Informativa | BPMN | Condicional: intervienen varios actores |
 | **Verificación** | Cómo comprobar que el procedimiento resolvió la situación. | Instructivo | Apelativa | Texto paso a paso; script ejecutable | Obligatorio |
 | **Reversión** | Los pasos para deshacer el procedimiento. | Instructivo | Apelativa | Texto paso a paso; script ejecutable | Condicional: el procedimiento modifica el sistema |
 | **Ejemplo** | Un caso real de aplicación del procedimiento, con sus valores concretos. | La del procedimiento | Informativa | Texto con los comandos y sus resultados | Condicional: trabajan agentes |
-| **Artefactos relacionados** | Referencias a la GuíaConfiguración, el CatálogoMonitoreo y el RegistroIncidentes. | Descriptiva | Informativa | Lista de enlaces | Opcional |
+| **Artefactos relacionados** | Referencias a la GuíaConfiguración, el CatálogoMonitoreo, el RegistroIncidentes y los procedimientos que se usan en lugar de este o después. | Descriptiva | Informativa | Lista de enlaces | Opcional |
 
 ## Fuentes y criterios de aceptación
 
@@ -46,8 +47,9 @@ La GuíaOperación, conocida como *runbook*, reúne los procedimientos para oper
 | **Título** | Bloque Disparador | Quien busca qué hacer ante una situación encuentra el procedimiento por su título. |
 | **Disparador** | CatálogoMonitoreo | Nombra la alerta por su identificador en el CatálogoMonitoreo, el síntoma observable o la periodicidad de la tarea. |
 | **Requisitos previos** | Despliegue (modelo); GuíaConfiguración | Quien ejecuta tiene todos los accesos, permisos y herramientas antes del primer paso. |
+| **Riesgo y autorización** | ObjetivosServicio; ejecuciones reales del procedimiento; conversación con la organización | Quien autoriza sabe qué se pierde, qué se interrumpe y por cuánto tiempo, y quien ejecuta sabe a quién pedir la autorización y antes de qué paso. |
 | **Procedimiento** | Despliegue (modelo); GuíaConfiguración; conversación con Construcción y Despliegue | Cada paso es una acción con su comando o su pantalla y su resultado esperado; quien no conoce el sistema lo ejecuta sin preguntar. |
-| **Decisión de escalamiento** | RequisitoNoFuncional; conversación con la organización | Cada combinación de condiciones tiene a quién escalar. |
+| **Decisión de escalamiento** | RequisitoNoFuncional; conversación con la organización | Cada combinación de condiciones tiene a quién escalar, con su canal y su horario. |
 | **Proceso de escalamiento** | Conversación con la organización | Cada actor sabe qué recibe, qué hace y a quién entrega. |
 | **Verificación** | CatálogoMonitoreo; RequisitoNoFuncional | Dice qué observar y qué valor confirma que la situación se resolvió. |
 | **Reversión** | Bloque Procedimiento | Devuelve el sistema al estado anterior al procedimiento. |

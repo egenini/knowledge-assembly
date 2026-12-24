@@ -2,7 +2,7 @@
 name: data-model
 description: Drafts, generates and checks the data model (DataModel) - what the system persists: tables or collections, fields with type, constraints, meaning and sensitivity, keys, relations with cardinality and retention of personal data - against the database schema or migrations when they exist. Use when the system persists new information or changes what it stores, when sensitive or personal data must be marked, when retention must be defined, or when the data model must be checked against the schema.
 metadata:
-  version: "1.0"
+  version: "1.1"
   derived-from: artifacts/DataModel.md
 ---
 
@@ -33,6 +33,8 @@ Whoever drafts acts in the Design role; the design-role skill says when Design s
 | Diagram | `mermaid` `erDiagram`, or the tool's diagram | Each table has its key, and each relation its cardinality. | Yes |
 | Fields | `## Campos` / `## Fields`, one subsection per table | Each field has a type and constraints, and each sensitive datum is marked. | Yes |
 | Retention | `## Retención` / `## Retention` | Each personal datum has its period and deletion method. | When there is personal data or retention periods |
+| Access | `## Acceso` / `## Access` | Each role has only the access it needs, and each table with sensitive data says who reads it. | When the store separates access by role or holds sensitive data |
+| Initial data | `## Datos iniciales` / `## Initial data` | Whoever installs the system knows which data to load, apart from the sample data. | When the system starts from loaded data |
 | Relations | `related` | Each relation uses the id of an artifact that exists. | Yes |
 
 Write the headings in the language of the project. A complete example is in `references/example.md`.
@@ -42,6 +44,7 @@ Write the headings in the language of the project. A complete example is in `ref
 | Situation | What to do |
 |---|---|
 | The schema and the model disagree | The schema rules for what exists; report the difference to Design and Construction. |
+| The model is read from a SQL schema | Fields come from the columns, constraints and comments; Access, from `GRANT` and `REVOKE`; Initial data, from the `INSERT` of the system's values. The engine and what must exist before running it go to the RuntimeEnvironmentGuide, a rule of states in a trigger to the StateModel, and sample data to the TestExecutionGuide. |
 | A required source does not exist | Model with what exists and report the missing source; do not invent it. |
 | The project has no `models/` folder and no modeling tool | Create the folder with the first model. |
 

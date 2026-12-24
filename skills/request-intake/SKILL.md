@@ -2,7 +2,7 @@
 name: request-intake
 description: Registers the requests that start work on a system - what someone asks for, with the files that came with it (mails, documents, spreadsheets, recordings, mockups, regulations) - as a Request REQ-NNN whose id a script assigns, keeps the originals unedited with their hash, writes next to each original that is not plain text a transcription with its fidelity (exact, interpreted or unread) so any agent can read it, and reports what arrived and was not processed yet. Use when someone brings a request or a new need with files or paths, when files appear in requests/inbox/, when a session starts and there may be pending requests, when an original must be transcribed, or when requirements must cite where a need came from.
 metadata:
-  version: "0.2"
+  version: "0.3"
   derived-from: artifacts/Request.md
 ---
 
@@ -58,7 +58,7 @@ The trigger is in the files, not in a tool: what is in `requests/inbox/` and eve
 
 ## Steps
 
-1. **Register.** Run `new`. Fill `requester` and, in the Request block, what is asked, who asks and what for, in the words of whoever asks.
+1. **Register.** Run `new`. Fill `requester` and, in the Request block, what is asked, who asks and what for, in the words of whoever asks, and the date by which it is needed with its reason, when there is one.
 2. **Start the analysis.** Set `status` to `in-analysis` and add a Log entry.
 3. **Transcribe.** For each original that is not plain text, write its transcription (see Transcriptions). Plain text (Markdown, text, CSV, JSON, YAML, XML, HTML) is read as it is.
 4. **Classify.** For each original, decide what it is:

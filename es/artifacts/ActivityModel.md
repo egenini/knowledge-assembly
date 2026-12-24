@@ -1,4 +1,4 @@
-<!-- source: artifacts/ActivityModel.md | source-hash: sha256:48c7ab553e0370b3d740bd606780aae9177729d73b688e6cf10652a151df1a31 -->
+<!-- source: artifacts/ActivityModel.md | source-hash: sha256:3c2857a838d843ad820bed967914f74a1aec6717f75cdb5a9a8a0f4338cb9b6c -->
 # Actividades
 
 ## Ficha
@@ -29,27 +29,29 @@ El modelo de Actividades describe un proceso del negocio o un caso de uso: los p
 | Bloque | Contenido | Configuración | Función | Técnica | Obligatoriedad |
 |---|---|---|---|---|---|
 | **Identificación** | Identificador ACT-NN, título y alcance del modelo. | Descriptiva | Informativa | Enunciado | Obligatorio |
-| **Diagrama** | Los pasos, los carriles de cada actor, las decisiones, las bifurcaciones y los eventos de inicio y fin. | Narrativa | Informativa | Diagrama de actividades o BPMN | Obligatorio |
+| **Diagrama** | Los pasos, los carriles de cada actor, las decisiones, las bifurcaciones, los eventos de inicio, intermedios y de fin con sus plazos, los caminos de error y los mensajes que se intercambian con participantes externos. | Narrativa | Informativa | Diagrama de actividades o BPMN | Obligatorio |
 | **Pasos** | Cada paso con su actor, su entrada, su resultado y el requisito que lo pide. | Descriptiva | Informativa | Tabla | Obligatorio |
 | **Decisiones** | Cada decisión del diagrama, con la LógicaDecisión que la resuelve. | Descriptiva | Informativa | Lista de referencias | Condicional: el proceso tiene decisiones |
 | **Relaciones** | Los artefactos de los que sale el modelo y los que lo usan, por identificador. | Descriptiva | Informativa | Lista de referencias | Obligatorio |
 
 ## Correspondencia con formatos
 
-| Bloque | Markdown con encabezado YAML | Herramienta de modelado |
-|---|---|---|
-| **Identificación** | Campos `id`, `title` y `scope` | Nombre y identificador del diagrama o del paquete |
-| **Diagrama** | Bloque `mermaid` con `flowchart` | Diagrama de actividades de UML o proceso BPMN |
-| **Pasos** | Sección `## Pasos` | Propiedades de cada actividad o tarea |
-| **Decisiones** | Sección `## Decisiones` | Compuertas, con referencia a la decisión DMN |
-| **Relaciones** | Campo `related` | Relaciones de trazabilidad del modelo |
+| Bloque | Markdown con encabezado YAML | Herramienta de modelado | Archivo BPMN |
+|---|---|---|---|
+| **Identificación** | Campos `id`, `title` y `scope` | Nombre y identificador del diagrama o del paquete | `id`, `name` y `documentation` del `process`; el identificador, en el CatálogoArtefactos |
+| **Diagrama** | Bloque `mermaid` con `flowchart` | Diagrama de actividades de UML o proceso BPMN | `participant`, `lane`, tareas, compuertas, eventos (`timerEventDefinition`, `errorEventDefinition`), `sequenceFlow` y `messageFlow` |
+| **Pasos** | Sección `## Pasos` | Propiedades de cada actividad o tarea | Cada tarea con su `lane`, su clase (la hace una persona, un servicio o una regla), sus asociaciones de datos y su `documentation` |
+| **Decisiones** | Sección `## Decisiones` | Compuertas, con referencia a la decisión DMN | Compuertas exclusivas e inclusivas, y `businessRuleTask`, con la LógicaDecisión a la que remiten |
+| **Relaciones** | Campo `related` | Relaciones de trazabilidad del modelo | `documentation` del `process` |
+
+Una regla escrita dentro de un archivo BPMN (una `conditionExpression`, una `documentation` o una anotación) corresponde a una LógicaDecisión: se lleva ahí, y la compuerta remite a ella. El dibujo (`BPMNDiagram`) es propio del formato.
 
 ## Fuentes y criterios de aceptación
 
 | Bloque | Fuentes | Criterio de aceptación |
 |---|---|---|
 | **Identificación** | Bloque Diagrama | El título y el alcance dicen qué parte del sistema modela. |
-| **Diagrama** | RequisitoFuncional; conversación con quien tiene la necesidad | El proceso tiene un inicio y al menos un fin, cada camino llega a un fin y cada actor tiene su carril. |
+| **Diagrama** | RequisitoFuncional; conversación con quien tiene la necesidad | El proceso tiene un inicio y al menos un fin, cada camino llega a un fin, cada actor tiene su carril, y cada espera tiene su plazo o dice que no lo tiene. |
 | **Pasos** | RequisitoFuncional | Cada paso tiene un actor y un resultado, y responde a un requisito. |
 | **Decisiones** | LógicaDecisión | Cada decisión que depende de condiciones remite a una LógicaDecisión. |
 | **Relaciones** | Artefactos existentes | Cada relación usa el identificador de un artefacto que existe. |

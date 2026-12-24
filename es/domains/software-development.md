@@ -1,4 +1,4 @@
-<!-- source: domains/software-development.md | source-hash: sha256:ee1a72375456677a106dd50280ace8f24575ef9f117f8d8d49cba485bc0bcf26 -->
+<!-- source: domains/software-development.md | source-hash: sha256:7f3e3f1ceaea2445d94ef6550940bbf033a687de26b73b42afa3e3c3fcb1b101 -->
 # Artefactos del desarrollo de software
 
 Este documento aplica [Knowledge Assembly](../knowledge-assembly.md) al desarrollo de software. Define los roles del ciclo de desarrollo, los artefactos concretos que proveen y requieren, sus atributos y las técnicas propias del dominio. Los conceptos de receptor, propósito, configuración textual, función textual, bloque, técnica, rol y atributos son los del marco.
@@ -105,7 +105,7 @@ La configuración de la skill artifact-index para este dominio es [`software-dev
 
 ### Bloques de cada artefacto
 
-En el desarrollo de software, muchos artefactos tienen soportes con formato propio: especificaciones OpenAPI, AsyncAPI y Protocol Buffers, colecciones de herramientas de prueba de interfaces como Postman o Bruno, descripciones de herramientas de servidores MCP, tarjetas de agentes A2A y skills de agentes. Otros se generan a partir de una fuente, como los esqueletos de componentes y las pruebas que se generan desde una especificación de interfaz. Para estos artefactos, la ficha establece la correspondencia entre sus bloques lógicos y los elementos de cada formato, como lo indica el marco en su sección 6.
+En el desarrollo de software, muchos artefactos tienen soportes con formato propio: especificaciones OpenAPI, AsyncAPI, Protocol Buffers y WSDL, colecciones de herramientas de prueba de interfaces como Postman o Bruno, descripciones de herramientas de servidores MCP, tarjetas de agentes A2A y skills de agentes. Otros se generan a partir de una fuente, como los esqueletos de componentes y las pruebas que se generan desde una especificación de interfaz. Para estos artefactos, la ficha establece la correspondencia entre sus bloques lógicos y los elementos de cada formato, como lo indica el marco en su sección 6.
 
 Cada artefacto tiene un archivo propio, en la carpeta `artefactos/`, que describe sus bloques: qué contiene cada uno, su configuración, su función, su técnica y su obligatoriedad. La estructura de esos archivos está en [`artifacts/_template.md`](../artifacts/_template.md).
 
@@ -124,7 +124,7 @@ Cada artefacto tiene un archivo propio, en la carpeta `artefactos/`, que describ
 | **Estado** | Condicional: entidades con estados relevantes | Sistema | Acumulativo. | Diagrama de estados |
 | **Datos** | Condicional: el sistema persiste información | Sistema | Acumulativo. | Diagrama de clases o entidad-relación; esquema de base de datos |
 | **UI** | Condicional: el sistema tiene interfaz de usuario | Sistema | Acumulativo. | Prototipo o maqueta |
-| **API** | Condicional: el sistema expone una interfaz a otros sistemas | Sistema | Acumulativo. Cada versión queda en el RegistroCambios. | Especificación legible por máquina: OpenAPI, AsyncAPI, Protocol Buffers |
+| **API** | Condicional: el sistema expone una interfaz a otros sistemas | Sistema | Acumulativo. Cada versión queda en el RegistroCambios. | Especificación legible por máquina: OpenAPI, AsyncAPI, Protocol Buffers, WSDL |
 | **RecursoCompartido** | Condicional: el sistema comparte con otros sistemas un recurso sin contrato de interfaz | Sistema | Acumulativo. Cada cambio que rompe a los consumidores queda en el RegistroCambios. | Markdown con encabezado YAML, un archivo por RecursoCompartido en la carpeta `shared-resources/` |
 | **Secuencia** | Condicional: interacciones entre varios participantes | Unidad de trabajo | Se integra a la GuíaReferencia al entregarse. | Diagrama de secuencia |
 | **Clase** | Opcional | Sistema | Acumulativo. | Diagrama de clases |
@@ -190,7 +190,7 @@ Además de las técnicas del marco, el desarrollo de software usa estas técnica
 | Técnica | Configuración | Descripción |
 |---|---|---|
 | **Estructura ADR** | Argumentativa | Organiza una decisión en contexto, decisión, estado y consecuencias, según Michael Nygard, *Documenting Architecture Decisions* (2011). |
-| **Especificación OpenAPI, AsyncAPI o Protocol Buffers** | Descriptiva | Especificación legible por máquina de una interfaz entre sistemas: operaciones, mensajes y esquemas de datos. |
+| **Especificación OpenAPI, AsyncAPI, Protocol Buffers o WSDL** | Descriptiva | Especificación legible por máquina de una interfaz entre sistemas: operaciones, mensajes y esquemas de datos. |
 | **STRIDE** | Descriptiva | Clasificación de amenazas en suplantación, manipulación, repudio, divulgación de información, denegación de servicio y elevación de privilegios (Kohnfelder y Garg, Microsoft, 1999). |
 | **Diagrama de clases, de estados y de despliegue** | Descriptiva | Diagramas de [UML](https://www.omg.org/spec/UML/) (OMG) para la estructura, los estados y la distribución física del sistema. |
 | **Entradas según *Keep a Changelog*** | Narrativa | Convención para el RegistroCambios: una entrada por versión, con los cambios agrupados por tipo. |
@@ -206,6 +206,7 @@ El atributo de vigencia del marco (sección 6) se expresa en este dominio con el
 | OpenAPI | El campo `deprecated` en operaciones, parámetros y esquemas |
 | AsyncAPI y JSON Schema | La anotación `deprecated` de JSON Schema en los esquemas |
 | Protocol Buffers | La opción `deprecated` |
+| WSDL | Líneas en el elemento `documentation`, como indica la ficha API: el formato no tiene un mecanismo propio |
 | GraphQL | La directiva `@deprecated(reason:)` |
 | Interfaces HTTP en ejecución | Las cabeceras `Deprecation` (RFC 9745), con la fecha desde la que es obsoleto, y `Sunset` (RFC 8594), con la fecha de retiro |
 | A2A y MCP | El CatálogoArtefactos |
@@ -252,6 +253,7 @@ La prueba del receptor del marco (sección 6) aplica en este dominio a la Decisi
 - OpenAPI Initiative, *OpenAPI Specification*: <https://spec.openapis.org/oas/latest.html>
 - *AsyncAPI Specification*: <https://www.asyncapi.com/docs/reference/specification/latest>
 - Google, *Protocol Buffers*: <https://protobuf.dev/>
+- W3C, *Web Services Description Language (WSDL) 1.1*: <https://www.w3.org/TR/2001/NOTE-wsdl-20010315>
 - *Agent Skills Specification*: <https://agentskills.io/specification>
 - OMG, *Decision Model and Notation (DMN)*: <https://www.omg.org/spec/DMN/>
 - OMG, *Unified Modeling Language (UML)*: <https://www.omg.org/spec/UML/>

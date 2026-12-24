@@ -1,4 +1,4 @@
-<!-- source: glossary.md | source-hash: sha256:a2a49db7441eadd095443d53203346a2ed59ea4caef06cb2cf986076fd08613d -->
+<!-- source: glossary.md | source-hash: sha256:efa8ee716f38e6d4c10158450890094d1e3637e754c29ad49ee1fe609ddbdf4b -->
 # Diccionario
 
 Los términos de Knowledge Assembly, con su nombre en inglés. Es el Diccionario (Glossary) propio del marco: cada traducción, ficha, rol y skill usa estos términos. Los nombres en castellano surgen de la decisión de traducción registrada en la cuestión C-009 del marco.
@@ -9,7 +9,7 @@ Los términos de Knowledge Assembly, con su nombre en inglés. Es el Diccionario
 | Alcance | Scope | Lo que cubre un artefacto: una unidad de trabajo, el sistema o un evento. |  | Knowledge Assembly, sección 6 |  |
 | Análisis | Analysis | Rol responsable de la necesidad que el sistema debe resolver y de sus reglas. |  | Tabla del dominio, sección 1 |  |
 | AnálisisIncidente | Incident analysis | Explicación sin culpables de por qué ocurrió un incidente y qué se cambia para evitarlo. | Postmortem (como nombre del artefacto) | Tabla del dominio | RegistroIncidentes |
-| API | API | Especificación de una interfaz que el sistema expone a otros sistemas, como OpenAPI, AsyncAPI o Protocol Buffers. | Contrato (solo) | Tabla del dominio | RecursoCompartido, RegistroConsumidores |
+| API | API | Especificación de una interfaz que el sistema expone a otros sistemas, como OpenAPI, AsyncAPI, Protocol Buffers o WSDL. | Contrato (solo) | Tabla del dominio | RecursoCompartido, RegistroConsumidores |
 | Arquitectura | Architecture | Rol responsable de la estructura del sistema, sus límites y su relación con otros sistemas. |  | Tabla del dominio, sección 1 |  |
 | Artefacto | Artifact | Artefacto de comunicación: unidad que lleva conocimiento de quien lo produce a un receptor, una persona o un agente, para una necesidad, en el soporte que sea. |  | Knowledge Assembly, sección 1 | Ficha, Receptor, Necesidad, Soporte |
 | Autoridad | Authority | Potestad de una persona en un rol para aceptar, reemplazar o descartar el contenido declarativo de un artefacto; un agente propone y nunca acepta. | Aprobación (sola) | Knowledge Assembly, sección 5 | Rol, Cuestión |

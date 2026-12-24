@@ -32,7 +32,7 @@ The IntakeReport records an intake of existing artifacts that were not made acco
 | **Artifacts** | Each artifact with its original source (location and version or date), its type or its types by part, the summary of its evaluation, the decision, its reason and the identifier it receives. An artifact that the person decides to treat as external carries the decision External source and its identifier EXT-NN. | Descriptive | Informative | Table | Mandatory |
 | **Evaluation** | For each artifact, the status of each block of its sheet (solved, solved in another format, missing, not current) with its evidence. | Descriptive | Informative | Table per artifact | Mandatory |
 | **Confirmations** | The declarative content approved outside the framework: what it is, where and when it had been approved, who confirmed it and when. | Descriptive | Informative | Table | Conditional: there is declarative content approved outside the framework |
-| **Signals** | What fits no sheet, reported to Framework Management. | Descriptive | Informative | List | Conditional: something fits no sheet |
+| **Signals** | What fits no sheet, and each part that someone needs in order to act and fits no block of any sheet, reported to Framework Management. | Descriptive | Informative | List | Conditional: there is an artifact without a sheet or a needed part without a block |
 | **Log** | Dated entries: start, decisions, confirmations and close. | Narrative | Informative | Dated entries | Mandatory |
 
 ## Sources and acceptance criteria

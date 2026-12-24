@@ -3,7 +3,7 @@ name: consumer-registry
 description: Keeps the consumer registry (ConsumerRegistry), which records which component consumes which interface of another system (an API, a SharedResource or a package) and which operations or resources it uses, and answers who consumes an interface for an impact analysis. Use when an integration between systems comes up in the work, when an interface or a shared resource is about to change and its consumers are needed, when registering, changing or removing a consumer, or when validating the registry.
 compatibility: Requires Python 3.8 or later (standard library only).
 metadata:
-  version: "1.3"
+  version: "1.4"
   derived-from: artifacts/ConsumerRegistry.md
 ---
 
@@ -28,7 +28,7 @@ Whoever uses the skill acts in the Architecture role; when Architecture steps in
 
 1. Identify the consumer component and the producer component. Look for their files in `components/`; a component without a file gets one, with the next free CMP-NN and `requires: []`.
 2. Identify the interface by its stable identifier in the producer: `API-NN` (declared in the specification as `x-artifact-id`), `RC-NN` (a SharedResource in `shared-resources/`) or a package with its version.
-3. List what the consumer uses: `operationId` values of an OpenAPI, operations of an AsyncAPI, `rpc` names of a gRPC service, or resource names of a SharedResource.
+3. List what the consumer uses: `operationId` values of an OpenAPI, operations of an AsyncAPI, `rpc` names of a gRPC service, operations of the `portType` of a WSDL, or resource names of a SharedResource.
 4. Add the entry to the `requires` list of the consumer, with `origin: registered` and today's date.
 5. Run `check` and fix every error.
 6. Propose the change to the person, with the output of `check`.
@@ -41,6 +41,7 @@ Whoever uses the skill acts in the Architecture role; when Architecture steps in
 |---|---|
 | OpenAPI, AsyncAPI 3 | `deprecated: true` in the operation, with `x-deprecated-since`, `x-retirement-date` and `x-replaced-by` (`none`: no replacement) |
 | Protocol Buffers | `option deprecated = true;` in the rpc, with `// x-deprecated-since:`, `// x-retirement-date:` and `// x-replaced-by:` comments above it or inside it |
+| WSDL 1.1 | The lines `deprecated: true`, `x-deprecated-since:`, `x-retirement-date:` and `x-replaced-by:` in the `documentation` of the operation of the `portType` |
 | SharedResource | `deprecated: true`, `deprecated-since`, `retirement-date` and `replaced-by` in the entry of the resource |
 
 For each warning, tell the consumer's owner what it uses, until when and what replaces it, and review with Architecture what else relates to it (Knowledge Assembly, section 6, Review of what is related).

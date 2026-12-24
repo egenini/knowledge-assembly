@@ -6,7 +6,7 @@ The terms of Knowledge Assembly, with their Spanish name in the working version 
 |---|---|---|---|---|---|
 | Activity model | Actividades | Model of a business process or use case: its steps, the actor of each one, the decisions that change the path and their results, as a UML activity diagram or BPMN. | Flow diagram | Domain table | Decision logic |
 | Analysis | Análisis | Role that owns the need the system must meet and its rules. |  | Domain table, section 1 |  |
-| API | API | Specification of an interface the system exposes to other systems, as OpenAPI, AsyncAPI or Protocol Buffers. | Contract (alone) | Domain table | Shared resource, Consumer registry |
+| API | API | Specification of an interface the system exposes to other systems, as OpenAPI, AsyncAPI, Protocol Buffers or WSDL. | Contract (alone) | Domain table | Shared resource, Consumer registry |
 | Architecture | Arquitectura | Role that owns the structure of the system, its boundaries and its relation to other systems. |  | Domain table, section 1 |  |
 | Architecture decision | DecisiónArquitectura | Record of a decision that affects the structure of the system, its boundaries or its relation to other systems, with context, options, decision and consequences (ADR, Nygard). | ADR (as the artifact name) | Domain table | Role, Authority |
 | Artifact | Artefacto | Communication artifact: unit that carries knowledge from whoever produces it to a recipient, a person or an agent, for a need, in whatever medium. |  | Framework, section 1 | Sheet, Recipient, Need, Medium |

@@ -1,4 +1,4 @@
-<!-- source: artifacts/SharedResource.md | source-hash: sha256:de92d4e163ff7778f4a2866820756c47ff2beb804f5cd9286c7ce2fcdb4e2f47 -->
+<!-- source: artifacts/SharedResource.md | source-hash: sha256:c8e69d5b2a9b93361584be91b7c3389989a19301739612fc70e09f45b84fc77c -->
 # RecursoCompartido
 
 ## Ficha
@@ -71,7 +71,7 @@ El encabezado YAML lleva los datos que se cruzan con el registro de consumidores
 - **Un archivo por RecursoCompartido.** Cada uno vive en su propio archivo dentro de `shared-resources/`, con el nombre `RC-NN-propósito.md`: el identificador y el propósito en minúsculas, separado por guiones. El identificador es único en el proyecto.
 - **El productor redacta; Arquitectura registra a los consumidores.** El artefacto lo mantiene el productor. Cuando surge una integración, Arquitectura registra al consumidor en el RegistroConsumidores, con el identificador del RecursoCompartido y los recursos que usa.
 - **Referenciar el esquema que ya existe.** Cuando el modelo de Datos u otro artefacto define la estructura, el bloque Esquema o formato lo referencia por identificador.
-- **Los recursos con contrato usan su artefacto.** Lo que se intercambia por una interfaz especificada en OpenAPI, AsyncAPI o Protocol Buffers se describe en la API.
+- **Los recursos con contrato usan su artefacto.** Lo que se intercambia por una interfaz especificada en OpenAPI, AsyncAPI, Protocol Buffers o WSDL se describe en la API.
 - **Un recurso se retira pasando por la obsolescencia.** Un recurso o un campo que se va a dar de baja se marca antes como obsoleto en su entrada, con desde cuándo, su fecha de retiro, su reemplazo o la declaración de que no lo tiene, y una nota para el consumidor (Knowledge Assembly, sección 6): en la lista `resources`, los campos `deprecated: true`, `deprecated-since`, `retirement-date` y `replaced-by` (`none` cuando no lo tiene); se quita cuando se cumple su fecha de retiro, y antes se revisan sus consumidores (RegistroConsumidores). Una versión que convive con la anterior es otro RecursoCompartido, con identificador propio y `evolves-from` hacia el original.
 
 ## Ejemplo

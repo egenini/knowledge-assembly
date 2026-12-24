@@ -104,7 +104,7 @@ The configuration of the artifact-index skill for this domain is [`software-deve
 
 ### Blocks of each artifact
 
-In software development, many artifacts have media with their own format: OpenAPI, AsyncAPI and Protocol Buffers specifications, collections of interface testing tools such as Postman or Bruno, tool descriptions of MCP servers, A2A agent cards and agent skills. Others are generated from a source, such as the component skeletons and the tests generated from an interface specification. For these artifacts, the sheet sets the correspondence between their logical blocks and the elements of each format, as the framework states in its section 6.
+In software development, many artifacts have media with their own format: OpenAPI, AsyncAPI, Protocol Buffers and WSDL specifications, collections of interface testing tools such as Postman or Bruno, tool descriptions of MCP servers, A2A agent cards and agent skills. Others are generated from a source, such as the component skeletons and the tests generated from an interface specification. For these artifacts, the sheet sets the correspondence between their logical blocks and the elements of each format, as the framework states in its section 6.
 
 Each artifact has its own file, in the `artifacts/` folder, that describes its blocks: what each one contains, its text type, its text function, its technique and its obligation. The structure of those files is in [`artifacts/_template.md`](../artifacts/_template.md).
 
@@ -123,7 +123,7 @@ Each artifact has its own file, in the `artifacts/` folder, that describes its b
 | **StateModel** | Conditional: entities with relevant states | System | Accumulative. | State diagram |
 | **DataModel** | Conditional: the system persists information | System | Accumulative. | Class or entity-relationship diagram; database schema |
 | **UIModel** | Conditional: the system has a user interface | System | Accumulative. | Prototype or mockup |
-| **API** | Conditional: the system exposes an interface to other systems | System | Accumulative. Each version is recorded in the Changelog. | Machine-readable specification: OpenAPI, AsyncAPI, Protocol Buffers |
+| **API** | Conditional: the system exposes an interface to other systems | System | Accumulative. Each version is recorded in the Changelog. | Machine-readable specification: OpenAPI, AsyncAPI, Protocol Buffers, WSDL |
 | **SharedResource** | Conditional: the system shares a resource with other systems without an interface contract | System | Accumulative. Each change that breaks the consumers is recorded in the Changelog. | Markdown with a YAML header, one file per SharedResource in the `shared-resources/` folder |
 | **SequenceModel** | Conditional: interactions between several participants | Work unit | Integrated into the Reference when delivered. | Sequence diagram |
 | **ClassModel** | Optional | System | Accumulative. | Class diagram |
@@ -189,7 +189,7 @@ Besides the techniques of the framework, software development uses these techniq
 | Technique | Text type | Description |
 |---|---|---|
 | **ADR structure** | Argumentative | Organizes a decision into context, decision, status and consequences, according to Michael Nygard, *Documenting Architecture Decisions* (2011). |
-| **OpenAPI, AsyncAPI or Protocol Buffers specification** | Descriptive | Machine-readable specification of an interface between systems: operations, messages and data schemas. |
+| **OpenAPI, AsyncAPI, Protocol Buffers or WSDL specification** | Descriptive | Machine-readable specification of an interface between systems: operations, messages and data schemas. |
 | **STRIDE** | Descriptive | Classification of threats into spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege (Kohnfelder and Garg, Microsoft, 1999). |
 | **Class, state and deployment diagram** | Descriptive | [UML](https://www.omg.org/spec/UML/) (OMG) diagrams for the structure, the states and the physical distribution of the system. |
 | **Entries according to *Keep a Changelog*** | Narrative | Convention for the Changelog: one entry per version, with the changes grouped by type. |
@@ -205,6 +205,7 @@ The currency attribute of the framework (section 6) is expressed in this domain 
 | OpenAPI | The `deprecated` field in operations, parameters and schemas |
 | AsyncAPI and JSON Schema | The JSON Schema `deprecated` annotation in the schemas |
 | Protocol Buffers | The `deprecated` option |
+| WSDL | Lines in the `documentation` element, as the API sheet states: the format has no mechanism of its own |
 | GraphQL | The `@deprecated(reason:)` directive |
 | HTTP interfaces at runtime | The `Deprecation` header (RFC 9745), with the date from which it is obsolete, and the `Sunset` header (RFC 8594), with the retirement date |
 | A2A and MCP | The ArtifactCatalog |
@@ -251,6 +252,7 @@ The recipient check of the framework (section 6) applies in this domain to the A
 - OpenAPI Initiative, *OpenAPI Specification*: <https://spec.openapis.org/oas/latest.html>
 - *AsyncAPI Specification*: <https://www.asyncapi.com/docs/reference/specification/latest>
 - Google, *Protocol Buffers*: <https://protobuf.dev/>
+- W3C, *Web Services Description Language (WSDL) 1.1*: <https://www.w3.org/TR/2001/NOTE-wsdl-20010315>
 - *Agent Skills Specification*: <https://agentskills.io/specification>
 - OMG, *Decision Model and Notation (DMN)*: <https://www.omg.org/spec/DMN/>
 - OMG, *Unified Modeling Language (UML)*: <https://www.omg.org/spec/UML/>

@@ -316,7 +316,8 @@
         "**/openapi*.json",
         "**/asyncapi*.yaml",
         "**/asyncapi*.yml",
-        "**/*.proto"
+        "**/*.proto",
+        "**/*.wsdl"
       ],
       "id-in": "x-artifact-id"
     },

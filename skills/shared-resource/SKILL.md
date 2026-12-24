@@ -52,7 +52,7 @@ Write the headings in the language of the project. A complete example is in `ref
 
 | Situation | What to do |
 |---|---|
-| The resource is exchanged through a specified interface (OpenAPI, AsyncAPI, Protocol Buffers) | It is not a SharedResource: use the api-specification skill. |
+| The resource is exchanged through a specified interface (OpenAPI, AsyncAPI, Protocol Buffers, WSDL) | It is not a SharedResource: use the api-specification skill. |
 | The consumer copied an element and the producer never declared it | Draft the SharedResource from what the consumer copied and confirm it with the producer's Design role. |
 | A required source does not exist | Write the block with what exists and report the missing source; do not invent it. |
 | The project has no `shared-resources/` folder | Create it with the first SharedResource. |

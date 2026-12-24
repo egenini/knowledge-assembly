@@ -30,7 +30,7 @@ A script assigns the identifier, so nobody numbers by hand, and keeps the hash o
 | Block | Content | Text type | Text function | Technique | Obligation |
 |---|---|---|---|---|---|
 | **Identification** | Identifier REQ-NNN, title, status, date received, who asks and role. | Descriptive | Informative | Header | Mandatory |
-| **Request** | What is asked, who asks and what for, in the words of whoever asks; when it changes an earlier request, which one. | Descriptive | Informative | Paragraph | Mandatory |
+| **Request** | What is asked, who asks and what for, in the words of whoever asks; the date by which it is needed and its reason, when there is one; when it changes an earlier request, which one. | Descriptive | Informative | Paragraph | Mandatory |
 | **Originals** | Each file received with its path, its hash and where it came from; an original registered by reference, with its location and its hash when it can be read; the files extracted from an archive, each with its row. | Descriptive | Informative | Table | Conditional: files came with the request |
 | **Transcriptions** | Next to each original that is not plain text, its text with the hash of the original, the method, the fidelity (exact, interpreted or unread) and who reviewed it. | Descriptive | Informative | One file per original | Conditional: an original is not plain text |
 | **Outcome** | The requirements, decision logic, questions and tasks that came out of the request, by identifier. | Descriptive | Informative | List | Mandatory from status analyzed |
@@ -41,7 +41,7 @@ A script assigns the identifier, so nobody numbers by hand, and keeps the hash o
 | Block | Sources | Acceptance criterion |
 |---|---|---|
 | **Identification** | The script, at registration | The identifier was assigned by the script, and the title names what is asked. |
-| **Request** | The originals; conversation with whoever asks | Whoever reads it knows what is asked, by whom and what for without opening the originals. |
+| **Request** | The originals; conversation with whoever asks | Whoever reads it knows what is asked, by whom, what for and by when, without opening the originals. |
 | **Originals** | The files received | Each file has its row, and its hash matches the file. |
 | **Transcriptions** | The original; a conversion tool, a model or a person | The hash matches the original; an interpreted transcription has a reviewer before a requirement cites it; an unread one is summarized or discarded by the person before the request is analyzed. |
 | **Outcome** | The artifacts derived | Each identifier exists and cites the request in its origin. |

@@ -72,7 +72,7 @@ Every command takes `--json`. `check` exits with 1 only when there are errors, f
 - **YAML headers**: fields such as `related`, `replaces`, `replaced-by`, `depends-on`, `covers`.
 - **Sections of known meaning**: every identifier in a section such as *Rules* or *Coverage*, with the title in English and Spanish.
 - **Loose identifiers** in the text, as a weaker mention with its location.
-- **Contracts**: the `x-artifact-id` of OpenAPI, AsyncAPI and Protocol Buffers specifications.
+- **Contracts**: the `x-artifact-id` of OpenAPI, AsyncAPI, Protocol Buffers and WSDL specifications.
 - **Code**: the folder of each component with an implementation specification.
 - **The artifact catalog**, for artifacts outside the repository and obsolete ones, and **the consumer registry**, for the consumers of other systems.
 

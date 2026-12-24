@@ -1,4 +1,4 @@
-<!-- source: knowledge-assembly.md | source-hash: sha256:a20728b92427ba65e02b3f1792a9c7cf423d630625da752df644ea1391631320 -->
+<!-- source: knowledge-assembly.md | source-hash: sha256:80cb54d614fb37fc4053a6f95c8af58dbe1e46efa789adc6ffc2d0727ca6f51c -->
 # Knowledge Assembly
 
 Este marco clasifica los artefactos de comunicación que llevan el conocimiento sobre un sistema. Su objetivo es comunicar, no documentar: tiene éxito cuando quien recibe un artefacto, persona o agente, actúa correctamente con él (sección 1, Éxito de la comunicación). *Sistema* designa aquí, en sentido amplio, aquello sobre lo que tratan los artefactos: un sistema de software, un proceso de una organización o una normativa. La aplicación del marco al desarrollo de software está en [Artefactos del desarrollo de software](domains/software-development.md).
@@ -342,13 +342,13 @@ Lo que se aprende en una conversación se escribe en el artefacto que correspond
 Un sistema suele tener artefactos que no se confeccionaron según el marco: documentos de requisitos, especificaciones, páginas de una wiki, diagramas o guías. Se incorporan en cuatro pasos, con el mismo análisis de lo que hay que usa la EspecificaciónImplementación:
 
 1. **Clasificación.** Cada artefacto se asigna al tipo del marco que le corresponde. Un artefacto que mezcla tipos se reparte por bloques entre varios tipos.
-2. **Evaluación contra la ficha.** Cada bloque de la ficha queda resuelto, resuelto en otro formato, faltante o no vigente.
+2. **Evaluación contra la ficha.** Cada bloque de la ficha queda resuelto, resuelto en otro formato, faltante o no vigente. También se clasifica cada parte del artefacto: entra en un bloque de esa ficha, corresponde a la ficha de otro tipo, es un dato de vigencia o autoría, o es propia del formato. La parte que alguien necesita para actuar y que no entra en ninguna de esas clases es una señal para Gestión del marco, así nada se pierde en silencio.
 3. **Decisión.** El artefacto que cumple se incorpora tal cual, con su identificador. El que cumple en otro formato queda donde está, con una correspondencia en el CatálogoArtefactos que dice dónde está cada bloque, o se migra al soporte del marco cuando conviene. El que cumple en parte se incorpora con sus faltantes listados. El que no encaja en ninguna ficha se usa como fuente para redactar los artefactos del marco y es una señal para Gestión del marco. El que no está vigente queda como obsoleto.
 4. **Autoridad.** Lo declarativo que ya estaba aprobado fuera del marco lo confirma una persona con autoridad sobre el rol, que puede hacerlo en bloque.
 
 Cada incorporación queda en un InformeIncorporación (`docs/intake/INT-NN-scope.md`, ficha en `artifacts/IntakeReport.md`), un registro con el alcance revisado, la evaluación de cada bloque, la decisión sobre cada artefacto con su motivo y las confirmaciones, con quién confirmó y cuándo. El CatálogoArtefactos registra cada artefacto incorporado con su fuente original, con su versión o fecha, y el informe que lo trajo.
 
-Cada rol incorpora los artefactos que provee. La skill artifact-intake realiza el proceso. Esta subsección surge de la cuestión C-029 (`questions/C-029-como-se-incorporan-los-artefactos-que-existen-y-no.md`).
+Cada rol incorpora los artefactos que provee. La skill artifact-intake realiza el proceso. Esta subsección surge de las cuestiones C-029 (`questions/C-029-como-se-incorporan-los-artefactos-que-existen-y-no.md`) y C-070 (`questions/C-070-que-afirma-el-marco-de-las-partes-de-un-artefacto.md`).
 
 ### Pedidos
 

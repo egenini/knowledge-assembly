@@ -76,6 +76,29 @@ OPENAPI_JSON = """{
 }
 """
 
+WSDL = """<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="urn:example:rates:v1">
+  <wsdl:documentation>
+    Exchange rates.
+    x-artifact-id: API-05
+  </wsdl:documentation>
+  <wsdl:portType name="Rates">
+    <wsdl:operation name="GetRate">
+      <wsdl:documentation>The rate of a day.</wsdl:documentation>
+    </wsdl:operation>
+    <wsdl:operation name="GetRateOld">
+      <wsdl:documentation>
+        The last rate.
+        deprecated: true
+        x-deprecated-since: 2026-09-01
+        x-retirement-date: 2999-06-30
+        x-replaced-by: GetRate
+      </wsdl:documentation>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>
+"""
+
 ASYNCAPI = """asyncapi: 3.0.0
 info:
   title: Delivery events
@@ -147,6 +170,7 @@ def registry(requires):
     (producer / "api" / "notes.yaml").write_text(OPENAPI, encoding="utf-8")
     (producer / "api" / "invoices.json").write_text(OPENAPI_JSON, encoding="utf-8")
     (producer / "api" / "events.yaml").write_text(ASYNCAPI, encoding="utf-8")
+    (producer / "api" / "rates.wsdl").write_text(WSDL, encoding="utf-8-sig")
     (producer / "api" / "stock.proto").write_text(PROTO, encoding="utf-8")
     (producer / "shared-resources" / "RC-01-price-files.md").write_text(SHARED, encoding="utf-8")
     (root / "components" / "CMP-02-producer.md").write_text(
@@ -223,6 +247,15 @@ case("C11 T-013 the warning in Spanish",
 code, out = check([("API-01", ["getNote", "missingOp"])])
 case("C12 T-013 an unknown use is still an error and the warning still appears",
      code == 1 and "'missingOp' is not part of API-01" in out and "'getNote' of API-01" in out, out)
+
+code, out = check([("API-05", ["GetRate", "GetRateOld"])])
+w = warnings(out)
+case("C13 an obsolete WSDL operation warns with the data of its documentation, and only that one",
+     code == 0 and len(w) == 1 and "'GetRateOld'" in w[0] and "since 2026-09-01" in w[0] and "replacement: GetRate" in w[0], out)
+
+code, out = check([("API-05", ["missingOp"])])
+case("C14 an unknown operation of a WSDL is an error",
+     code == 1 and "'missingOp' is not part of API-05" in out, out)
 
 print(f"{sum(results)} of {len(results)} cases pass")
 sys.exit(0 if all(results) else 1)

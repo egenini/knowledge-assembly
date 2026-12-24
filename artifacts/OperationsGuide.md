@@ -29,14 +29,15 @@ The OperationsGuide, known as a *runbook*, gathers the procedures to operate the
 |---|---|---|---|---|---|
 | **Title** | The action the procedure solves, expressed as a question or as a short description. | Instructive | Appellative | Title text | Mandatory |
 | **Trigger** | The situation that leads to using the procedure: the alert of the MonitoringCatalog, the symptom or the periodic task. | Descriptive | Informative | Text with a reference to the MonitoringCatalog | Mandatory |
-| **Prerequisites** | Accesses, permissions and tools needed. | Descriptive | Informative | List | Mandatory |
+| **Prerequisites** | Accesses, permissions and tools needed, with their version, and the state the environment must be in, such as the free space. | Descriptive | Informative | List | Mandatory |
+| **Risk and authorization** | What the procedure interrupts or loses, how long it takes and who authorizes it. | Descriptive | Informative | Text or table | Conditional: the procedure interrupts the service, loses data or needs authorization |
 | **Procedure** | The steps to solve the situation. | Instructive | Appellative | Step-by-step text; activity diagram or BPMN with conditions, loops or several actors | Mandatory |
-| **Escalation decision** | To whom the situation is escalated according to its conditions. | Descriptive | Declarative | DMN decision table; text with few conditions | Conditional: escalation depends on conditions |
+| **Escalation decision** | To whom the situation is escalated according to its conditions, and how to reach them. | Descriptive | Declarative | DMN decision table; text with few conditions | Conditional: escalation depends on conditions |
 | **Escalation process** | How the situation moves between the actors that take part. | Narrative | Informative | BPMN | Conditional: several actors take part |
 | **Verification** | How to check that the procedure solved the situation. | Instructive | Appellative | Step-by-step text; executable script | Mandatory |
 | **Rollback** | The steps to undo the procedure. | Instructive | Appellative | Step-by-step text; executable script | Conditional: the procedure changes the system |
 | **Example** | A real case of applying the procedure, with its concrete values. | That of the procedure | Informative | Text with the commands and their results | Conditional: agents work with it |
-| **Related artifacts** | References to the ConfigurationGuide, the MonitoringCatalog and the IncidentLog. | Descriptive | Informative | List of links | Optional |
+| **Related artifacts** | References to the ConfigurationGuide, the MonitoringCatalog, the IncidentLog and the procedures to use instead of this one or after it. | Descriptive | Informative | List of links | Optional |
 
 ## Sources and acceptance criteria
 
@@ -45,8 +46,9 @@ The OperationsGuide, known as a *runbook*, gathers the procedures to operate the
 | **Title** | Trigger block | Someone looking for what to do in a situation finds the procedure by its title. |
 | **Trigger** | MonitoringCatalog | Names the alert by its identifier in the MonitoringCatalog, the observable symptom or the periodicity of the task. |
 | **Prerequisites** | DeploymentModel; ConfigurationGuide | Whoever runs it has every access, permission and tool before the first step. |
+| **Risk and authorization** | ServiceObjectives; real executions of the procedure; conversation with the organization | Whoever authorizes knows what is lost, what is interrupted and for how long, and whoever runs it knows from whom to get the authorization and before which step. |
 | **Procedure** | DeploymentModel; ConfigurationGuide; conversation with Construction and Deployment | Each step is an action with its command or its screen and its expected result; someone who does not know the system runs it without asking. |
-| **Escalation decision** | NonFunctionalRequirement; conversation with the organization | Each combination of conditions has someone to escalate to. |
+| **Escalation decision** | NonFunctionalRequirement; conversation with the organization | Each combination of conditions has someone to escalate to, with their channel and their hours. |
 | **Escalation process** | Conversation with the organization | Each actor knows what they receive, what they do and to whom they hand over. |
 | **Verification** | MonitoringCatalog; NonFunctionalRequirement | States what to observe and which value confirms that the situation is solved. |
 | **Rollback** | Procedure block | Returns the system to its state before the procedure. |

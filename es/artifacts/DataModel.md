@@ -1,4 +1,4 @@
-<!-- source: artifacts/DataModel.md | source-hash: sha256:82c9eab7a76fa4325202fe88d3fb9d11b41abfac884efd39ff159ddf819fdaf2 -->
+<!-- source: artifacts/DataModel.md | source-hash: sha256:af75af3390a0ebc817c9054a288443efbb6b74f0720da0aabe072d73356ec039 -->
 # Datos
 
 ## Ficha
@@ -32,17 +32,23 @@ El modelo de Datos describe lo que el sistema persiste: las tablas o colecciones
 | **Diagrama** | Las tablas o colecciones, sus claves y sus relaciones. | Descriptiva | Informativa | Diagrama entidad-relación o de clases | Obligatorio |
 | **Campos** | Cada campo con su tipo, sus restricciones, su significado y su sensibilidad. | Descriptiva | Informativa | Tabla por tabla o colección | Obligatorio |
 | **Retención** | Cuánto se conserva cada dato y cómo se elimina. | Descriptiva | Declarativa | Tabla | Condicional: hay datos personales o con plazos de conservación |
+| **Acceso** | Qué rol o componente lee y escribe cada tabla o campo. | Descriptiva | Apelativa | Tabla de roles por tabla | Condicional: el almacén separa el acceso por rol, o guarda datos sensibles |
+| **Datos iniciales** | Los valores que el sistema necesita cargados para funcionar, como sus catálogos. | Descriptiva | Informativa | Tabla o script de carga | Condicional: el sistema parte de datos cargados |
 | **Relaciones** | Los artefactos de los que sale el modelo y los que lo usan, por identificador. | Descriptiva | Informativa | Lista de referencias | Obligatorio |
 
 ## Correspondencia con formatos
 
-| Bloque | Markdown con encabezado YAML | Herramienta de modelado |
-|---|---|---|
-| **Identificación** | Campos `id`, `title` y `scope` | Nombre y identificador del diagrama o del paquete |
-| **Diagrama** | Bloque `mermaid` con `erDiagram` | Diagrama entidad-relación o de clases |
-| **Campos** | Sección `## Campos`, una subsección por tabla | Atributos de cada entidad |
-| **Retención** | Sección `## Retención` | Propiedades o notas del modelo |
-| **Relaciones** | Campo `related` | Relaciones de trazabilidad del modelo |
+| Bloque | Markdown con encabezado YAML | Herramienta de modelado | Esquema SQL |
+|---|---|---|---|
+| **Identificación** | Campos `id`, `title` y `scope` | Nombre y identificador del diagrama o del paquete | Comentario del encabezado; el identificador, en el CatálogoArtefactos |
+| **Diagrama** | Bloque `mermaid` con `erDiagram` | Diagrama entidad-relación o de clases | `CREATE TABLE` con su `PRIMARY KEY` y sus `REFERENCES` |
+| **Campos** | Sección `## Campos`, una subsección por tabla | Atributos de cada entidad | Columnas con su tipo, sus restricciones y sus comentarios (`COMMENT ON`, donde el motor lo tiene) |
+| **Retención** | Sección `## Retención` | Propiedades o notas del modelo | Comentarios de las tablas |
+| **Acceso** | Sección `## Acceso` | Propiedades o notas del modelo | `GRANT`, `REVOKE` y políticas de filas |
+| **Datos iniciales** | Sección `## Datos iniciales` | Notas del modelo | `INSERT` de los valores del sistema |
+| **Relaciones** | Campo `related` | Relaciones de trazabilidad del modelo | Comentario del encabezado |
+
+Un esquema SQL suele traer partes de otros tipos: el motor, su versión y lo que debe existir antes de ejecutarlo corresponden a la GuíaEntornoEjecución; una regla de estados en un trigger, al Estado; los datos de ejemplo, a la GuíaEjecuciónCasos. Los índices y las funciones técnicas son del esquema y quedan en él.
 
 ## Fuentes y criterios de aceptación
 
@@ -52,6 +58,8 @@ El modelo de Datos describe lo que el sistema persiste: las tablas o colecciones
 | **Diagrama** | Dominio; DecisiónArquitectura | Cada tabla tiene su clave, y cada relación su cardinalidad. |
 | **Campos** | Dominio; RequisitoNoFuncional | Cada campo tiene tipo y restricciones, y cada dato sensible está marcado. |
 | **Retención** | RequisitoNoFuncional; LógicaDecisión de fuentes externas | Cada dato personal tiene su plazo y su forma de eliminación. |
+| **Acceso** | RequisitoNoFuncional; conversación con Seguridad; esquema de la base | Cada rol tiene solo el acceso que necesita, y cada tabla con datos sensibles dice quién la lee. |
+| **Datos iniciales** | LógicaDecisión; Diccionario; esquema de la base | Quien instala el sistema sabe qué datos cargar, aparte de los de ejemplo. |
 | **Relaciones** | Artefactos existentes | Cada relación usa el identificador de un artefacto que existe. |
 
 ## Reglas propias

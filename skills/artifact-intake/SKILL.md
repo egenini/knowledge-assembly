@@ -2,7 +2,7 @@
 name: artifact-intake
 description: Incorporates existing artifacts that were not made according to the framework - requirement documents, specifications, wiki pages, diagrams, guides - by classifying each one under the framework's artifact types (splitting mixed artifacts by blocks), evaluating each block against the sheet of its type (solved, solved in another format, missing, not current), deciding whether to incorporate it as is, keep it in its format with a correspondence, incorporate it with its gaps, use it as a source, mark it obsolete, or register it as an external source when the person decides it has another owner, and recording it in a stored intake report (docs/intake/INT-NN) and in the artifact catalog with each artifact's original source. Use when a project starts using the framework with artifacts it already has, when an existing document, wiki or model is found, or when an artifact made outside the framework must be assessed.
 metadata:
-  version: "1.4"
+  version: "1.5"
   derived-from: knowledge-assembly.md
 ---
 
@@ -29,6 +29,8 @@ Each role incorporates the artifacts it provides; act in that role, with its rol
    | Not current | The content no longer describes the system. |
 
    Check currency against the system (code, configuration, deployment) when you can; otherwise mark it as not verified.
+
+   Then go through the artifact the other way, part by part, and classify each one: it enters a block of the sheet, it belongs to the sheet of another type (split it, step 3), it is data about currency or authorship (it goes to the catalog entry), or it belongs to the format. Judge by the Content of the block, without stretching it. A part that someone needs in order to act and that fits none of these goes to Signals.
 5. **Decide per artifact:**
 
    | Result | Decision |
@@ -53,7 +55,7 @@ The report is an IntakeReport; its sheet is `artifacts/IntakeReport.md` in Knowl
 | `## Artefactos` / `## Artifacts` | One row per artifact, with the columns below. | Each artifact has its original source with version or date, a decision and a reason. | Yes |
 | `## Evaluación` / `## Evaluation` | Per artifact, the status of each block of its sheet and the evidence. | Each required block has its status and evidence, or appears as not verified. | Yes |
 | `## Confirmaciones` / `## Confirmations` | Approved content confirmed by a person: what, where and when it had been approved, who confirmed it and when. | Nothing declarative becomes accepted without one. | When there is declarative content approved outside the framework |
-| `## Señales` / `## Signals` | What fits no sheet, reported to Framework management. | Each signal says what was found and why it does not fit. | When something fits no sheet |
+| `## Señales` / `## Signals` | What fits no sheet, and each part that someone needs in order to act and fits no block of any sheet, reported to Framework management. | Each signal says what was found and why it does not fit. | When there is an artifact without a sheet or a needed part without a block |
 | `## Registro` / `## Log` | Dated entries: start, decisions, confirmations, close. | Each entry has its date and a single fact. | Yes |
 
 | Artifact | Original source (location, version or date) | Type (or types, by part) | Blocks solved / other format / missing / not current | Decision | Gaps and their sources | Needs confirmation |
