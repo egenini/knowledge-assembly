@@ -1,160 +1,126 @@
 # Adopt Knowledge Assembly in a project
 
-You do not write the artifacts: you say what you need, answer what the agent asks and accept or reject what it proposes. This guide takes you, step by step, from a project that does not use the [framework](../knowledge-assembly.md) to a project where any AI agent finds the knowledge of the system, receives a request with its files and makes a first small change with only the artifacts that change needs. It is written for a person and for an agent: an agent can follow it to prepare the project, and you confirm each step.
+At the end, any AI agent that works on your project will find what was decided and why, what is left to do and how each change is verified, and you will have made a first change that way. This guide is for whoever starts using the [framework](../knowledge-assembly.md) in a project, new or already running. You do not write the files: you say what you need, answer what the agent asks and accept or reject what it proposes. An agent can also follow the guide to prepare the project, and you confirm each step.
+
+It installs only the core: questions, tasks and executable cases. The rest of the framework is [added when a real problem asks for it](add-parts.md).
 
 ## Before you start
 
-It takes about half an hour. You need:
+You need:
 
 - Python 3.8 or later and Git.
 - An AI agent that works on your repository, reads `AGENTS.md` and can run commands.
-- A project: a new one, or one that already has documentation.
+- A project: a new one, or one that already has code and documentation.
 
-In this guide, `<clone>` stands for the folder where you clone the framework, and `<project>` for the root of your project. Run the commands from `<project>` unless the step says otherwise.
+In this guide, `<clone>` stands for the folder where you clone the framework, and `<project>` for the root of your project. Run the commands from `<project>`.
 
 ## 1. Get the framework
 
 ```
 git clone https://github.com/egenini/knowledge-assembly <clone>
+python <clone>/skills/question-map/scripts/question_map.py overview
 ```
 
-The framework is a folder of Markdown files and Python scripts that use only the standard library: nothing else to install. Your project does not copy it; it points to it.
+The second command answers `There are no active questions.`: it works. The framework is a folder of Markdown files and Python scripts that use only the standard library, so there is nothing else to install. Your project does not copy it; it points to it.
 
-## 2. Connect your agent
+## 2. Tell your agents
 
-The agent needs to know that the framework exists, where its skills are and what to run at the start of a session. That goes in `AGENTS.md` (step 3), which the agents read when they start. Each skill is a folder with a `SKILL.md` that follows the Agent Skills specification: when your agent loads skills, link or copy `<clone>/skills/<name>` into the folder where it reads them, as its documentation says; when it does not, the block of `AGENTS.md` tells it to read the `SKILL.md` of each task before doing it.
-
-Some agents support more: role subagents and a hook that stops an agent from moving an artifact to an accepted state. The framework includes them for the agents it was tried with; see [Integrations](#integrations) at the end.
-
-## 3. Prepare the project
-
-**Tell the agents about the framework.** Add this block to `<project>/AGENTS.md` (create the file when it does not exist), with the path of your clone:
+Add this block to `<project>/AGENTS.md`, the file the agents read when they start (create it when it does not exist), with the path of your clone. Step 3 completes the line that says where to save:
 
 ```markdown
 ## Knowledge Assembly
 
-This project uses Knowledge Assembly, in <clone>. Its skills are in <clone>/skills/: read the SKILL.md of a skill before doing its task, and act in the role that owns the task (<clone>/roles/).
+This project uses Knowledge Assembly, in <clone>. Its core is the questions, the tasks and the executable cases: read <clone>/skills/question-map/SKILL.md, <clone>/skills/task-map/SKILL.md and <clone>/skills/test-cases/SKILL.md before doing their work.
 
-- At the start of a session, run `python <clone>/skills/request-intake/scripts/request_map.py list`; what is in the inbox and every request in status received is taken by Analysis with the request-intake skill.
 - To resume work, run `python <clone>/skills/question-map/scripts/question_map.py overview` and `python <clone>/skills/task-map/scripts/task_map.py ready`.
 - Before changing something, run `python <clone>/skills/question-map/scripts/question_map.py find WORDS` with the topic, and `find --path FOLDER` with the folder of the change. When the change contradicts a decision, tell the person and propose a question that replaces it; do not overturn it in silence.
-- When work in a role starts, run `python <clone>/skills/task-map/scripts/task_map.py ready --role <role>` and `python <clone>/skills/signal-log/scripts/signal_log.py list --role <role>`. A problem found in an artifact that another role provides is recorded as a signal for that role with the signal-log skill.
-- Each change lists in its task, in a section Artifacts, the artifacts it creates or updates and the reason of each one (<clone>/domains/software-development.md, section 3, What a change produces).
+- A topic that needs a decision goes into a question, with the decision, its reason and who can change it. Work that outlasts the session goes into a task, which says where the change comes from. A change of behavior has at least one executable case, in the test tool of the project (the guide in text of test-cases is written only when someone asks for it); any other change, the check that was done, in the evidence of its task.
+- When the change meets one of these conditions, read the SKILL.md of its skill, in <clone>/skills/: an entity whose state limits what can be done with it (state-model); a result that depends on a combination of conditions (decision-logic); an interface consumed by other systems or by another team (api-specification); a resource shared with other systems without a contract (shared-resource); personal or sensitive data exposed through a new entry point or to a new recipient, or a regulation that requires a risk analysis (threat-model: after the decisions it depends on and before the code).
 - When the project has no question about which regulations the system has to consider, open it with the question-map skill and settle it with the person before the first change that depends on the answer: ask for facts of the system, search official sources and propose the list (<clone>/knowledge-assembly.md, section 6, Regulations of the system).
-- When a change collects, stores, shows or sends personal or sensitive data, say so before doing it and propose how to treat them; when a regulation may apply, say it in a separate and clear message, with its source and who has to confirm it (<clone>/knowledge-assembly.md, section 6, Personal or sensitive data).
-- Agents propose; only a person accepts a decision or moves an artifact to accepted.
+- When a change collects, stores, shows or sends personal or sensitive data, say so before doing it and propose how to treat them; when a regulation may apply, say it clearly and set apart from the rest, with its source and who has to confirm it, also while the facts that settle it are missing, saying what you assume (<clone>/knowledge-assembly.md, section 6, Personal or sensitive data).
+- When someone could not act, or something failed, because a piece of knowledge was missing, look in <clone>/skill-catalog.md for the artifact that holds it and propose it to the person, with the problem it solves. If they accept, record the problem in the task. Do not add an artifact because it could be useful.
+- At the end of each block of work, save `questions/` and `tasks/` in the place the person chose: <where and how>.
+- Agents propose; only a person accepts a decision or moves an artifact to accepted. Whoever asks for the work has the authority of every role, unless the project declares its roles.
+- When you need several things from the person, send one short message: first the decision that holds the rest, then the facts you need, and last the warnings.
 ```
 
-**Prepare the inbox for requests.** This creates `requests/inbox/`, where people leave the files of a request, and `requests/README.md`, which tells them how. Use `--lang es` for a project in Spanish:
+When your agent loads skills, you can also link or copy the three core ones, `question-map`, `task-map` and `test-cases`, into the folder where it reads them; for Claude Code there is a [command](#integrations). When it does not, the block is enough: it says which file to read.
 
-```
-python <clone>/skills/request-intake/scripts/request_map.py --lang en init
-```
+Start a new session and ask *"Where were we?"*. The agent runs the first commands of the block and answers that there is nothing open yet.
 
-**Declare the roles of the project.** Create `docs/roles.md` with a table of the roles, with the names of the domain, and the people who exercise each one; the tasks and the signals of a role or a person are listed from it ([improvement](../knowledge-assembly.md#improvement)):
+## 3. Choose where the memory is kept
 
-```markdown
-| Role | People |
-|---|---|
-| Analysis | Ana |
-| Construction | Luis, an agent |
-```
+The agent will create two folders in your project: `questions/`, with each topic and what was decided, and `tasks/`, with the work and its progress. They are the memory of the project: whoever continues the work, another person or another agent, needs to reach them, and losing them loses the reasons of the decisions.
 
-Then point the task map and the signal log to it, and let the task map know when a signal is resolved: `tasks/task-map.json` with `{"roles-file": "../docs/roles.md", "references": [{"prefix": "S", "root": "..", "paths": ["signals/S-*.md"], "field": "status", "closed": ["resolved", "discarded"]}]}`, and `signals/signal-log.json` with `{"roles-file": "../docs/roles.md"}`.
+Choose how to keep a copy, and write it in the block instead of `<where and how>`. For example:
 
-**Configure the index of artifacts.** Create `<project>/artifact-index.json`; it takes the configuration of the software development domain from the framework, with a path relative to the project, or an absolute one when the framework is on another drive:
+- in the Git repository of the project, with the code;
+- in a separate repository, when the project is public and its decisions are not;
+- in a shared or synchronized folder.
+
+The block now says where to save them, and every agent does it in the same way.
+
+Then create `tasks/task-map.json`, so that a task waiting for a decision is reported when the decision is made:
 
 ```json
-{
-  "format": "artifact-index/1",
-  "extends": "<clone, relative to the project>/domains/software-development.index.json"
-}
+{"references": [{"prefix": "C", "root": "..", "paths": ["questions/C-*.md"], "field": "status", "closed": ["decided", "discarded"]}]}
 ```
 
-Check it:
+`python <clone>/skills/task-map/scripts/task_map.py check` answers `0 tasks, 0 errors, 0 warnings.`
+
+## 4. Find out which regulations apply
+
+Ask the agent: *"Which regulations does this system have to consider?"*
+
+It asks you for facts of the system, such as the countries where it is used, its sector, the data of people it handles and whether it charges; it searches official sources and proposes a list with what each regulation requires. You decide which ones are considered, and it stays as the first question of the project, `questions/C-001-…` ([regulations of the system](../knowledge-assembly.md#obligation)).
+
+It helps not to break a regulation for not knowing it; it does not replace legal advice. A personal or trial project can settle it in one line.
+
+## 5. Make a first change
+
+Ask for something small that you need, for example:
+
+> Customers need to look up a delivery note by its number.
+
+The agent:
+
+1. looks for earlier decisions that affect the change, and finds none in a new project;
+2. opens a question when something has to be decided, such as what to show when the number belongs to another customer, and proposes an answer with its reason. You accept it, reject it or change it;
+3. writes a task with what has to be done and how to tell it is done, citing your request and the decision;
+4. warns you when the change handles personal or sensitive data, and proposes how to treat them;
+5. writes the cases that verify the behavior, makes the change, runs the cases and closes the task with their result.
+
+When it ends, `tasks/` holds the task, done and with its evidence; `questions/`, the decision; and the tests of your project, the new cases.
+
+## 6. Check it
 
 ```
-python <clone>/skills/artifact-index/scripts/artifact_index.py summary
-```
-
-It answers with the artifacts of each type and their relations: none in a new project.
-
-**Start the catalog of artifacts.** Ask the agent: *"Create the artifact catalog."* With the artifact-catalog skill it writes `docs/artifact-catalog.md`, the list that tells any agent which artifacts the project has and where; until it exists, the check of the index warns about it.
-
-The other folders appear when their first artifact is written: `requirements/`, `questions/`, `tasks/`, `signals/`, `test-cases/`, `architecture-decisions/`, `models/` and the rest that the domain lists. You do not create them in advance.
-
-**Find out which regulations apply.** Ask the agent: *"Which regulations does this system have to consider?"* It asks you for facts of the system, such as the countries where it is used, its sector, the data of people it handles and whether it charges, searches official sources and proposes a list with what each regulation requires. You decide which ones are considered, and it stays in `questions/` ([regulations of the system](../knowledge-assembly.md#obligation)). It helps not to break a regulation for not knowing it; it does not replace legal advice. A personal or trial project can settle it in one line.
-
-## 4. If the project already has documentation
-
-Do not rewrite it. Ask the agent:
-
-> Incorporate what is in docs/.
-
-The agent, with the artifact-intake skill, classifies each document under the types of the framework ([intake of existing artifacts](../knowledge-assembly.md#intake-of-existing-artifacts)), evaluates each block against the sheet of its type and writes an intake report (`docs/intake/INT-NN-…`) with what is solved, what is solved in another format and what is missing. Each missing piece becomes a task or a question; nothing is moved or rewritten without your acceptance.
-
-## 5. Bring a first request
-
-Copy the files of a request into `requests/inbox/`, in a folder with any name (a mail, a PDF, a spreadsheet, a mockup), or give their paths to the agent. Then start a session and say:
-
-> A request arrived from the sales team: customers need to look up a delivery note by its number.
-
-The agent registers it as `REQ-001` with its originals and their hash, writes next to each file that is not plain text a transcription that any agent can read, and drafts the requirement `RF-001` in status proposed, citing `REQ-001` as its origin ([requests](../knowledge-assembly.md#requests)). It asks you to accept it. When you accept it, the agent of QA writes the test cases that verify it.
-
-## 6. Make a first small change
-
-Ask for something small:
-
-> The search button says "Serch"; fix it.
-
-What each change produces is set in the framework ([what a change produces](../knowledge-assembly.md#obligation)). A small change does not need a new requirement: it fixes a behavior that an existing one, RF-001, already asks for, and the task cites it. The agent opens a task and lists what the change produces in its section Artifacts, for example:
-
-```markdown
-## Artifacts
-
-| Artifact | Created or updated | Reason |
-|---|---|---|
-| GEC-001 | Updated | Floor: a case that checks the label |
-| UI-001 | Updated | Impact: the screen shows the label |
-| CHANGELOG.md | Updated | Floor: entry of the change |
-```
-
-A broader change, such as exposing the search to another system, lists more: the API, its consumers and the review of the threat model, each one because a condition of the domain asks for it. You review the list and object to what is left over or missing.
-
-## 7. Check the project
-
-Before closing a block of work, ask the agent to check, or run:
-
-```
-python <clone>/skills/artifact-index/scripts/artifact_index.py check
-python <clone>/skills/request-intake/scripts/request_map.py check
 python <clone>/skills/question-map/scripts/question_map.py check
 python <clone>/skills/task-map/scripts/task_map.py check
 ```
 
-Each one exits with 1 when it finds an error, so a hook or continuous integration can run them.
+Each one ends with a line such as `2 questions, 0 errors, 0 warnings.` and exits with 1 when it finds an error, so a hook or continuous integration can run them.
+
+To see that the memory works, close the session, start a clean one and ask *"Where were we?"* and *"Why does the search answer that?"*. The agent answers from the files, without the previous conversation.
 
 ## What your project has now
 
 | In the project | What it is |
 |---|---|
-| `AGENTS.md` | What any agent reads first: the framework, what to run at the start, the authority rule |
-| `docs/artifact-catalog.md` | Which artifacts the project has, where each one is and whether it is current |
-| `artifact-index.json` | Where the artifacts are and how they relate, extending the domain |
-| `requests/` | The inbox and one folder per request, with its originals and transcriptions |
-| `requirements/` | The functional and non-functional requirements |
-| `test-cases/` | The test execution guides |
-| `questions/` | The memory of the conversation: each topic with what was decided and where it was left, so no session depends on a long context |
-| `tasks/` | The memory of the work: each task with its progress, what it waits for and its section Artifacts |
-| `docs/roles.md` | The roles of the project and who exercises each one |
-| `signals/` | What a role found in an artifact of another role, with how it was resolved; kept to see what repeats |
-| `docs/intake/` | The intake reports of what already existed |
+| `AGENTS.md` | What any agent reads first: the framework, what to run, when to add something and who decides |
+| `questions/` | The memory of the conversation: each topic with what was decided, why, and where it was left |
+| `tasks/` | The memory of the work: each task with its progress, what it waits for and its evidence |
+| The tests of the project | The cases that verify each change of behavior |
+
+## What was tested
+
+The commands of this guide were run as written in an empty project. The questions and the tasks are used to develop the framework itself. An agent with a clean context was given the block of step 2 in a small trial project and asked for the change of step 5: before writing code it opened the questions, proposed a decision with its reason, asked for the facts about regulations and warned about the personal data; the block was then corrected with what it found unclear. Following the whole guide in a real project, up to a finished change, is not tested yet.
 
 ## Next
 
-- The artifacts a software system needs, and when: [domains/software-development.md](../domains/software-development.md).
-- What each role watches and when it steps in: [roles/](../roles/).
-- The framework itself: [knowledge-assembly.md](../knowledge-assembly.md).
+- Something was missing and caused a problem: [add a part of the framework](add-parts.md).
+- How a conversation is led with questions: [question-driven-conversations.md](../question-driven-conversations.md).
+- What each change produces, and the rest of the framework: [knowledge-assembly.md](../knowledge-assembly.md#obligation).
 
 ## Integrations
 

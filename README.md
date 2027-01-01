@@ -1,57 +1,63 @@
 # Knowledge Assembly
 
-Turns the documentation of a software system into [communication artifacts](knowledge-assembly.md): each requirement, decision, contract, model and guide follows a sheet, the specification of its type, that tells an AI agent what to write and gives whoever reads it, agent or person, a clear frame to interpret it. You say what you need and decide; the agents write.
+Keeps what was decided and why, what is left to do and how each change is verified in files of your project, so that any AI agent or person can continue the work on a software system without the conversation that started it. You say what you need and decide; the agents write.
 
 ## The problem
 
-A team builds a system with the help of AI agents. The knowledge of the system is scattered: some of it is in documents nobody updates, some in tickets, some in people's heads and some in old conversations with an agent. Each agent session starts from nothing. The agent guesses what it does not find and writes what it produces each time in a different shape; when it reads what others wrote, it cannot tell a rule to apply from an example, nor what is current from what was only proposed and still waits for someone to accept it. Sometimes it "decides" things nobody approved. People, for their part, cannot tell what is current, or what a change will break.
+You build a system with the help of AI agents. What was decided, and why, stays in old conversations, in tickets and in people's heads. Each agent session starts from nothing: the agent asks again, or guesses what it does not find. A month later someone changes something that had been decided on purpose, and nobody notices. Sometimes the agent "decides" things nobody approved. And when another person or another agent takes over the work, they do not know what is done, what is left or what a change can break.
 
 ## What it looks like
 
+An illustrative exchange:
+
 > **You:** Customers need to look up a delivery note by its number.
 >
-> **Agent (as Analysis):** I drafted RF-112, *Look up a delivery note by its number*, as proposed: the need and who has it, the behavior, the acceptance criteria, and the visibility rule it applies, LD-04. "Delivery note" is not in the glossary yet; I proposed its definition. Do you accept the requirement and the definition?
+> **Agent:** One earlier decision applies: a customer sees only their own delivery notes, because they show prices agreed with each one. Something is not decided: what to answer when the number belongs to another customer. I propose "not found", so that nobody learns that it exists. Do you accept it?
 >
 > **You:** Yes.
 >
-> **Agent (as QA):** I wrote the test cases that verify RF-112, one per acceptance criterion.
+> **Agent:** I recorded the decision with its reason and opened the task, with two cases: a delivery note of the customer, and one of another. The delivery note carries the name and address of whoever receives it, which are personal data: I propose showing only the city. Shall I go ahead?
 
-You did not write the requirement: you said what was needed and accepted it. The agent wrote it following the sheet of its type, so the next agent that reads RF-112 knows where the need is, which part is a rule to apply and which a criterion to verify, and that it is accepted, not only proposed.
-
-A communication artifact is any piece that carries knowledge of the system to someone who has to act with it, a person or an agent: a requirement, a contract, a diagram, a guide. Each type has a sheet that lists its blocks, the parts it must have (for a requirement: the need, the behavior, the rules it applies and the acceptance criteria), and how to check each one. Each block holds one kind of text, so whoever reads it knows whether it is reading a rule, a step or an explanation. The framework explains how artifacts are built in [knowledge-assembly.md](knowledge-assembly.md#3-text-type-blocks-and-techniques).
+The next agent that touches the search, in a clean session, finds the decision, its reason, the task and the cases, and does not ask you again.
 
 ## What you can do
 
-- **Say what you need and let the agents write.** You do not fill templates: you answer what the agent asks and accept or reject what it proposes. When you want to write or fix an artifact yourself, its sheet tells you what it must contain.
-- **Have every kind of artifact written and reviewed from its sheet**, with its blocks and the acceptance criterion of each: requirements, business rules, architecture decisions, API contracts, data and state models, threat models, test guides, deployment, configuration and operations guides, incident logs, change logs and more.
-- **Give the agents a clear frame to read.** Each artifact says what it is, each block what kind of text it holds (a rule to apply, a step to follow, a criterion to verify, an explanation), and each artifact whether it is current, obsolete or proposed, which means it waits for a person to accept it (see [blocks and text types](knowledge-assembly.md#3-text-type-blocks-and-techniques) and [currency](knowledge-assembly.md#currency)).
-- **Work with an agent in a role**: Analysis, Architecture, Design, Construction, QA, Security, Configuration and change management, Deployment, Operations. Each role knows what it watches, when it steps in and what it reviews of the others (see [roles](knowledge-assembly.md#5-role)).
-- **Keep decisions with people**: what an agent writes stays proposed until a person accepts it (see [authority](knowledge-assembly.md#authority)).
-- **Check that an artifact can be acted on before accepting it**: an agent of each role that receives it says what it would do with it and what it lacks (see [recipient check](knowledge-assembly.md#recipient-check)).
-- **Produce for each change only what its scope asks for**: a small fix carries its origin, a test case and a change log entry; a broad change adds what its conditions activate, and the list stays written in its task for you to review (see [what a change produces](knowledge-assembly.md#obligation)).
-- **Hand over a request with its files**, in any format, by leaving them in a folder or giving their paths to the agent: the request gets its number, what is not plain text gets a transcription anyone can read, and the requirements cite where they came from (see [requests](knowledge-assembly.md#requests)).
-- **Bring in what you already have** (documents, wiki pages, diagrams), classifying it and evaluating each piece against its sheet (see [intake of existing artifacts](knowledge-assembly.md#intake-of-existing-artifacts)).
-- **Know the context of a change and its impact** before making it, and check the artifacts for broken references, missing parts, and acceptance criteria, rules and operations without a test case.
-- **Keep a memory outside the conversation.** Questions hold each topic with what was decided and where it was left; tasks hold the work with its progress and what it waits for. The agent does not depend on a long context nor on the history of a session to know what was decided or what is left, and both put the work in order: one topic at a time, left and resumed without losing anything, and the tasks with what can be started next (see [question-driven conversations](question-driven-conversations.md)).
-- **Improve the framework from use**: each change to a sheet, a role or a skill records the signal that triggered it and the effect it should have, and that effect is checked later (see [improvement](knowledge-assembly.md#improvement)).
+With the core, which every project uses from the first change:
+
+- **Leave a topic and resume it** without losing what was decided or depending on a long conversation: each topic is a question with its decision, its reason and where it was left (see [question-driven conversations](question-driven-conversations.md)).
+- **Know what is left to do and what can start now**: each piece of work is a task with its progress, what it waits for and the evidence that it is done.
+- **Find out, before a change, which decisions it affects**, and be told when it contradicts one.
+- **Verify each change of behavior** with at least one executable case.
+- **Know which regulations the system has to consider**, and be warned when a change handles personal or sensitive data (see [regulations and sensitive data](knowledge-assembly.md#obligation)).
+- **Keep the decisions with people**: what an agent writes stays proposed until a person accepts it (see [authority](knowledge-assembly.md#authority)).
+
+When the change needs it:
+
+- **Describe what is easy to misread in prose**: the states of an entity, a result that depends on several conditions, a contract with another system, the threats to data that become exposed.
+
+When a real problem asks for it:
+
+- **Add other [communication artifacts](knowledge-assembly.md)**: requirements, a glossary, architecture decisions, operations guides, incident analyses and more. Each type has a sheet that says what it must contain and how to check it, so that whoever receives it can act on it. Roles, an inbox for requests and an index of artifacts are added in the same way (see [add a part](docs/add-parts.md)).
 
 ## What it does not do
 
-- It is not a method: there is no sequence of steps to follow, and it asks for no phases, sprints, ceremonies or meetings. It fits the way your team already works: the roles and artifacts apply when the work calls for them.
-- It does not replace your tools: issue trackers, modeling tools and wikis can hold the artifacts; the sheets say what they must contain.
+- It does not ask for documents in advance: an artifact enters when its condition is met or when a problem shows it was missing.
+- It is not a method: it asks for no phases, sprints, ceremonies or meetings. It fits the way your team already works.
+- It does not replace your tools: an issue tracker, a modeling tool or a wiki can hold the tasks and the artifacts.
 - It does not decide: agents propose and people accept. The rule is written for the agents and the checks report what breaks it; whether an agent can be stopped from breaking it depends on the agent.
+- It does not guarantee that a regulation is met nor replace legal advice: it helps not to miss one for not knowing it.
 - It covers software development for now; the [framework](knowledge-assembly.md) itself is general, and other domains can be applied with it.
-- It is a first version (0.1.0), built while developing the framework itself; its first test on a real project of a team is pending.
+- It is a first version (0.1.0). The questions and the tasks are used to develop the framework itself; adopting the core in a real project, with an agent that follows the whole guide, is not tested yet.
 
 ## Getting started
 
 You need an AI agent that can read your repository and run commands, Python 3.8 or later and Git.
 
 1. Clone the framework: `git clone https://github.com/egenini/knowledge-assembly`.
-2. Add to the `AGENTS.md` of your project, the file AI agents read first in a repository, the block that tells the agents where the framework is and what to run at the start of a session.
-3. Tell the agent about a need: *"Customers need to look up a delivery note by its number."* For what you already have: *"Incorporate what is in docs/."*
+2. Copy the block of the [adoption guide](docs/adopt.md#2-tell-your-agents) into the `AGENTS.md` of your project, the file AI agents read first in a repository.
+3. Start a session and tell the agent what you need: *"Customers need to look up a delivery note by its number."*
 
-[Adopt the framework in a project](docs/adopt.md) goes through it step by step: the `AGENTS.md` block, how to prepare a new project or one with documentation, and a first request and a first change.
+[Adopt the framework in a project](docs/adopt.md) goes through it step by step, with the regulations, where to keep the memory of the project and how to check that it works.
 
 ## Works with
 
@@ -65,16 +71,16 @@ These skills are part of the framework and are also published on their own, beca
 
 ### In your project
 
-Using the framework adds to your repository only what your work produces: `AGENTS.md` with the block of the framework, `artifact-index.json`, `requests/` for the requests and their files, `docs/artifact-catalog.md`, `questions/` and `tasks/`, the memory of the conversation and of the work, and the folders of the artifacts as they appear (`requirements/`, `test-cases/`, `architecture-decisions/`, `models/` and the rest that the software development domain lists). The framework stays in its own clone.
+The core adds to your repository `AGENTS.md` with the block of the framework, `questions/` and `tasks/`; the cases go with the tests of the project. Each part you add brings its own folder, such as `models/` or `requirements/`. The framework stays in its own clone.
 
 ### Contents
 
 - **The framework** ([knowledge-assembly.md](knowledge-assembly.md)) explains what a communication artifact is and how it is built: who it is for and what for (section 2), the blocks it is made of and the kind of text each one holds (sections 3 and 4), the role that provides it (section 5), and when it must exist and how it evolves (section 6). The set of all the artifacts of a system is its knowledge assembly.
-- **The software development domain** ([domains/software-development.md](domains/software-development.md)) applies the framework to software: which artifacts a software system needs, which role provides each one and which roles require it.
+- **The software development domain** ([domains/software-development.md](domains/software-development.md)) applies the framework to software: which artifacts a software system can need, which are used by default, by condition or when a problem asks for them, and which role provides each one.
 - **Artifact sheets** ([artifacts/](artifacts/)): one sheet per artifact type, with its blocks and how to check each one.
 - **Roles** ([roles/](roles/)): what each role provides, requires and watches.
 - **Skills** ([skills/](skills/)): one [Agent Skill](https://agentskills.io/) per artifact and per role, derived from its sheet, with the scripts the agents run. The full list is in [skill-catalog.md](skill-catalog.md).
-- **Adoption guide** ([docs/adopt.md](docs/adopt.md)): how to adopt the framework in a project, step by step.
+- **Adoption guide** ([docs/adopt.md](docs/adopt.md)): how to adopt the core in a project, step by step. **Adding a part** ([docs/add-parts.md](docs/add-parts.md)): which part solves each problem, and how to start it.
 - **Integrations** ([agents/](agents/), [hooks/](hooks/)): one subagent per role and a hook that keeps decisions with people, for the agents that support them; the adoption guide says how to install them.
 - **Supporting explanations**: [question-driven-conversations.md](question-driven-conversations.md) and [retrieval-and-composition.md](retrieval-and-composition.md).
 - **Glossary** ([glossary.md](glossary.md)): the framework's terms in English and Spanish.
