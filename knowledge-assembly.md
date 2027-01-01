@@ -402,6 +402,16 @@ Inside an artifact, each block is mandatory, conditional or optional, as its she
 
 The warning helps and has a limit: the agent may not recognize a datum or not know a regulation, and it does not replace whoever answers for compliance.
 
+**Regulations of the system.** A regulation can shape the whole system, and not all of them depend on personal data. When a project starts, or when an existing one adopts the framework, the agent opens the question "Which regulations does this system have to consider?" and settles it with the person before the first change that depends on the answer.
+
+- **Questions.** The agent asks for facts, not for regulations, in a single message: in which countries are those who use the system and whoever operates it; which sector it belongs to; which data of people it handles, and whether there are minors, health, payments or biometrics; whether it charges, invoices or keeps receipts; whether it decides something about people automatically; and whether a customer, a contract or a public body sets conditions. "I do not know" is a valid answer and is recorded.
+- **Search.** With the answers it searches official sources and presents a short list: each regulation, why it would apply, what it requires of the system, the source with the date it was consulted, and whether it was checked or is an assumption.
+- **Confirmation.** The person decides which ones are considered; the question records who has to confirm it when legal knowledge is needed, and the reason of each one left out. When none applies, that is recorded too.
+- **Use.** Each accepted requirement becomes a task and, when it can be verified, a case. The warnings about personal or sensitive data start from this list.
+- **Review.** When an answer changes, such as a new country, another kind of data or starting to charge, or when a regulation changes, a new question replaces the part that no longer holds. When a change needs the answer and the question does not exist, the agent asks at that moment.
+
+The agent warns and does not prevent: a personal or trial project can settle it in one line. The list helps not to break a regulation for not knowing it; it does not guarantee compliance, because the search may miss a regulation or find an old version.
+
 ### Scope
 
 - **Work unit:** the artifact describes a bounded part of the work, such as a feature or a change. It has a beginning and an end.

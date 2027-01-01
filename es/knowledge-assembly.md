@@ -1,4 +1,4 @@
-<!-- source: knowledge-assembly.md | source-hash: sha256:2b5cde321681cab600416976c5e065f632b29391e30ffa8a8919322feaaeae85 -->
+<!-- source: knowledge-assembly.md | source-hash: sha256:7a41fc6ede068fdfb8fa7c00656de1865e5b6fed53af5205b77aa3a47d487fe5 -->
 # Knowledge Assembly
 
 Este marco clasifica los artefactos de comunicación que llevan el conocimiento sobre un sistema. Su objetivo es comunicar, no documentar: tiene éxito cuando quien recibe un artefacto, persona o agente, actúa correctamente con él (sección 1, Éxito de la comunicación). *Sistema* designa aquí, en sentido amplio, aquello sobre lo que tratan los artefactos: un sistema de software, un proceso de una organización o una normativa. La aplicación del marco al desarrollo de software está en [Artefactos del desarrollo de software](domains/software-development.md).
@@ -402,6 +402,16 @@ Dentro de un artefacto, cada bloque es obligatorio, condicional u opcional, como
 - **Decisión.** Decide la persona; el agente avisa y no impide. Cuando la persona decide no seguir algo de lo avisado, queda registrado con su motivo.
 
 El aviso ayuda y tiene un límite: el agente puede no reconocer un dato o no conocer una norma, y no reemplaza a quien responde por el cumplimiento.
+
+**Regulaciones del sistema.** Una norma puede condicionar todo el sistema, y no todas dependen de los datos personales. Al empezar un proyecto, o cuando uno que ya existe adopta el marco, el agente abre la cuestión "¿Qué regulaciones tiene que considerar este sistema?" y la resuelve con la persona antes del primer cambio que dependa de la respuesta.
+
+- **Preguntas.** El agente pregunta hechos, no normas, en un solo mensaje: en qué países están quienes usan el sistema y quien lo opera; de qué sector es; qué datos de personas trata, y si hay menores, salud, pagos o biometría; si cobra, factura o guarda comprobantes; si decide algo sobre personas de forma automática; y si un cliente, un contrato o un organismo público impone condiciones. "No sé" es una respuesta válida y queda registrada.
+- **Búsqueda.** Con las respuestas busca en fuentes oficiales y presenta una lista corta: cada norma, por qué aplicaría, qué le exige al sistema, la fuente con la fecha en que se consultó, y si está comprobada o es una suposición.
+- **Confirmación.** La persona decide cuáles se consideran; la cuestión registra quién tiene que confirmarlo cuando hace falta conocimiento legal, y el motivo de cada una que se descarta. Cuando no aplica ninguna, también se registra.
+- **Uso.** Cada exigencia aceptada pasa a una tarea y, cuando se puede verificar, a un caso. Los avisos sobre datos personales o sensibles parten de esta lista.
+- **Revisión.** Cuando cambia una respuesta, como un país nuevo, otro tipo de dato o empezar a cobrar, o cuando cambia una norma, una cuestión nueva reemplaza la parte que ya no vale. Cuando un cambio necesita la respuesta y la cuestión no existe, el agente pregunta en ese momento.
+
+El agente avisa y no impide: un proyecto personal o de prueba puede resolverla en una línea. La lista ayuda a no quebrantar una norma por desconocerla; no garantiza el cumplimiento, porque la búsqueda puede omitir una norma o encontrar una versión vieja.
 
 ### Alcance
 

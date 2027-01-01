@@ -40,6 +40,7 @@ This project uses Knowledge Assembly, in <clone>. Its skills are in <clone>/skil
 - Before changing something, run `python <clone>/skills/question-map/scripts/question_map.py find WORDS` with the topic, and `find --path FOLDER` with the folder of the change. When the change contradicts a decision, tell the person and propose a question that replaces it; do not overturn it in silence.
 - When work in a role starts, run `python <clone>/skills/task-map/scripts/task_map.py ready --role <role>` and `python <clone>/skills/signal-log/scripts/signal_log.py list --role <role>`. A problem found in an artifact that another role provides is recorded as a signal for that role with the signal-log skill.
 - Each change lists in its task, in a section Artifacts, the artifacts it creates or updates and the reason of each one (<clone>/domains/software-development.md, section 3, What a change produces).
+- When the project has no question about which regulations the system has to consider, open it with the question-map skill and settle it with the person before the first change that depends on the answer: ask for facts of the system, search official sources and propose the list (<clone>/knowledge-assembly.md, section 6, Regulations of the system).
 - When a change collects, stores, shows or sends personal or sensitive data, say so before doing it and propose how to treat them; when a regulation may apply, say it in a separate and clear message, with its source and who has to confirm it (<clone>/knowledge-assembly.md, section 6, Personal or sensitive data).
 - Agents propose; only a person accepts a decision or moves an artifact to accepted.
 ```
@@ -81,6 +82,8 @@ It answers with the artifacts of each type and their relations: none in a new pr
 **Start the catalog of artifacts.** Ask the agent: *"Create the artifact catalog."* With the artifact-catalog skill it writes `docs/artifact-catalog.md`, the list that tells any agent which artifacts the project has and where; until it exists, the check of the index warns about it.
 
 The other folders appear when their first artifact is written: `requirements/`, `questions/`, `tasks/`, `signals/`, `test-cases/`, `architecture-decisions/`, `models/` and the rest that the domain lists. You do not create them in advance.
+
+**Find out which regulations apply.** Ask the agent: *"Which regulations does this system have to consider?"* It asks you for facts of the system, such as the countries where it is used, its sector, the data of people it handles and whether it charges, searches official sources and proposes a list with what each regulation requires. You decide which ones are considered, and it stays in `questions/` ([regulations of the system](../knowledge-assembly.md#obligation)). It helps not to break a regulation for not knowing it; it does not replace legal advice. A personal or trial project can settle it in one line.
 
 ## 4. If the project already has documentation
 
