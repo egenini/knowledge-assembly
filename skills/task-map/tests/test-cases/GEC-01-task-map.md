@@ -25,11 +25,13 @@ covers: [RF-001, RF-002, RF-003, RF-004, RF-005, RF-006]
 | RF-002, in progress, order and details | C16 |
 | RF-002, by role and by person | C32 |
 | RF-002, released by a signal | C34 |
+| RF-002, missing something to start | C35, C36 |
 | RF-003, waves | C08 |
 | RF-003, diagram of a subtask | C17 |
 | RF-003, in progress | C17 |
 | RF-003, waiting for a blocked task | C25 |
 | RF-003, by role | C32 |
+| RF-003, missing something to start | C37 |
 | RF-004, around the task | C11 |
 | RF-004, parent and dependencies | C18 |
 | RF-004, unknown id | C19 |
@@ -46,6 +48,7 @@ covers: [RF-001, RF-002, RF-003, RF-004, RF-005, RF-006]
 | RF-005, unknown role | C33 |
 | RF-006, open tasks of the component | C30 |
 | RF-006, nothing open | C31 |
+| RF-006, missing something to start | C38 |
 
 ## Preparation
 

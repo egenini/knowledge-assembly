@@ -2,7 +2,7 @@
 id: RF-002
 title: Show where the conversation was left
 status: proposed
-source: C-041, C-056
+source: C-041, C-056, C-072
 related: [RF-003, RF-006]
 ---
 
@@ -22,6 +22,8 @@ As a person or an agent starting a session, I want the active questions grouped 
 6. `--role ROLE` keeps the questions of that role, comparing without case.
 7. Without active questions it says so.
 8. In a project inside others, it adds the decisions of the containing projects; in a project that contains others, the last question worked on may be one of a contained project, and each contained project gets a line with its active questions, its decisions to accept and its last activity.
+
+9. A decided question listed with its pending items, an effect to check or a decision of a containing project carries the notices of its replacement (RF-003), without the text of the new decision.
 
 ## Rules
 
@@ -83,6 +85,12 @@ Then it says there are no active questions
 Given C-001 decided with an Expected effect reviewed on 2999-01-01 and an empty Result, C-002 decided with a Result, C-003 open with an Expected effect, and C-004 decided with the Spanish lines Se espera and Se revisa "al terminar T-001"
 When overview runs
 Then Effects to check lists C-001 with "review: 2999-01-01; expected: …" and C-004 with its event, and not C-002 nor C-003
+
+### Replaced decision
+
+Given C-001 decided with a Pending block and an Expected effect, and C-002 decided, which replaces a part of it
+When overview runs
+Then both entries of C-001 say that C-002 replaced it and in what
 
 ## Scope
 

@@ -1,7 +1,7 @@
 ---
 id: GEC-01
 title: Cases of question-map
-covers: [RF-001, RF-002, RF-003, RF-004, RF-005, RF-006]
+covers: [RF-001, RF-002, RF-003, RF-004, RF-005, RF-006, RF-007]
 ---
 
 # GEC-01 · Cases of question-map
@@ -16,6 +16,7 @@ covers: [RF-001, RF-002, RF-003, RF-004, RF-005, RF-006]
 | RF-001, unknown reference | C04 |
 | RF-001, language | C05 |
 | RF-001, language without questions | C06, C07 |
+| RF-001, lines of the decision | C81, C82 |
 | RF-001, lock between sessions | Not covered |
 | RF-002, last worked on | C08 |
 | RF-002, ready to resume | C09 |
@@ -26,14 +27,20 @@ covers: [RF-001, RF-002, RF-003, RF-004, RF-005, RF-006]
 | RF-002, role | C15 |
 | RF-002, nothing active | C16 |
 | RF-002, effects to check | C55 |
+| RF-002, replaced decision | C67 |
 | RF-003, path from the root | C17 |
 | RF-003, dependencies | C18 |
 | RF-003, around it | C19 |
 | RF-003, its warnings | C20, C21 |
 | RF-003, unknown id | C22 |
+| RF-003, replaced decision | C59 to C63, C73 |
+| RF-003, decision under review | C64, C65 |
+| RF-003, replacement in turn | C66, C71 |
+| RF-003, reason and who can change it | C89, C90 |
 | RF-004, graph and table | C23 |
 | RF-004, sections | C24 |
 | RF-004, output | C25 |
+| RF-004, replaced decisions | C68 |
 | RF-005, clean project | C26 |
 | RF-005, each finding | C27 to C35, C37, C38; dependency outside in C46; project keys in C39, C48 |
 | RF-005, external wait | C36 |
@@ -41,6 +48,8 @@ covers: [RF-001, RF-002, RF-003, RF-004, RF-005, RF-006]
 | RF-005, file problems | C38 |
 | RF-005, errors first, and the labels in context | C50, C51 |
 | RF-005, expected effect | C56, C57, C58 |
+| RF-005, reason and who can change it | C83 to C88, C100 |
+| RF-005, findings of the Replaces block | C69, C70, C72; replacement outside in C79 |
 | RF-006, parent and undeclared key | C39 |
 | RF-006, declare the key | C40 |
 | RF-006, invalid key | C41 |
@@ -49,6 +58,14 @@ covers: [RF-001, RF-002, RF-003, RF-004, RF-005, RF-006]
 | RF-006, select a project | C45 |
 | RF-006, dependency outside | C46, C47 |
 | RF-006, duplicate key | C48 |
+| RF-006, replacement across projects | C74 to C78 |
+| RF-006, invalid replacement across projects | C79, C80 |
+| RF-007, by words | C91, C92 |
+| RF-007, by folder | C93, C94, C95 |
+| RF-007, words and folder | C96 |
+| RF-007, no results | C97, C98 |
+| RF-007, replaced decision | C99 |
+| RF-007, nested projects | C101, C102, C103 |
 | RF-006, folders skipped by default | C52 |
 | RF-006, the skip field | C53, C54 |
 

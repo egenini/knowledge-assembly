@@ -8,7 +8,7 @@ results = []
 
 
 def case(name, ok, detail=""):
-    results.append(ok)
+    results.append(bool(ok))
     print(("PASS " if ok else "FAIL ") + name + ("" if ok else " -- " + detail))
 
 
@@ -364,7 +364,7 @@ task(root, "T-001", "Closed", component="ui", status="done", evidence="ok")
 code, out = run(root, "--lang", "es", "todo", "ui/")
 written = (root / "ui" / "TODO.md").read_text(encoding="utf-8")
 case("C31 RF-006 todo of a component without open tasks writes every group as empty",
-     code == 0 and written.startswith("# Trabajo abierto de ui") and written.count("Ninguna.") == 5, written)
+     code == 0 and written.startswith("# Trabajo abierto de ui") and written.count("Ninguna.") == 6, written)
 
 # C32 ready and plan by role and by person
 root = project()
@@ -414,6 +414,31 @@ _, after = run(root, "ready")
 case("C34 RF-002 a task stopped by a signal is reported as released when the signal is resolved",
      "released by S-004" in before and "S-004 is resolved" not in before
      and "S-004 is resolved: read it and return the task to pending." in after, before + after)
+
+# C35 to C38 what a task needs to start (C-073)
+root = project()
+task(root, "T-001", "Complete")
+task(root, "T-002", "No criterion", done_when="", component="ui")
+task(root, "T-003", "Nothing said", order="", done_when="")
+task(root, "T-004", "Waits", depends_on=["T-001"], done_when="")
+task(root, "T-005", "Started", status="in-progress", done_when="")
+code, out = run(root, "ready")
+incomplete = section(out, "Missing something to start")
+case("C35 RF-002 a task without order or done criterion is not ready, and ready says what is missing",
+     "**T-001**" in section(out, "Ready to start") and "T-002" not in section(out, "Ready to start")
+     and re.search(r"\*\*T-002\*\*.*\n  missing: Done when\n", incomplete)
+     and re.search(r"\*\*T-003\*\*.*\n  missing: Order, Done when\n", incomplete), out)
+case("C36 RF-002 a task that waits or is in progress stays in its group",
+     "**T-004**" in section(out, "Waiting for other tasks") and "**T-005**" in section(out, "In progress")
+     and "T-004" not in incomplete and "T-005" not in incomplete, out)
+code, out = run(root, "plan")
+waves = section(out, "Wave 1")
+case("C37 RF-003 plan keeps the incomplete task in its wave and says what is missing",
+     re.search(r"\*\*T-002\*\*.*\n  missing: Done when\n", waves) and "**T-001**" in waves
+     and re.search(r"\*\*T-004\*\*.*\n  missing: Done when\n", section(out, "Wave 2")), out)
+code, out = run(root, "--lang", "es", "todo", "ui")
+case("C38 RF-006 todo shows the same group, here in Spanish",
+     re.search(r"\*\*T-002\*\*.*\n  falta: Terminada cuando\n", section(out, "Les falta algo para empezar")), out)
 
 print("%d of %d cases pass" % (sum(results), len(results)))
 sys.exit(0 if all(results) else 1)

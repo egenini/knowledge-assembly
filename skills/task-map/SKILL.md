@@ -4,7 +4,7 @@ description: Keeps a project's tasks - each a piece of work with a verifiable re
 license: MIT (scripts) and CC-BY-4.0 (text); see LICENSE and LICENSE-CC-BY-4.0.txt
 compatibility: Requires Python 3.8 or later (standard library only).
 metadata:
-  version: "0.4"
+  version: "0.5"
 ---
 
 # Task map
@@ -65,15 +65,19 @@ Use a subtask (`--part-of`) when the part has another role or other skills, its 
 
 ### What can be done
 
-Run `ready`. It lists the tasks ready to start (pending, with every dependency done and no open subtask), the ones in progress, the parents waiting for their subtasks, the tasks waiting for other tasks, and every blocked task with its cause, what releases it and since when. Present each group with its name; pick from the ready ones by priority.
+Run `ready`. It lists the tasks ready to start (pending, with every dependency done, no open subtask, and their order and done criterion written), the ones that would be ready and lack their order or their criterion, with what is missing, the ones in progress, the parents waiting for their subtasks, the tasks waiting for other tasks, and every blocked task with its cause, what releases it and since when. Present each group with its name; pick from the ready ones by priority.
 
 When work in a role starts, run `ready --role ROLE`; `ready --person NAME` lists the tasks of every role that person exercises, read from the roles file of the project (see Roles of the project), plus the ones assigned to them. `plan` takes the same filters; filtered, it prints the plan and does not write `tasks/PLAN.md`.
 
 ### Work on a task
 
-1. Set `status` to `in-progress` and add a Log entry.
-2. Follow the order; tick the steps as they are done.
-3. When it is done, write the Evidence, set `status` to `done` and add a Log entry. `check` rejects `done` without evidence.
+1. Before starting, look in the order and in Done when for what you would have to guess: what is left out, which number or condition is missing, and which word admits two readings ("fast", "etc.", "the users"). The script only sees that the blocks have text.
+   - What the sources answer (the trigger, the decisions, the code), write it in the order or in Done when, with a Log entry.
+   - What they do not answer, ask whoever gave the order, in a single message. When the answer does not come in the conversation, block the task (`ambiguity` or `missing`; see When a task stops).
+   - When there is nothing to clarify, start without reporting the review.
+2. Set `status` to `in-progress` and add a Log entry.
+3. Follow the order; tick the steps as they are done.
+4. When it is done, write the Evidence, set `status` to `done` and add a Log entry. `check` rejects `done` without evidence.
 
 ### When a task stops
 

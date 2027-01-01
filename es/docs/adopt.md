@@ -1,4 +1,4 @@
-<!-- source: docs/adopt.md | source-hash: sha256:78e2b60539d84d04de6ac54dbe5ca1a283bd3fc61d15a9ee85709c531de74077 -->
+<!-- source: docs/adopt.md | source-hash: sha256:78f4428f9fa7a8680d18e1f7aa2baa935e9b110c5eae22df930fa96ea4915afb -->
 # Adoptar Knowledge Assembly en un proyecto
 
 No escribís los artefactos: decís qué necesitás, respondés lo que el agente pregunta y aceptás o rechazás lo que propone. Esta guía te lleva, paso a paso, de un proyecto que no usa el [marco](../knowledge-assembly.md) a uno donde cualquier agente de IA encuentra el conocimiento del sistema, recibe un pedido con sus archivos y hace un primer cambio chico con solo los artefactos que ese cambio necesita. Está escrita para una persona y para un agente: un agente puede seguirla para preparar el proyecto, y vos confirmás cada paso.
@@ -38,6 +38,7 @@ This project uses Knowledge Assembly, in <clone>. Its skills are in <clone>/skil
 
 - At the start of a session, run `python <clone>/skills/request-intake/scripts/request_map.py list`; what is in the inbox and every request in status received is taken by Analysis with the request-intake skill.
 - To resume work, run `python <clone>/skills/question-map/scripts/question_map.py overview` and `python <clone>/skills/task-map/scripts/task_map.py ready`.
+- Before changing something, run `python <clone>/skills/question-map/scripts/question_map.py find WORDS` with the topic, and `find --path FOLDER` with the folder of the change. When the change contradicts a decision, tell the person and propose a question that replaces it; do not overturn it in silence.
 - When work in a role starts, run `python <clone>/skills/task-map/scripts/task_map.py ready --role <role>` and `python <clone>/skills/signal-log/scripts/signal_log.py list --role <role>`. A problem found in an artifact that another role provides is recorded as a signal for that role with the signal-log skill.
 - Each change lists in its task, in a section Artifacts, the artifacts it creates or updates and the reason of each one (<clone>/domains/software-development.md, section 3, What a change produces).
 - Agents propose; only a person accepts a decision or moves an artifact to accepted.

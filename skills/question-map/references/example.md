@@ -43,6 +43,11 @@ The same question, once decided, adds:
 
 The public API version goes in the Api-Version header, and the gateway routes by that header (ADR-09).
 
+- Reason: the external clients migrate at different times, and the routes stay the same for all of them.
+- Can be changed by: Architecture, after telling the two external clients
+- Applies to: services/api, docs/api
+- Reconsider if: a client cannot send its own headers
+
 ## Log
 
 - 2026-12-05: C-015 decided. Resumed; the header version is proposed.

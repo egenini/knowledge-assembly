@@ -23,7 +23,17 @@ SECTIONS = {
     "log": {"en": "Log", "es": "Registro"},
     "pending": {"en": "Pending", "es": "Pendientes"},
     "effect": {"en": "Expected effect", "es": "Efecto esperado"},
+    "replaces": {"en": "Replaces", "es": "Reemplaza"},
 }
+# Lines of the Decision block that go with its answer (C-071), with their label per language.
+DECISION_LINES = {
+    "reason": {"en": "Reason", "es": "Motivo"},
+    "changer": {"en": "Can be changed by", "es": "La puede cambiar"},
+    "applies": {"en": "Applies to", "es": "Se aplica a"},
+    "reconsider": {"en": "Reconsider if", "es": "Se reconsidera si"},
+}
+# The ones a decision needs: new leaves their place and check asks for them. The others are optional (C-074).
+DECISION_REQUIRED = ("reason", "changer")
 # Lines of the Expected effect block (C-056), with their label per language.
 EFFECT_LINES = {
     "signal": {"en": "Signal", "es": "Señal"},

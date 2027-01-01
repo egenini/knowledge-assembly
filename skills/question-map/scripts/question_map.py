@@ -23,6 +23,7 @@ projects that contain it.
 Commands:
     new "question" [--arises-from C-001] [--depends-on C-002,product/C-003] [--role ROLE]
     overview [--role ROLE]
+    find WORDS [--path FOLDER]
     context C-001
     map
     check [--all]
@@ -34,9 +35,11 @@ import datetime
 import os
 import re
 import sys
+import unicodedata
 
 from file_store import FileStore
-from question_model import ID_PATTERN, PROJECT_KEY_PATTERN, EFFECT_LINES, SECTIONS, qualify, split_ref
+from question_model import (DECISION_LINES, DECISION_REQUIRED, EFFECT_LINES, ID_PATTERN, PROJECT_KEY_PATTERN, SECTIONS, qualify,
+                            split_ref)
 
 DEFAULT_FOLDER = "questions"
 LANG_ENV_VAR = "QUESTION_MAP_LANG"
@@ -74,10 +77,23 @@ TEXTS = {
         "issue.waiting_without_dependencies": "{id}: is waiting with no declared dependencies; its current state must name by its id what it waits for (a task, an artifact).",
         "issue.pending_is_decision": "{id}: the pending item \"{item}\" asks for a decision; it is a question: open it with new --arises-from {id} and remove it from Pending.",
         "issue.missing_decision": "{id}: is {status} and has no Decision block.",
+        "issue.decision_incomplete": "{id}: its decision does not say {missing}.",
         "issue.empty_current_state": "{id}: is {status} and its current state is empty.",
         "issue.effect_overdue": "{id}: the review of its expected effect was due on {date} and it has no result.",
         "issue.effect_incomplete": "{id}: its expected effect does not say {missing}.",
         "issue.cycle": "Circular dependency: {cycle}.",
+        "issue.replaces_unknown": "{id}: replaces {ref}, which does not exist.",
+        "issue.replaces_self": "{id}: replaces itself.",
+        "issue.replaces_outside": "{id}: replaces {ref}, which is neither in this project, nor in one that contains it, nor in one it contains; that replacement belongs to a project that contains both.",
+        "issue.replaces_cycle": "Circular replacement: {cycle}.",
+        "issue.replaces_unreadable": "{id}: the line \"{item}\" of Replaces does not start with the id of a question.",
+        "issue.replaces_without_part": "{id}: does not say what it replaces of {ref}.",
+        "replaces.decided": "Replaced by: {question} ({ref}). What it replaces: {part}.",
+        "replaces.review": "Under review in: {question} ({ref}, {status}). What it may replace: {part}. It stays in force meanwhile.",
+        "replaces.new_decision": "New decision: {decision}",
+        "replaces.no_part": "not stated",
+        "context.replacements": "Changes to its decision",
+        "map.replacements": "Decisions replaced or under review",
         "issue.dependency_outside": "{id}: depends on {ref}, which is neither in this project nor in a project that contains it; that question belongs to a project that contains both.",
         "issue.undeclared_key": "The project {path} has no declared key; it uses the name of its folder. Declare it with: project --key KEY.",
         "issue.bad_key": "The project key '{key}' must use lowercase letters, digits and hyphens only.",
@@ -116,6 +132,10 @@ TEXTS = {
         "context.current_state": "Current state",
         "context.project": "Project: {path}.",
         "context.ancestor_decisions": "Decisions of the projects that contain this one",
+        "find.title": "Decisions about {what}",
+        "find.path": "the folder {path}",
+        "find.none": "No decision found. A decision may use other words: try fewer words or a synonym.",
+        "find.without_path": "{count} more decisions do not say which folders they apply to; search them by words.",
         "overview.title": "Where we left off",
         "overview.ancestor_decisions": "Decisions of the projects that contain this one",
         "overview.children": "Contained projects",
@@ -153,10 +173,23 @@ TEXTS = {
         "issue.waiting_without_dependencies": "{id}: está en espera sin dependencias declaradas; el estado actual debe nombrar por su id lo que espera (una tarea, un artefacto).",
         "issue.pending_is_decision": "{id}: el pendiente \"{item}\" pide una decisión; es una cuestión: abrirla con new --arises-from {id} y quitarla de Pendientes.",
         "issue.missing_decision": "{id}: está {status} y no tiene bloque Decisión.",
+        "issue.decision_incomplete": "{id}: su decisión no dice {missing}.",
         "issue.empty_current_state": "{id}: está {status} y su estado actual está vacío.",
         "issue.effect_overdue": "{id}: la revisión de su efecto esperado vencía el {date} y no tiene resultado.",
         "issue.effect_incomplete": "{id}: su efecto esperado no dice {missing}.",
         "issue.cycle": "Dependencia circular: {cycle}.",
+        "issue.replaces_unknown": "{id}: reemplaza a {ref}, que no existe.",
+        "issue.replaces_self": "{id}: se reemplaza a sí misma.",
+        "issue.replaces_outside": "{id}: reemplaza a {ref}, que no está en este proyecto, ni en uno que lo contenga, ni en uno que este contenga; ese reemplazo pertenece a un proyecto que contenga a ambos.",
+        "issue.replaces_cycle": "Reemplazo circular: {cycle}.",
+        "issue.replaces_unreadable": "{id}: la línea \"{item}\" de Reemplaza no empieza con el id de una cuestión.",
+        "issue.replaces_without_part": "{id}: no dice qué reemplaza de {ref}.",
+        "replaces.decided": "Reemplazada por: {question} ({ref}). Qué reemplaza: {part}.",
+        "replaces.review": "En revisión en: {question} ({ref}, {status}). Qué puede reemplazar: {part}. Mientras tanto sigue vigente.",
+        "replaces.new_decision": "Decisión nueva: {decision}",
+        "replaces.no_part": "no lo dice",
+        "context.replacements": "Cambios a su decisión",
+        "map.replacements": "Decisiones reemplazadas o en revisión",
         "issue.dependency_outside": "{id}: depende de {ref}, que no está en este proyecto ni en uno que lo contenga; esa cuestión pertenece a un proyecto que contenga a ambos.",
         "issue.undeclared_key": "El proyecto {path} no tiene clave declarada; usa el nombre de su carpeta. Se declara con: project --key CLAVE.",
         "issue.bad_key": "La clave de proyecto '{key}' usa solo minúsculas, dígitos y guiones.",
@@ -195,6 +228,10 @@ TEXTS = {
         "context.current_state": "Estado actual",
         "context.project": "Proyecto: {path}.",
         "context.ancestor_decisions": "Decisiones de los proyectos que contienen a este",
+        "find.title": "Decisiones sobre {what}",
+        "find.path": "la carpeta {path}",
+        "find.none": "No se encontró ninguna decisión. Puede estar escrita con otras palabras: probar con menos palabras o con un sinónimo.",
+        "find.without_path": "Otras {count} decisiones no dicen a qué carpetas se aplican; buscarlas por palabras.",
         "overview.title": "Dónde nos quedamos",
         "overview.ancestor_decisions": "Decisiones de los proyectos que contienen a este",
         "overview.children": "Proyectos contenidos",
@@ -223,7 +260,8 @@ ERROR, WARNING = "error", "warning"
 # What breaks the graph or the format is an error; what asks for a review is a warning (C-052).
 ERROR_ISSUES = {"issue.no_id", "issue.duplicate_id", "issue.bad_id", "issue.unknown_status", "issue.unknown_origin",
                 "issue.self_dependency", "issue.unknown_dependency", "issue.dependency_outside", "issue.cycle",
-                "issue.bad_key", "issue.duplicate_key"}
+                "issue.bad_key", "issue.duplicate_key", "issue.replaces_unknown", "issue.replaces_self",
+                "issue.replaces_outside", "issue.replaces_cycle"}
 
 
 class Issue(str):
@@ -379,29 +417,41 @@ def local_ref(ref, project):
     return local_id if not path or path == project.path else None
 
 
-def find_cycles(project, texts):
-    questions = project.questions
+def find_cycles(project, texts, targets_of, issue_name):
+    """Cycles that pass through a question of the project, following the (project, question) pairs targets_of gives."""
     issues, state = [], {}
 
-    def visit(node_id, stack):
-        state[node_id] = "visiting"
-        stack.append(node_id)
-        for ref in questions[node_id].depends_on:
-            dependency = local_ref(ref, project)
-            if dependency not in questions:
-                continue
-            if state.get(dependency) == "visiting":
-                cycle = stack[stack.index(dependency):] + [dependency]
-                issues.append(texts.issue("issue.cycle", cycle=" → ".join(cycle)))
-            elif dependency not in state:
-                visit(dependency, stack)
+    def visit(owner, q, stack):
+        state[id(q)] = "visiting"
+        stack.append((owner, q))
+        for target_owner, target in targets_of(owner, q):
+            if state.get(id(target)) == "visiting":
+                start = next(index for index, (_, item) in enumerate(stack) if item is target)
+                cycle = stack[start:] + [(target_owner, target)]
+                if any(item_owner is project for item_owner, _ in cycle):
+                    issues.append(texts.issue(issue_name, cycle=" → ".join(
+                        item_owner.label(item.id, project) for item_owner, item in cycle)))
+            elif id(target) not in state:
+                visit(target_owner, target, stack)
         stack.pop()
-        state[node_id] = "done"
+        state[id(q)] = "done"
 
-    for node_id in questions:
-        if node_id not in state:
-            visit(node_id, [])
+    for q in project.questions.values():
+        if id(q) not in state:
+            visit(project, q, [])
     return issues
+
+
+def local_dependencies(project, q):
+    """(project, question) of the dependencies of q in its own project; one on a containing project forms no cycle."""
+    ids = [local_ref(ref, project) for ref in q.depends_on]
+    return [(project, project.questions[item]) for item in ids if item in project.questions]
+
+
+def replaced_questions(project, q):
+    """(project, question) of the other questions that the Replaces block of q names, in any project."""
+    targets = [project.tree.resolve(ref, project) for ref, _ in replaced_parts(q)[0]]
+    return [(owner, target) for owner, target in targets if target is not None and target is not q]
 
 
 def validate_project(project, texts):
@@ -444,8 +494,15 @@ def validate(project, texts):
         for item in pending_items(q):
             if DECISION_WORDING.match(item):
                 issues.append(texts.issue("issue.pending_is_decision", id=q.id, item=shorten(item)))
-        if q.status in ("proposed", "decided") and not q.section("decision"):
+        answer, details, _ = decision_parts(q)
+        if q.status in ("proposed", "decided") and not answer:
             issues.append(texts.issue("issue.missing_decision", id=q.id, status=status))
+        elif q.status == "proposed":
+            # Only while it is proposed: the questions decided before these lines existed stay as they are.
+            missing = [DECISION_LINES[key][texts.language] for key in DECISION_REQUIRED
+                       if not details.get(key) and not (key == "changer" and q.role)]
+            if missing:
+                issues.append(texts.issue("issue.decision_incomplete", id=q.id, missing=", ".join(missing)))
         if q.status in ("open", "waiting") and not q.section("current_state"):
             issues.append(texts.issue("issue.empty_current_state", id=q.id, status=status))
         if q.section("effect"):
@@ -455,7 +512,27 @@ def validate(project, texts):
                 issues.append(texts.issue("issue.effect_incomplete", id=q.id, missing=", ".join(missing)))
             elif effect_pending(q) and DATE_VALUE.match(effect["review"]) and effect["review"][:10] < today():
                 issues.append(texts.issue("issue.effect_overdue", id=q.id, date=effect["review"][:10]))
-    issues.extend(find_cycles(project, texts))
+        issues.extend(validate_replacements(q, project, texts))
+    issues.extend(find_cycles(project, texts, local_dependencies, "issue.cycle"))
+    issues.extend(find_cycles(project, texts, replaced_questions, "issue.replaces_cycle"))
+    return issues
+
+
+def validate_replacements(q, project, texts):
+    """Issues of the Replaces block: each line names an existing question this one may replace, and what part."""
+    issues = []
+    parts, unreadable = replaced_parts(q)
+    for ref, part in parts:
+        owner, target = project.tree.resolve(ref, project)
+        if target is None:
+            issues.append(texts.issue("issue.replaces_unknown", id=q.id, ref=ref))
+        elif target is q:
+            issues.append(texts.issue("issue.replaces_self", id=q.id))
+        elif owner is not project and project not in owner.ancestors() and owner not in project.ancestors():
+            issues.append(texts.issue("issue.replaces_outside", id=q.id, ref=ref))
+        elif not part:
+            issues.append(texts.issue("issue.replaces_without_part", id=q.id, ref=ref))
+    issues.extend(texts.issue("issue.replaces_unreadable", id=q.id, item=shorten(item)) for item in unreadable)
     return issues
 
 
@@ -474,18 +551,49 @@ def today():
     return datetime.date.today().isoformat()
 
 
+def labeled_line(line, lines):
+    """(key, value) of a line that starts with one of the labels of lines, in any language; (None, "") for another."""
+    match = re.match(r"^\s*(?:[-*+]\s+)?(?:\*\*)?([^:*]+?)(?:\*\*)?\s*:(?:\*\*)?\s*(.*)$", line)
+    if match:
+        label = match.group(1).strip().casefold()
+        for key, labels in lines.items():
+            if label in (value.casefold() for value in labels.values()):
+                return key, match.group(2).strip()
+    return None, ""
+
+
 def effect_lines(q):
     """The lines of the Expected effect block by key (C-056), written with their label in any language."""
     found = {}
     for line in q.section("effect").splitlines():
-        match = re.match(r"^\s*(?:[-*+]\s+)?(?:\*\*)?([^:*]+?)(?:\*\*)?\s*:\s*(.*)$", line)
-        if not match:
-            continue
-        label = match.group(1).strip().casefold()
-        for key, labels in EFFECT_LINES.items():
-            if label in (value.casefold() for value in labels.values()):
-                found[key] = match.group(2).strip()
+        key, value = labeled_line(line, EFFECT_LINES)
+        if key:
+            found[key] = value
     return found
+
+
+def decision_parts(q):
+    """The Decision block: (the answer, its reason and who can change it by key, the block without its empty lines).
+
+    new leaves the labels of the two lines empty, so a block with nothing else has no answer yet. A value may
+    go on in indented lines under its label.
+    """
+    answer, details, blocks, current = [], {}, [], None
+    for line in q.section("decision").splitlines():
+        key, value = labeled_line(line, DECISION_LINES)
+        if key:
+            current = key
+            details[key] = value
+            blocks.append((key, [line]))
+        elif current and line.strip() and line[0] in " \t":
+            details[current] = f"{details[current]} {line.strip()}".strip()
+            blocks[-1][1].append(line)
+        else:
+            current = None
+            answer.append(line)
+            blocks.append((None, [line]))
+    shown = [line for key, lines in blocks if key is None or details[key] for line in lines]
+    return "\n".join(answer).strip(), details, "\n".join(shown).strip()
 
 
 def effect_pending(q):
@@ -493,10 +601,60 @@ def effect_pending(q):
     return q.status == "decided" and bool(q.section("effect")) and not effect_lines(q).get("result")
 
 
+# A line of the Replaces block: the id of a question, with its project path when it has one, and what is replaced of it.
+REPLACES_ITEM = re.compile(r"^(?:\*\*)?((?:[a-z0-9][a-z0-9-]*/)*C-\d+)\b(?:\*\*)?\s*(?:[·:—–-]\s*)?(.*)$")
+
+
+def replaced_parts(q):
+    """The Replaces block (C-072): ([(reference, what is replaced)], [items that name no question])."""
+    parts, unreadable = [], []
+    for item in list_items(q, "replaces"):
+        match = REPLACES_ITEM.match(item)
+        if match:
+            parts.append((match.group(1), match.group(2).strip().rstrip(".")))
+        else:
+            unreadable.append(item)
+    return parts, unreadable
+
+
+def replacement_notices(q, project, texts, viewer, with_decision=True, seen=()):
+    """What a reader of the decision of q must know: which questions replaced it, or may replace it, and in what.
+
+    A question replaces decisions of its project, of the ones that contain it (a detail found in a module can
+    change a decision of the product) or of the ones it contains, so the search covers all of them. When the new decision was replaced in turn, its notices follow.
+    """
+    lines = []
+    for owner in [project] + project.ancestors() + project.descendants():
+        for other in by_number(owner.questions):
+            if other.status == "discarded" or other is q:
+                continue
+            for ref, part in replaced_parts(other)[0]:
+                if project.tree.resolve(ref, owner)[1] is not q:
+                    continue
+                values = dict(question=other.question, ref=owner.label(other.id, viewer),
+                              part=part or texts.get("replaces.no_part"))
+                if other.status != "decided":
+                    lines.append(texts.get("replaces.review", status=texts.status(other.status), **values))
+                    continue
+                lines.append(texts.get("replaces.decided", **values))
+                new_decision = decision_parts(other)[2]
+                if with_decision and new_decision:
+                    lines.append(indent(texts.get("replaces.new_decision", decision=new_decision)))
+                if id(other) not in seen:
+                    lines += [indent(line) for line in replacement_notices(other, owner, texts, viewer, with_decision,
+                                                                           (*seen, id(q)))]
+    return lines
+
+
 def pending_items(q):
     """The items of the Pending block, without their list markers."""
+    return list_items(q, "pending")
+
+
+def list_items(q, section):
+    """The items of a list block, without their list markers."""
     items = []
-    for line in q.section("pending").splitlines():
+    for line in q.section(section).splitlines():
         match = re.match(r"^\s*(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?(.+)$", line)
         if match:
             items.append(match.group(1).strip())
@@ -605,6 +763,13 @@ def render_map(project, issues, texts):
         lines += [f"## {texts.get('map.proposed')}", ""]
         lines += [f"- {q.id}: {q.question}" for q in proposed]
         lines.append("")
+    replaced = [(q, replacement_notices(q, project, texts, project, with_decision=False)) for q in ordered]
+    if any(notices for _, notices in replaced):
+        lines += [f"## {texts.get('map.replacements')}", ""]
+        for q, notices in replaced:
+            if notices:
+                lines += [f"- {q.id}: {q.question}"] + [indent(f"- {notice.strip()}") for notice in notices]
+        lines.append("")
     if issues:
         lines += [f"## {texts.get('map.warnings')}", ""]
         lines += [f"- {texts.get('severity.' + severity_of(issue))}: {issue}" for issue in ordered_issues(issues)]
@@ -616,12 +781,16 @@ def indent(text, prefix="  "):
     return "\n".join(prefix + line if line.strip() else line for line in text.splitlines())
 
 
-def summary_entry(q, texts, label=None):
-    lines = [f"- **{label or q.id}** · {q.question} — {texts.status(q.status)}."]
-    decision = q.section("decision")
+def summary_entry(q, project, texts, viewer):
+    """Entry of a question of the project, as the viewer project writes its references."""
+    lines = [f"- **{project.label(q.id, viewer)}** · {q.question} — {texts.status(q.status)}."]
+    _, details, decision = decision_parts(q)
     current = q.section("current_state")
     if decision:
         lines.append(indent(f"{texts.get('context.decision')}: {decision}"))
+        if q.role and not details.get("changer"):
+            lines.append(indent(f"- {DECISION_LINES['changer'][texts.language]}: {q.role}"))
+        lines += [indent(notice) for notice in replacement_notices(q, project, texts, viewer)]
     elif current and q.status not in CLOSED_STATUSES:
         lines.append(indent(f"{texts.get('context.current_state')}: {current}"))
     return "\n".join(lines)
@@ -649,6 +818,10 @@ def render_context(project, issues, question_id, texts):
     out = [f"# {texts.get('context.title', id=q.id)}", ""]
     if project.parent is not None or project.children:
         out += [texts.get("context.project", path=project.path), ""]
+    notices = replacement_notices(q, project, texts, project)
+    if notices:
+        out += [f"## {texts.get('context.replacements')}", ""]
+        out += [line if line.startswith(" ") else f"- {line}" for line in notices] + [""]
     out += [f"## {texts.get('context.question')}", "", q.source.strip(), ""]
 
     chain, owner, ref, seen = [], project, q.arises_from, set()
@@ -661,7 +834,7 @@ def render_context(project, issues, question_id, texts):
         owner, ref = origin_project, origin.arises_from
     if chain:
         out += [f"## {texts.get('context.path')}", ""]
-        out += [summary_entry(item, texts, item_project.label(item.id, project)) for item_project, item in reversed(chain)]
+        out += [summary_entry(item, item_project, texts, project) for item_project, item in reversed(chain)]
         out.append("")
 
     if q.depends_on:
@@ -669,7 +842,7 @@ def render_context(project, issues, question_id, texts):
         for ref in q.depends_on:
             owner, target = tree.resolve(ref, project)
             if target is not None:
-                out.append(summary_entry(target, texts, owner.label(target.id, project)))
+                out.append(summary_entry(target, owner, texts, project))
             else:
                 out.append(f"- **{ref}**: {texts.get('context.missing')}")
         out.append("")
@@ -678,7 +851,7 @@ def render_context(project, issues, question_id, texts):
     decisions = [(owner, item) for owner, item in ancestor_decisions(project) if id(item) not in listed]
     if decisions:
         out += [f"## {texts.get('context.ancestor_decisions')}", ""]
-        out += [summary_entry(item, texts, owner.label(item.id, project)) for owner, item in decisions]
+        out += [summary_entry(item, owner, texts, project) for owner, item in decisions]
         out.append("")
 
     def points_here(owner, ref):
@@ -689,7 +862,7 @@ def render_context(project, issues, question_id, texts):
     children = [(owner, c) for owner, c in related if c.arises_from and points_here(owner, c.arises_from)]
     if children:
         out += [f"## {texts.get('context.children')}", ""]
-        out += [summary_entry(child, texts, owner.label(child.id, project)) for owner, child in children]
+        out += [summary_entry(child, owner, texts, project) for owner, child in children]
         out.append("")
 
     dependents = [(owner, d) for owner, d in related if any(points_here(owner, ref) for ref in d.depends_on)]
@@ -703,6 +876,50 @@ def render_context(project, issues, question_id, texts):
         out += [f"## {texts.get('map.warnings')}", ""]
         out += [f"- {texts.get('severity.' + severity_of(issue))}: {issue}" for issue in ordered_issues(own_issues)] + [""]
     return "\n".join(out)
+
+
+def fold(text):
+    """Text without accents or case, to compare words."""
+    decomposed = unicodedata.normalize("NFKD", text)
+    return "".join(char for char in decomposed if not unicodedata.combining(char)).casefold()
+
+
+def applies_to(details):
+    """The folders of the Applies to line of a decision, separated by commas."""
+    return [item.strip().strip("`").strip() for item in details.get("applies", "").split(",") if item.strip().strip("`").strip()]
+
+
+def render_find(project, texts, words, path=""):
+    """Decisions, accepted or proposed, that have every word and apply to the folder (C-074).
+
+    They come from the project, the ones that contain it and the ones it contains. A decision applies to the
+    folder when it names it, a folder that contains it or one inside it.
+    """
+    wanted = [fold(word) for word in words]
+    folder = project.store.locate(path) if path else None
+    found, without_path = [], 0
+    for owner, q in related_questions(project):
+        answer, details, _ = decision_parts(q)
+        if q.status not in ("decided", "proposed") or not answer:
+            continue
+        text = fold(f"{q.question}\n{q.section('decision')}")
+        if not all(word in text for word in wanted):
+            continue
+        if folder is not None:
+            folders = [owner.store.locate(item) for item in applies_to(details)]
+            if not folders:
+                without_path += 1
+                continue
+            if not any(item[:len(folder)] == folder or folder[:len(item)] == item for item in folders):
+                continue
+        found.append(summary_entry(q, owner, texts, project))
+    what = [" ".join(words)] if words else []
+    what += [texts.get("find.path", path=path)] if path else []
+    out = [f"# {texts.get('find.title', what=', '.join(what))}", ""]
+    out += found or [texts.get("find.none")]
+    if without_path:
+        out += ["", texts.get("find.without_path", count=without_path)]
+    return "\n".join(out + [""])
 
 
 def overview_entry(q, project, texts, viewer=None):
@@ -783,7 +1000,9 @@ def render_overview(project, texts, role=None):
     if closed_with_pending:
         out += [f"## {texts.get('overview.closed_pending')}", ""]
         for q in closed_with_pending:
-            out += [f"- {q.question} ({q.id}) — {texts.status(q.status)}.", indent(q.section("pending")), ""]
+            out.append(f"- {q.question} ({q.id}) — {texts.status(q.status)}.")
+            out += [indent(notice) for notice in replacement_notices(q, project, texts, project, with_decision=False)]
+            out += [indent(q.section("pending")), ""]
     effects = sorted((q for q in selected if effect_pending(q)), key=lambda item: effect_lines(item).get("review", ""))
     if effects:
         out += [f"## {texts.get('overview.effects')}", ""]
@@ -791,11 +1010,14 @@ def render_overview(project, texts, role=None):
             effect = effect_lines(q)
             out += [f"- {q.question} ({q.id})", indent(texts.get("overview.effect_entry", review=(effect.get("review") or "—").rstrip("."),
                                                                   expected=(effect.get("expected") or "—").rstrip(".")))]
+            out += [indent(notice) for notice in replacement_notices(q, project, texts, project, with_decision=False)]
         out.append("")
     decisions = ancestor_decisions(project, role)
     if decisions:
         out += [f"## {texts.get('overview.ancestor_decisions')}", ""]
-        out += [f"- {q.question} ({owner.label(q.id, project)})" for owner, q in decisions]
+        for owner, q in decisions:
+            out.append(f"- {q.question} ({owner.label(q.id, project)})")
+            out += [indent(notice) for notice in replacement_notices(q, owner, texts, project, with_decision=False)]
         out.append("")
     if project.children:
         out += [f"## {texts.get('overview.children')}", ""]
@@ -915,6 +1137,9 @@ def main():
 
     overview_parser = commands.add_parser("overview", help="active questions, most recent first, to resume without an id")
     overview_parser.add_argument("--role", default="", help="show only the questions of this role")
+    find_parser = commands.add_parser("find", help="decisions, accepted or proposed, that affect a change, by words or by folder")
+    find_parser.add_argument("words", nargs="*", help="words the question or its decision must have, without regard to case or accents")
+    find_parser.add_argument("--path", default="", help="folder, relative to the project root, the decisions apply to")
     commands.add_parser("map", help="regenerate MAP.md")
     check_parser = commands.add_parser("check", help="validate questions; exit code 1 when there are errors")
     check_parser.add_argument("--all", action="store_true", help="validate every project of the tree, from the top project down")
@@ -968,6 +1193,11 @@ def main():
         sys.exit(1 if errors else 0)
     elif args.command == "overview":
         print(render_overview(project, texts, args.role.strip() or None))
+    elif args.command == "find":
+        words = " ".join(args.words).split()
+        if not words and not args.path.strip():
+            parser.error("find needs words, --path or both")
+        print(render_find(project, texts, words, args.path.strip()))
     elif args.command == "context":
         questions, issues = load_and_validate(project, texts)
         if args.id not in questions:

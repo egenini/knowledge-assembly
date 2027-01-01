@@ -38,7 +38,8 @@ The Question corresponds to the *issue* of IBIS (*Issue-Based Information System
 | **Context** | Why the question arose and what originated it. | Argumentative | Informative | Context/Explanation | Mandatory |
 | **Current state** | Where the work was left, what is missing and what it waits for from other questions or, by its id, from a task or an artifact. It is rewritten in each session and when a block of work ends. | Descriptive | Informative | Brief statement | Mandatory while the question is open or waiting |
 | **Positions** | The possible answers, with their arguments for and against. | Descriptive | Informative | Comparison table or list of positions with their arguments | Conditional: there is more than one viable answer |
-| **Decision** | The chosen answer and, when applicable, the reference to the artifact into which it is integrated. | Descriptive | Declarative | Statement | Conditional: the question is proposed or decided |
+| **Decision** | The chosen answer, its reason, who can change it and, when applicable, the folders it applies to, what would make it be reconsidered and the reference to the artifact into which it is integrated. | Descriptive | Declarative | Statement, and labeled lines: Reason, Can be changed by, Applies to, Reconsider if | Conditional: the question is proposed or decided |
+| **Replaces** | The decisions of other questions that this one replaces, in whole or in part, or may replace while it is not decided. | Descriptive | Declarative | List: the identifier of each question and what is replaced of it | Conditional: the answer changes a decision already accepted |
 | **Log** | What happened in the question: openings, questions that arise, progress, proposals and acceptances. | Narrative | Informative | Dated chronological entries | Mandatory |
 | **Pending** | The tasks that remain to be done within the question, even after it is decided, such as integrating the decision into another artifact. When the project keeps tasks in a task tool, each item is the id of its task, whose trigger is the question. | Instructive | Appellative | List | Optional |
 | **Expected effect** | What the decision is expected to improve: the signal that triggered it with its starting point, the change, the expected result as an observable condition, when it is reviewed (a date or an event) and, once reviewed, the result. | Descriptive | Declarative | List of labeled lines: Signal, Change, Expected, Review, Result | Conditional: the decision changes something whose effect must be checked, such as a sheet, a role or a skill of the framework |
@@ -54,7 +55,8 @@ The Question corresponds to the *issue* of IBIS (*Issue-Based Information System
 | **Context** | Section `## Context` / `## Contexto` |
 | **Current state** | Section `## Current state` / `## Estado actual` |
 | **Positions** | Section `## Positions` / `## Posiciones` |
-| **Decision** | Section `## Decision` / `## Decisión` |
+| **Decision** | Section `## Decision` / `## Decisión`, with the lines `- Reason:` and `- Can be changed by:` and, optional, `- Applies to:` and `- Reconsider if:` (`Motivo`, `La puede cambiar`, `Se aplica a`, `Se reconsidera si`) |
+| **Replaces** | Section `## Replaces` / `## Reemplaza`, with one line per question: `- C-NNN · what is replaced` |
 | **Log** | Section `## Log` / `## Registro` |
 | **Pending** | Section `## Pending` / `## Pendientes` |
 | **Expected effect** | Section `## Expected effect` / `## Efecto esperado`, with the lines `- Signal:`, `- Change:`, `- Expected:`, `- Review:` and `- Result:` (`Señal`, `Cambio`, `Se espera`, `Se revisa`, `Resultado`) |
@@ -74,7 +76,8 @@ The question map (`questions/MAP.md`) is generated from the headers: each questi
 | **Context** | The conversation; the question it arises from | Someone who did not take part in the conversation understands why the question had to be raised. |
 | **Current state** | The conversation of the last session | Whoever resumes knows what to do next without reading the previous conversation. |
 | **Positions** | The conversation between the roles | Each position is a viable answer and carries its arguments. |
-| **Decision** | Positions block; conversation between the roles | It is an affirmative sentence that answers the question. |
+| **Decision** | Positions block; conversation between the roles | It is an affirmative sentence that answers the question. The reason lets whoever did not take part in the conversation explain the choice. Who can change it is a person or a role; when it is not written, it is the role that owns the topic. |
+| **Replaces** | The decisions already accepted; Decision block | Each line names an existing question of the project, of one that contains it or of one it contains, and says what part is replaced, or the whole decision. |
 | **Log** | The conversation between the roles | Each entry carries its date and tells a fact. |
 | **Pending** | Current state block; Decision block | Each pending item is a verifiable action that needs no conversation to be resolved. |
 | **Expected effect** | The signal that triggered the question; Decision block; the observation after the change | The expected result is a condition someone can observe; Review is a date YYYY-MM-DD or a nameable event; Result stays empty until the review and then says whether it was met, with the date and what was observed. |
@@ -83,7 +86,8 @@ The question map (`questions/MAP.md`) is generated from the headers: each questi
 
 - One question per Question. A topic that raises a new question is a new Question, which arises from the one that raised it.
 - Opening a question that arises from another does not close the originating question. If the originating question needs the decision of the new one, it moves to waiting and declares it in `depends-on`.
-- The decision of a decided question is kept. A change of decision is a new question that arises from the previous one.
+- The decision of a decided question is kept. A change of decision is a new question that names the previous one in its Replaces block. The question-map tool shows the notice next to the previous decision: under review, and still in force, while the new question is not decided; replaced, with the new decision, once it is. The previous question is not modified.
+- Before changing something, the agent looks for the decisions that affect it, by words or by folder (`find`). When the change contradicts one, it tells the person and proposes a question that replaces it.
 - An agent leaves the decision in the proposed state; it moves to decided when a person with authority over the topic accepts it (section 5 of the framework).
 - The `role` field names the role that owns the topic, taken from the table of roles of the domain. Whoever resumes the question takes the point of view of that role with its skill (`<role>-role`) when it exists, and the contribution of another role is labeled in the Log with the name of that role. The field stays empty when the topic has no owning role, such as the questions about the framework itself.
 - The question-map skill works outside the framework: the `role` field is free text and the script does not validate it. What belongs to the framework (the table of roles and the role skills) is in this sheet.

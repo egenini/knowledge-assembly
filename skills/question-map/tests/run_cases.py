@@ -371,5 +371,242 @@ case("C58 RF-005 the warnings of the expected effect in Spanish",
      "C-005: la revisión de su efecto esperado vencía el 2020-01-01 y no tiene resultado." in out
      and "C-006: su efecto esperado no dice Se espera, Se revisa." in out, out)
 
+# Reason of the decision and who can change it (C-071)
+
+d = folder()
+run(d, "new", "New one?")
+text = (d / "questions/C-001-new-one.md").read_text(encoding="utf-8")
+case("C81 RF-001 new leaves the place for the reason and for who can change the decision",
+     re.search(r"^## Decision\n\n- Reason:\n- Can be changed by:\n", text, re.M), text)
+run(d, "new", "¿Otra?", lang="es")
+text = (d / "questions/C-002-otra.md").read_text(encoding="utf-8")
+case("C82 RF-001 the same in Spanish", "- Motivo:\n- La puede cambiar:\n" in text, text)
+code, out = run(d, "check")
+case("C83 RF-005 the empty lines of a new question give no finding about its decision",
+     "decision" not in out.lower() and "0 errors" in out, out)
+
+d = folder()
+EMPTY_LINES = "- Reason:\n- Can be changed by:"
+question(d, "C-001", "No reason?", status="proposed", decision="Use A.\n\n" + EMPTY_LINES)
+question(d, "C-002", "With a role?", status="proposed", role="Architecture", decision="Use B.\n\n- Reason: it is simpler.")
+question(d, "C-003", "Complete?", status="proposed", decision="Use C.\n\n- **Motivo**: es simple.\n- **La puede cambiar:** Ana")
+question(d, "C-004", "Only the lines?", status="proposed", decision=EMPTY_LINES)
+question(d, "C-005", "Decided before?", status="decided", decision="Use E.")
+question(d, "C-006", "Reason in a list?", status="proposed", role="QA", decision="Use F.\n\n- Reason:\n  - it is faster\n  - it is cheaper")
+code, out = run(d, "check")
+case("C84 RF-005 a proposed decision without its reason or who can change it is warned",
+     code == 0 and "WARNING: C-001: its decision does not say Reason, Can be changed by." in out, out)
+case("C85 RF-005 the role of the question stands for who can change the decision", "C-002" not in out, out)
+case("C86 RF-005 the lines are read in either language, in bold, and with their value in a list below",
+     "C-003" not in out and "C-006" not in out, out)
+case("C87 RF-005 a block with only the empty lines is a missing decision",
+     "WARNING: C-004: is proposed and has no Decision block." in out and "C-004: its decision" not in out, out)
+case("C88 RF-005 a question already decided gives no warning", "C-005" not in out and "0 errors, 2 warnings." in out, out)
+question(d, "C-007", "Child?", arises="C-002")
+question(d, "C-008", "Child of an open one?", arises="C-009")
+question(d, "C-009", "Open one?", decision=EMPTY_LINES)
+parent = section(run(d, "context", "C-007")[1], "Path from the root")
+case("C89 RF-003 a decision shown carries its reason and, without its own line, the role that can change it",
+     "- Reason: it is simpler." in parent and "- Can be changed by: Architecture" in parent, parent)
+parent = section(run(d, "context", "C-008")[1], "Path from the root")
+case("C90 RF-003 the empty lines are not shown as a decision",
+     "Decision:" not in parent and "Current state: Where it was left." in parent, parent)
+
+# Find the decisions that affect a change (C-074)
+
+w = folder()
+question(w, "C-001", "¿Cómo se versiona la API pública?", status="decided",
+         decision="La versión va en el encabezado.\n\n- Motivo: migran en momentos distintos.\n- Se aplica a: `services/api/**`, docs/api")
+question(w, "C-002", "Which database?", status="proposed", decision="Use PostgreSQL for the API.\n\n- Applies to: services")
+question(w, "C-003", "Which API gateway?", decision=EMPTY_LINES)
+question(w, "C-004", "Discarded API one?", status="discarded", decision="Use SOAP.")
+question(w, "C-005", "Which queue?", status="decided", decision="Use a table.")
+code, out = run(w, "find", "VERSION", "publica")
+case("C91 RF-007 find by words ignores case and accents and shows the decision with its lines",
+     code == 0 and "**C-001**" in out and "La versión va en el encabezado." in out and "- Motivo: migran" in out and "C-002" not in out, out)
+code, out = run(w, "find", "api")
+case("C92 RF-007 find covers the accepted and the proposed decisions, with their status, and no others",
+     "**C-001**" in out and re.search(r"\*\*C-002\*\*.*proposed", out) and "C-003" not in out and "C-004" not in out, out)
+code, out = run(w, "find", "--path", "services/api/v2")
+case("C93 RF-007 find by folder takes the decisions of a folder that contains it",
+     "**C-001**" in out and "**C-002**" in out and "1 more decisions do not say which folders" in out and "C-005" not in out, out)
+code, out = run(w, "find", "--path", "docs")
+case("C94 RF-007 find by folder takes the decisions of a folder inside it, and not the ones of another",
+     "**C-001**" in out and "C-002" not in out, out)
+code, out = run(w, "find", "--path", "services/api-old")
+case("C95 RF-007 a folder whose name only starts the same is another folder", "C-001" not in out and "**C-002**" in out, out)
+code, out = run(w, "find", "postgresql", "--path", "services\\api")
+case("C96 RF-007 words and folder are used together", "**C-002**" in out and "C-001" not in out, out)
+code, out = run(w, "find", "kafka")
+case("C97 RF-007 without results it says so and suggests other words", code == 0 and "No decision found." in out and "synonym" in out, out)
+code, out = run(w, "find")
+case("C98 RF-007 find without words or folder is an error", code != 0 and "find needs words" in out, out)
+question(w, "C-006", "New queue?", status="decided", decision="Use a broker.")
+with_effect(w, "C-006", ["- C-005 · the whole decision"], heading="Replaces")
+code, out = run(w, "find", "table")
+case("C99 RF-007 a decision found carries the notice of its replacement", "Replaced by: New queue? (C-006)" in out, out)
+code, out = run(w, "check")
+case("C100 RF-005 Applies to and Reconsider if are optional", "Applies" not in out and "Reconsider" not in out, out)
+
+top = folder("product")
+question(top, "C-001", "Product log format?", status="decided", decision="Use JSON logs.\n\n- Applies to: module-a/src")
+run(top, "project", "--key", "product")
+run(top, "map")
+child = top / "module-a"
+child.mkdir()
+question(child, "C-001", "Module log level?", status="decided", decision="Use info logs.\n\n- Applies to: src/core")
+run(child, "project", "--key", "mod-a")
+code, out = run(child, "find", "logs")
+case("C101 RF-007 find covers the projects that contain the current one", "**product/C-001**" in out and "**C-001**" in out, out)
+code, out = run(child, "find", "--path", "src")
+case("C102 RF-007 the folders of each decision are relative to its own project", "**product/C-001**" in out and "**C-001**" in out, out)
+code, out = run(top, "find", "--path", "module-a/src/core")
+case("C103 RF-007 the same from the containing project", "**C-001**" in out and "**product/mod-a/C-001**" in out, out)
+
+# Replacements (C-072)
+
+
+def replaces(root, qid, *lines, heading="Replaces"):
+    with_effect(root, qid, ["- " + line for line in lines], heading=heading)
+
+
+r = folder()
+question(r, "C-001", "Old one?", status="decided", decision="Use A and B.")
+question(r, "C-002", "Other old one?", status="decided", decision="Use C.")
+question(r, "C-003", "Child of the old one?", arises="C-001")
+question(r, "C-004", "New one?", status="decided", decision="Use D.")
+replaces(r, "C-004", "C-001 · the use of B", "C-002 · the whole decision")
+before_text = (r / "questions/C-001-q.md").read_text(encoding="utf-8")
+code, out = run(r, "context", "C-001")
+case("C59 RF-003 context of a replaced decision says which question replaced it, in what, and the new decision",
+     "Replaced by: New one? (C-004). What it replaces: the use of B." in section(out, "Changes to its decision")
+     and "New decision: Use D." in section(out, "Changes to its decision"), out)
+code, out = run(r, "context", "C-003")
+path_text = section(out, "Path from the root")
+case("C60 RF-003 a replaced decision shown in the path from the root carries its notice",
+     "Decision: Use A and B." in path_text and "Replaced by: New one? (C-004)." in path_text, out)
+code, out = run(r, "context", "C-002")
+case("C61 RF-003 one question replaces parts of several decisions",
+     "What it replaces: the whole decision." in section(out, "Changes to its decision"), out)
+question(r, "C-005", "Another new one?", status="decided", decision="Use E.")
+replaces(r, "C-005", "C-001: the use of A")
+code, out = run(r, "context", "C-001")
+case("C62 RF-003 a decision replaced in parts by several questions shows every notice",
+     "(C-004). What it replaces: the use of B." in out and "(C-005). What it replaces: the use of A." in out, out)
+run(r, "map")
+case("C63 RF-003 the replaced question is not modified",
+     (r / "questions/C-001-q.md").read_text(encoding="utf-8") == before_text)
+
+seen = {}
+for status in ("open", "waiting", "proposed", "discarded"):
+    r = folder()
+    question(r, "C-001", "Old one?", status="decided")
+    question(r, "C-002", "New one?", status=status, current_state="Waits for T-001.")
+    replaces(r, "C-002", "C-001 · one part")
+    seen[status] = section(run(r, "context", "C-001")[1], "Changes to its decision")
+case("C64 RF-003 while the new question is active the old decision is under review and in force",
+     all("Under review in: New one? (C-002, %s). What it may replace: one part. It stays in force meanwhile." % status in seen[status]
+         and "Replaced by" not in seen[status] for status in ("open", "waiting", "proposed")), str(seen))
+case("C65 RF-003 a discarded question gives no notice", seen["discarded"] == "", str(seen))
+
+r = folder()
+question(r, "C-001", "First?", status="decided")
+question(r, "C-002", "Second?", status="decided")
+question(r, "C-003", "Third?", status="decided", decision="The last answer.")
+replaces(r, "C-002", "C-001 · all")
+replaces(r, "C-003", "C-002 · all")
+code, out = run(r, "context", "C-001")
+case("C66 RF-003 when the new decision was replaced in turn, its notice follows",
+     "(C-002)" in section(out, "Changes to its decision") and "New decision: The last answer." in section(out, "Changes to its decision"), out)
+
+r = folder()
+question(r, "C-001", "Old one?", status="decided", pending="- Do something")
+with_effect(r, "C-001", ["- Expected: something", "- Review: 2999-01-01"])
+question(r, "C-002", "New one?", status="decided")
+replaces(r, "C-002", "C-001 · one part")
+code, out = run(r, "overview")
+case("C67 RF-002 overview gives the notice next to the pending tasks and the effects of a replaced decision",
+     "Replaced by: New one? (C-002)" in section(out, "Pending tasks of closed questions")
+     and "Replaced by: New one? (C-002)" in section(out, "Effects to check"), out)
+run(r, "map")
+text = (r / "questions/MAP.md").read_text(encoding="utf-8")
+case("C68 RF-004 the map lists the decisions replaced or under review",
+     "C-001: Old one?" in section(text, "Decisions replaced or under review") and "(C-002)" in section(text, "Decisions replaced or under review"), text)
+code, out = run(r, "check")
+case("C69 RF-005 a complete Replaces block has no findings", code == 0 and "0 errors, 0 warnings." in out, out)
+
+r = folder()
+for number in range(1, 6):
+    question(r, "C-00%d" % number, "Number %d?" % number, status="decided")
+replaces(r, "C-001", "C-404 · a part")
+replaces(r, "C-002", "C-002 · a part")
+replaces(r, "C-003", "C-004 · a part")
+replaces(r, "C-004", "C-003 · a part")
+code, out = run(r, "check")
+case("C70 RF-005 a replacement of an unknown question, of itself or in a cycle is an error",
+     code == 1 and "ERROR: C-001: replaces C-404, which does not exist." in out and "ERROR: C-002: replaces itself." in out
+     and "ERROR: Circular replacement: C-003 → C-004 → C-003." in out and "3 errors, 0 warnings." in out, out)
+code, out = run(r, "context", "C-003")
+case("C71 RF-003 a circular replacement does not stop context", code == 0 and "Replaced by: Number 4? (C-004)" in out, out)
+
+r = folder()
+question(r, "C-001", "Old one?", status="decided")
+question(r, "C-002", "New one?", status="decided")
+replaces(r, "C-002", "C-001", "the rule of the names")
+code, out = run(r, "check")
+case("C72 RF-005 a line that does not say what it replaces, or names no question, is warned",
+     code == 0 and "WARNING: C-002: does not say what it replaces of C-001." in out
+     and 'WARNING: C-002: the line "the rule of the names" of Replaces does not start with the id of a question.' in out, out)
+
+r = folder()
+question(r, "C-001", "¿La anterior?", status="decided")
+question(r, "C-002", "¿La nueva?", status="decided")
+replaces(r, "C-002", "C-001 · una parte", heading="Reemplaza")
+code, out = run(r, "context", "C-001", lang="es")
+case("C73 RF-003 the Spanish heading is read and the notice is in Spanish",
+     "Reemplazada por: ¿La nueva? (C-002). Qué reemplaza: una parte." in section(out, "Cambios a su decisión"), out)
+
+top = folder("product")
+question(top, "C-001", "Product decision?", status="decided")
+question(top, "C-002", "New product decision?", status="decided")
+replaces(top, "C-002", "product/mod-a/C-001 · the module rule")
+run(top, "project", "--key", "product")
+run(top, "map")
+child = top / "module-a"
+child.mkdir()
+question(child, "C-001", "Module decision?", status="decided")
+question(child, "C-002", "Module change?", status="decided")
+replaces(child, "C-002", "product/C-001 · a product rule")
+run(child, "project", "--key", "mod-a")
+code, out = run(child, "context", "C-001")
+case("C74 RF-006 a containing project replaces a decision of a contained one",
+     "(product/C-002). What it replaces: the module rule." in section(out, "Changes to its decision"), out)
+code, out = run(top, "check")
+case("C75 RF-006 that replacement is valid", code == 0, out)
+code, out = run(child, "check")
+case("C76 RF-006 a contained project replaces a decision of the project that contains it", code == 0, out)
+code, out = run(top, "context", "C-001")
+case("C77 RF-006 the containing project sees the notice, with the path of the question that replaced its decision",
+     "Replaced by: Module change? (product/mod-a/C-002). What it replaces: a product rule." in section(out, "Changes to its decision"), out)
+sibling = top / "module-b"
+sibling.mkdir()
+question(sibling, "C-001", "Sibling question?")
+run(sibling, "project", "--key", "mod-b")
+code, out = run(sibling, "context", "C-001")
+case("C78 RF-006 another contained project sees the notice next to the decision of the product",
+     "(product/mod-a/C-002). What it replaces: a product rule." in section(out, "Decisions of the projects that contain this one"), out)
+question(sibling, "C-002", "Sibling change?", status="decided")
+replaces(sibling, "C-002", "product/mod-a/C-001 · the module rule")
+code, out = run(sibling, "check")
+case("C79 RF-006 a replacement between projects where none contains the other is an error",
+     code == 1 and "ERROR: C-002: replaces product/mod-a/C-001, which is neither in this project, nor in one that contains it" in out, out)
+question(child, "C-003", "Module third?", status="decided")
+replaces(child, "C-003", "product/C-003 · a part")
+question(top, "C-003", "Product third?", status="decided")
+replaces(top, "C-003", "product/mod-a/C-003 · a part")
+code, out = run(top, "check")
+case("C80 RF-006 a circular replacement between a project and one it contains is an error",
+     code == 1 and "ERROR: Circular replacement: C-003 → product/mod-a/C-003 → C-003." in out, out)
+
 print("%d of %d cases pass" % (sum(results), len(results)))
 sys.exit(0 if all(results) else 1)

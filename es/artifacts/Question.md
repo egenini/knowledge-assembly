@@ -1,4 +1,4 @@
-<!-- source: artifacts/Question.md | source-hash: sha256:8511298fb476059c57c8829a760c7517b3475e2ed603f607249e05f64dda673d -->
+<!-- source: artifacts/Question.md | source-hash: sha256:f999b8b946ec3370f50e678d64543d8822ee9666e060065b5057cf25a105bf06 -->
 # Cuestión
 
 ## Ficha
@@ -39,7 +39,8 @@ La Cuestión corresponde al *issue* de IBIS (*Issue-Based Information System*, K
 | **Contexto** | Por qué surgió la cuestión y qué la originó. | Argumentativa | Informativa | Contexto/Explicación | Obligatorio |
 | **Estado actual** | Dónde quedó el trabajo, qué falta y qué espera de otras cuestiones o, por su id, de una tarea o un artefacto. Se reescribe en cada sesión y al terminar un bloque de trabajo. | Descriptiva | Informativa | Enunciado breve | Obligatorio mientras la cuestión está abierta o en espera |
 | **Posiciones** | Las respuestas posibles, con sus argumentos a favor y en contra. | Descriptiva | Informativa | Tabla comparativa o lista de posiciones con sus argumentos | Condicional: hay más de una respuesta viable |
-| **Decisión** | La respuesta elegida y, cuando corresponde, la referencia al artefacto en que se integra. | Descriptiva | Declarativa | Enunciado | Condicional: la cuestión está propuesta o decidida |
+| **Decisión** | La respuesta elegida, su motivo, quién la puede cambiar y, cuando corresponde, las carpetas a las que se aplica, qué haría reconsiderarla y la referencia al artefacto en que se integra. | Descriptiva | Declarativa | Enunciado y líneas rotuladas: Motivo, La puede cambiar, Se aplica a, Se reconsidera si | Condicional: la cuestión está propuesta o decidida |
+| **Reemplaza** | Las decisiones de otras cuestiones que esta reemplaza, enteras o en parte, o que puede reemplazar mientras no está decidida. | Descriptiva | Declarativa | Lista: el identificador de cada cuestión y qué se reemplaza de ella | Condicional: la respuesta cambia una decisión ya aceptada |
 | **Registro** | Lo sucedido en la cuestión: aperturas, cuestiones que surgen, avances, propuestas y aceptaciones. | Narrativa | Informativa | Entradas cronológicas fechadas | Obligatorio |
 | **Pendientes** | Las tareas que quedan por hacer dentro de la cuestión, incluso después de decidida, como integrar la decisión en otro artefacto. Cuando el proyecto lleva sus tareas en una herramienta de tareas, cada ítem es el id de su tarea, cuyo disparador es la cuestión. | Instructivo | Apelativa | Lista | Opcional |
 | **Efecto esperado** | Lo que se espera que mejore con la decisión: la señal que la disparó con su punto de partida, el cambio, el resultado esperado como una condición observable, cuándo se revisa (una fecha o un hecho) y, una vez revisado, el resultado. | Descriptivo | Declarativa | Lista de líneas rotuladas: Señal, Cambio, Se espera, Se revisa, Resultado | Condicional: la decisión cambia algo cuyo efecto hay que comprobar, como una ficha, un rol o una skill del marco |
@@ -55,7 +56,8 @@ La Cuestión corresponde al *issue* de IBIS (*Issue-Based Information System*, K
 | **Contexto** | Sección `## Context` / `## Contexto` |
 | **Estado actual** | Sección `## Current state` / `## Estado actual` |
 | **Posiciones** | Sección `## Positions` / `## Posiciones` |
-| **Decisión** | Sección `## Decision` / `## Decisión` |
+| **Decisión** | Sección `## Decision` / `## Decisión`, con las líneas `- Motivo:` y `- La puede cambiar:` y, opcionales, `- Se aplica a:` y `- Se reconsidera si:` (`Reason`, `Can be changed by`, `Applies to`, `Reconsider if`) |
+| **Reemplaza** | Sección `## Replaces` / `## Reemplaza`, con una línea por cuestión: `- C-NNN · qué se reemplaza` |
 | **Registro** | Sección `## Log` / `## Registro` |
 | **Pendientes** | Sección `## Pending` / `## Pendientes` |
 | **Efecto esperado** | Sección `## Expected effect` / `## Efecto esperado`, con las líneas `- Señal:`, `- Cambio:`, `- Se espera:`, `- Se revisa:` y `- Resultado:` (`Signal`, `Change`, `Expected`, `Review`, `Result`) |
@@ -75,7 +77,8 @@ El mapa de cuestiones (`questions/MAP.md`) se genera a partir de los encabezados
 | **Contexto** | La conversación; la cuestión de la que surge | Quien no participó de la conversación comprende por qué hubo que plantear la pregunta. |
 | **Estado actual** | La conversación de la última sesión | Quien retoma sabe qué hacer a continuación sin leer la conversación anterior. |
 | **Posiciones** | La conversación entre los roles | Cada posición es una respuesta viable y lleva sus argumentos. |
-| **Decisión** | Bloque Posiciones; conversación entre los roles | Es una oración afirmativa que responde la pregunta. |
+| **Decisión** | Bloque Posiciones; conversación entre los roles | Es una oración afirmativa que responde la pregunta. El motivo permite que quien no participó de la conversación explique la elección. Quien la puede cambiar es una persona o un rol; cuando no está escrito, es el rol dueño del tema. |
+| **Reemplaza** | Las decisiones ya aceptadas; bloque Decisión | Cada línea nombra una cuestión existente del proyecto, de uno que lo contiene o de uno que contiene, y dice qué parte se reemplaza, o toda la decisión. |
 | **Registro** | La conversación entre los roles | Cada entrada lleva su fecha y relata un hecho. |
 | **Pendientes** | Bloque Estado actual; bloque Decisión | Cada pendiente es una acción comprobable que no necesita conversarse para resolverse. |
 | **Efecto esperado** | La señal que disparó la cuestión; bloque Decisión; la observación después del cambio | El resultado esperado es una condición que alguien puede observar; Se revisa es una fecha AAAA-MM-DD o un hecho nombrable; Resultado queda vacío hasta la revisión y después dice si se cumplió, con la fecha y lo observado. |
@@ -84,7 +87,8 @@ El mapa de cuestiones (`questions/MAP.md`) se genera a partir de los encabezados
 
 - Una pregunta por cuestión. Un tema que plantea una pregunta nueva es una cuestión nueva, que surge de la que lo planteó.
 - Abrir una cuestión que surge de otra no cierra la cuestión de origen. Si la cuestión de origen necesita la decisión de la nueva, pasa a en espera y la declara en `depends-on`.
-- La decisión de una cuestión decidida se conserva. Un cambio de decisión es una cuestión nueva que surge de la anterior.
+- La decisión de una cuestión decidida se conserva. Un cambio de decisión es una cuestión nueva que nombra a la anterior en su bloque Reemplaza. La herramienta question-map muestra el aviso junto a la decisión anterior: en revisión, y todavía vigente, mientras la cuestión nueva no está decidida; reemplazada, con la decisión nueva, cuando lo está. La cuestión anterior no se modifica.
+- Antes de cambiar algo, el agente busca las decisiones que lo afectan, por palabras o por carpeta (`find`). Cuando el cambio contradice una, se lo dice a la persona y propone una cuestión que la reemplace.
 - Un agente deja la decisión en estado propuesta; pasa a decidida cuando la acepta una persona con autoridad sobre el tema (sección 5 del marco).
 - El campo `role` nombra el rol dueño del tema, tomado de la tabla de roles del dominio. Quien retoma la cuestión toma el punto de vista de ese rol con su skill (`<rol>-role`) cuando existe, y el aporte de otro rol se rotula en el Registro con el nombre de ese rol. El campo queda vacío cuando el tema no tiene un rol dueño, como las cuestiones sobre el propio marco.
 - La skill question-map funciona fuera del marco: el campo `role` es texto libre y el script no lo valida. Lo propio del marco (la tabla de roles y las skills de rol) está en esta ficha.

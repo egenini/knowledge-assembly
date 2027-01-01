@@ -54,9 +54,9 @@ When resuming, the agent loads the question, the path up to the root question an
 
 ### Proposing and accepting
 
-When the topic reaches an answer, the agent records the positions considered, writes the decision as one affirmative sentence and leaves the question in the proposed state. The person accepts it, adjusts it or discards it. Once it is accepted, the questions that were waiting for that decision become ready to resume.
+When the topic reaches an answer, the agent records the positions considered, writes the decision as one affirmative sentence, with its reason and who can change it, and leaves the question in the proposed state. The person accepts it, adjusts it or discards it. Once it is accepted, the questions that were waiting for that decision become ready to resume.
 
-When the decision belongs to another artifact, such as a requirement, an ArchitectureDecision or the sheet of an artifact, it is integrated there and the question references it. An accepted decision is kept: changing it is a new question that arises from the previous one.
+When the decision belongs to another artifact, such as a requirement, an ArchitectureDecision or the sheet of an artifact, it is integrated there and the question references it. An accepted decision is kept: changing it is a new question that names the previous one among the decisions it replaces, and whoever reads the previous decision is told so.
 
 ### Closing a session
 
@@ -111,6 +111,7 @@ The skill relies on a script, `question_map.py`, which the agent runs from the p
 |---|---|
 | `new` | Creates a question, with its origin relation and its dependencies, and updates the map. |
 | `overview` | Lists the active questions from the most recent to the oldest, the ones ready to resume, the decisions waiting for acceptance and the pending items of the closed questions. |
+| `find` | Finds the decisions, accepted or proposed, that affect a change, by words or by folder, before making it. |
 | `context` | Gathers what is needed to resume a question: the question, the path up to the root and the decisions it depends on. |
 | `map` | Regenerates the question map. |
 | `check` | Validates the graph: identifiers, relations, cycles and the blocks each state requires. |

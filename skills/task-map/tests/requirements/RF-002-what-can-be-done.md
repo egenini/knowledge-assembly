@@ -2,7 +2,7 @@
 id: RF-002
 title: List what can be done
 status: proposed
-source: C-047, C-048, C-066
+source: C-047, C-048, C-066, C-073
 related: [RF-003, RF-005]
 ---
 
@@ -14,8 +14,9 @@ As a person or an agent choosing the next work, I want to see what can be starte
 
 ## Behavior
 
-1. `ready` lists the open tasks in five groups, each with its heading, or "None." when it is empty:
-   - **Ready to start:** pending, every dependency done and no open subtask.
+1. `ready` lists the open tasks in six groups, each with its heading, or "None." when it is empty:
+   - **Ready to start:** pending, every dependency done, no open subtask, and with its Order and its Done when written.
+   - **Missing something to start:** the same, with the Order or the Done when empty, and a line "missing" with the blocks it lacks. Whether the text is clear is for whoever reads it: the script only sees that it is there.
    - **In progress:** status in-progress.
    - **Waiting for their subtasks:** pending, every dependency done and some subtask open.
    - **Waiting for other tasks:** pending with some dependency not done, with a line "waits for" and those dependencies.
@@ -84,6 +85,12 @@ Then the first lists T-001 under the title "What can be done of Design"; Ana see
 Given T-001 is blocked by S-004 and the configuration locates the signals of signal-log
 When S-004 is resolved and ready runs
 Then it says "S-004 is resolved: read it and return the task to pending"
+
+### Missing something to start
+
+Given T-001 complete, T-002 without Done when, T-003 without Order and Done when, T-004 without Done when that waits for T-001, and T-005 in progress without Done when
+When ready runs
+Then T-001 is ready, T-002 and T-003 are under Missing something to start with what each lacks, and T-004 and T-005 stay in their groups
 
 ## Scope
 

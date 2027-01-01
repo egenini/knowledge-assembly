@@ -16,7 +16,7 @@ import time
 import unicodedata
 from pathlib import Path
 
-from question_model import SECTIONS, Question, format_id, id_number
+from question_model import DECISION_LINES, DECISION_REQUIRED, SECTIONS, Question, format_id, id_number
 
 MAP_FILENAME = "MAP.md"
 PROJECT_FILENAME = "PROJECT.md"
@@ -103,6 +103,16 @@ class FileStore:
 
     def _project_root(self):
         return self.folder.resolve().parent
+
+    def locate(self, path):
+        """Parts of the folder a path of this project names, comparable between projects; a pattern counts up to its first *."""
+        kept = []
+        for part in path.replace("\\", "/").split("/"):
+            if "*" in part:
+                break
+            kept.append(part)
+        folder = os.path.normpath(os.path.join(str(self._project_root()), "/".join(kept)))
+        return Path(os.path.normcase(folder)).parts
 
     def project_key(self):
         """Key declared in PROJECT.md; None when it is not declared."""
@@ -298,6 +308,10 @@ class FileStore:
             f"## {texts.heading('context')}",
             "",
             f"## {texts.heading('current_state')}",
+            "",
+            f"## {texts.heading('decision')}",
+            "",
+            *[f"- {DECISION_LINES[key][texts.language]}:" for key in DECISION_REQUIRED],
             "",
             f"## {texts.heading('log')}",
             "",

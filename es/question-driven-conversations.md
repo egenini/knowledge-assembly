@@ -1,4 +1,4 @@
-<!-- source: question-driven-conversations.md | source-hash: sha256:2156b89b6df042aae2f19e444c2131c207f1ff6e8590356fdd8964164a25d721 -->
+<!-- source: question-driven-conversations.md | source-hash: sha256:3d27929122e023987cb5d15d9251fd3a0e8ecba153d842632b68121b2468fa67 -->
 # Conversaciones por cuestiones
 
 Este documento explica cómo se trabaja con cuestiones en las conversaciones entre personas y agentes: cómo se abre un tema, cómo se deja en espera para atender otro, cómo se retoma en otra sesión y cómo se distinguen los pendientes de una conversación de las tareas de una sesión. El artefacto que lo sostiene es la [Cuestión](artifacts/Question.md); la skill que lo aplica es question-map, cuya fuente está en [`skills/question-map/`](skills/question-map/SKILL.md).
@@ -55,9 +55,9 @@ Al retomar, el agente carga la cuestión, el camino hasta la cuestión raíz y l
 
 ### Proponer y aceptar
 
-Cuando el tema llega a una respuesta, el agente registra las posiciones consideradas, redacta la decisión en una oración afirmativa y deja la cuestión en estado propuesta. La persona la acepta, la ajusta o la descarta. Al aceptarse, las cuestiones que esperaban esa decisión quedan listas para retomarse.
+Cuando el tema llega a una respuesta, el agente registra las posiciones consideradas, redacta la decisión en una oración afirmativa, con su motivo y quién la puede cambiar, y deja la cuestión en estado propuesta. La persona la acepta, la ajusta o la descarta. Al aceptarse, las cuestiones que esperaban esa decisión quedan listas para retomarse.
 
-Cuando la decisión pertenece a otro artefacto, como un requisito, una DecisiónArquitectura o la ficha de un artefacto, se integra ahí y la cuestión la referencia. Una decisión aceptada se conserva: cambiarla es una cuestión nueva que surge de la anterior.
+Cuando la decisión pertenece a otro artefacto, como un requisito, una DecisiónArquitectura o la ficha de un artefacto, se integra ahí y la cuestión la referencia. Una decisión aceptada se conserva: cambiarla es una cuestión nueva que nombra a la anterior entre las decisiones que reemplaza, y quien lee la decisión anterior recibe el aviso.
 
 ### Cerrar una sesión
 
@@ -112,6 +112,7 @@ La skill se apoya en un script, `question_map.py`, que el agente ejecuta desde l
 |---|---|
 | `new` | Crea una cuestión, con su relación de origen y sus dependencias, y actualiza el mapa. |
 | `overview` | Lista las cuestiones activas de la más reciente a la más antigua, las listas para retomar, las decisiones que esperan aceptación y los pendientes de las cuestiones cerradas. |
+| `find` | Busca las decisiones, aceptadas o propuestas, que afectan un cambio, por palabras o por carpeta, antes de hacerlo. |
 | `context` | Arma lo necesario para retomar una cuestión: la cuestión, el camino hasta la raíz y las decisiones de las que depende. |
 | `map` | Regenera el mapa de cuestiones. |
 | `check` | Valida el grafo: identificadores, relaciones, ciclos y bloques que cada estado exige. |

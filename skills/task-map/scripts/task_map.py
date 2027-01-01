@@ -46,6 +46,8 @@ TEXTS = {
         "created": "Created {path}",
         "ready.title": "What can be done",
         "ready.ready": "Ready to start",
+        "ready.incomplete": "Missing something to start",
+        "ready.missing": "missing: {names}",
         "ready.in_progress": "In progress",
         "ready.subtasks": "Waiting for their subtasks",
         "ready.waiting": "Waiting for other tasks",
@@ -111,6 +113,8 @@ TEXTS = {
         "created": "Creada {path}",
         "ready.title": "Lo que se puede hacer",
         "ready.ready": "Listas para empezar",
+        "ready.incomplete": "Les falta algo para empezar",
+        "ready.missing": "falta: {names}",
         "ready.in_progress": "En curso",
         "ready.subtasks": "Esperan a sus subtareas",
         "ready.waiting": "Esperan a otras tareas",
@@ -241,6 +245,15 @@ class TaskMap:
     def open_children(self, task):
         return [child for child in self.children(task.id) if child.status in OPEN_STATUSES]
 
+    def missing_to_start(self, task):
+        """Headings of the blocks a task needs before it starts and has empty: its order and its done criterion (C-073)."""
+        return [SECTIONS[key][self.texts.language] for key in ("order", "done_when") if not task.section(key)]
+
+    def missing_line(self, task):
+        """The line that says what a pending task lacks to start; empty when it lacks nothing."""
+        names = self.missing_to_start(task) if task.status == "pending" else []
+        return ["  " + self.texts.get("ready.missing", names=", ".join(names))] if names else []
+
     def progress(self, task):
         children = self.children(task.id)
         if children:
@@ -276,7 +289,7 @@ class TaskMap:
         return sorted(tasks, key=lambda t: (PRIORITY_RANK.get(t.priority, 1), t.due or "9999-99-99", t.number))
 
     def classify(self, component=None):
-        groups = {"ready": [], "in_progress": [], "subtasks": [], "waiting": [], "blocked": []}
+        groups = {"ready": [], "incomplete": [], "in_progress": [], "subtasks": [], "waiting": [], "blocked": []}
         for task in self.tasks.values():
             if component is not None and task.component != component:
                 continue
@@ -291,6 +304,8 @@ class TaskMap:
                     groups["waiting"].append(task)
                 elif self.open_children(task):
                     groups["subtasks"].append(task)
+                elif self.missing_to_start(task):
+                    groups["incomplete"].append(task)
                 else:
                     groups["ready"].append(task)
         return {key: self.ordered(value) for key, value in groups.items()}
@@ -303,13 +318,15 @@ class TaskMap:
         else:
             out = [f"# {texts.get('todo.title', component=component)}", "",
                    texts.get("todo.generated", component=component), ""]
-        for key in ("ready", "in_progress", "subtasks", "waiting", "blocked"):
+        for key in ("ready", "incomplete", "in_progress", "subtasks", "waiting", "blocked"):
             out += [f"## {texts.get('ready.' + key)}", ""]
             if not groups[key]:
                 out += [texts.get("ready.none"), ""]
                 continue
             for task in groups[key]:
                 out.append(f"- {self.describe(task)}")
+                if key == "incomplete":
+                    out += self.missing_line(task)
                 if key == "waiting":
                     out.append(f"  {texts.get('ready.waits_for', refs=', '.join(self.open_dependencies(task)))}")
                 if key == "blocked":
@@ -396,7 +413,10 @@ class TaskMap:
             wave = [task for task in wave if self.selected(task)]
             if not wave:
                 continue
-            out += [f"## {texts.get('plan.wave', n=n)}", ""] + [f"- {self.describe(task)}" for task in wave] + [""]
+            out += [f"## {texts.get('plan.wave', n=n)}", ""]
+            for task in wave:
+                out += [f"- {self.describe(task)}"] + self.missing_line(task)
+            out.append("")
             shown.update(task.id for task in wave)
         blocked = self.ordered(t for t in self.tasks.values() if t.status == "blocked" and self.selected(t))
         if blocked:

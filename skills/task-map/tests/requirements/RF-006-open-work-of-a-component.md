@@ -2,7 +2,7 @@
 id: RF-006
 title: Open work of a component
 status: proposed
-source: C-065
+source: C-065, C-073
 related: [RF-001, RF-002]
 ---
 
@@ -26,6 +26,12 @@ As a person or an agent who opens the folder of a component, I want its open wor
 Given T-001 is ready, T-002 waits for T-001, T-003 is blocked and T-004 is done, all with component services/invoices, T-005 has component services/collections and T-006 has none
 When todo services/invoices runs
 Then services/invoices/TODO.md lists T-001 as ready, T-002 as waiting and T-003 as blocked with its cause, and does not list T-004, T-005 or T-006
+
+### Missing something to start
+
+Given T-002, of component ui, has no Done when
+When todo ui runs
+Then it lists T-002 under Missing something to start with what it lacks
 
 ### Nothing open
 

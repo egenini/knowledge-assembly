@@ -1,10 +1,10 @@
 ---
 name: question-map
-description: Keeps a project's question map, a graph in which each question (topic) arises from another and may wait for the decision of others, so the conversation can switch topics without losing what was decided or polluting the context; a large project splits into contained projects (modules, features) with their own questions, and a check finds broken relations and items left without their place. Use when the conversation changes topic or raises a different question, when the person wants to pick up where they left off (for example "where were we?", "shall we continue?", "¿seguimos?", "¿dónde nos quedamos?", "volvamos a lo de…"), when resuming a topic that was left on hold or waiting, when the person asks what is pending (for example "what's left?", "¿qué falta?", "¿qué quedó pendiente?"), when proposing or accepting a decision other topics wait for, or when asked to show the map of topics or questions.
+description: Keeps a project's question map, a graph in which each question (topic) arises from another and may wait for the decision of others, so the conversation can switch topics without losing what was decided or polluting the context; a large project splits into contained projects (modules, features) with their own questions, and a check finds broken relations and items left without their place. Use when the conversation changes topic or raises a different question, when the person wants to pick up where they left off (for example "where were we?", "shall we continue?", "¿seguimos?", "¿dónde nos quedamos?", "volvamos a lo de…"), when resuming a topic that was left on hold or waiting, when the person asks what is pending (for example "what's left?", "¿qué falta?", "¿qué quedó pendiente?"), when about to change something an earlier decision may affect, when proposing or accepting a decision other topics wait for, or when asked to show the map of topics or questions.
 license: MIT (scripts) and CC-BY-4.0 (text); see LICENSE and LICENSE-CC-BY-4.0.txt
 compatibility: Requires Python 3.8 or later (standard library only).
 metadata:
-  version: "1.11"
+  version: "1.12"
   derived-from: artifacts/Question.md
 ---
 
@@ -17,13 +17,14 @@ The script `scripts/question_map.py` (in this skill's folder) creates questions,
 ```
 python <skill folder>/scripts/question_map.py new "Question?" [--arises-from C-001] [--depends-on C-002,product/C-003] [--role ROLE]
 python <skill folder>/scripts/question_map.py overview [--role ROLE]
+python <skill folder>/scripts/question_map.py find WORDS [--path FOLDER]
 python <skill folder>/scripts/question_map.py context C-001
 python <skill folder>/scripts/question_map.py map
 python <skill folder>/scripts/question_map.py check [--all]
 python <skill folder>/scripts/question_map.py project [--key KEY]
 ```
 
-`check` reports errors, which break the graph or the format (a missing or duplicate id, an unknown status, a reference that does not exist, a cycle, an invalid or repeated project key), and warnings, which ask for a review (a waiting question without dependencies, a pending item worded as a decision, a missing Decision, an empty Current state, an undeclared project key). It exits with 1 only when there are errors, so a hook or continuous integration can run it.
+`check` reports errors, which break the graph or the format (a missing or duplicate id, an unknown status, a reference that does not exist, a cycle, an invalid replacement, an invalid or repeated project key), and warnings, which ask for a review (a waiting question without dependencies, a pending item worded as a decision, a missing Decision, a proposed one without its reason or who can change it, an empty Current state, an undeclared project key). It exits with 1 only when there are errors, so a hook or continuous integration can run it.
 
 Every command takes `--project PROJECT` (before the command) to work on a project other than the one of the current folder: its path (`product/module-x`), its path from the current project (`module-x`) or its key when only one project has it.
 
@@ -48,6 +49,7 @@ A project is a folder with a `questions/` folder. Its parent is the nearest fold
 - The path of a project is its keys from the top project: `product/module-x/feature-y`. Inside a project, a question is referenced by its id (`C-003`); a question of another project, by the path and the id (`product/C-003`), in `arises-from` and `depends-on` alike.
 - A question depends only on questions of its project or of the projects that contain it. A question that a containing project needs belongs to that containing project: move it there (see Move a question to another project).
 - `context` and `overview` include the decisions of the projects that contain the current one, because they hold for it. `overview` also lists the projects it contains, one line each, with their active questions.
+- A question replaces decisions of its project, of the projects that contain it or of the ones it contains: working on the detail of a module can show that a decision of the product must change. Between projects where none contains the other, the replacement belongs to a project that contains both.
 - The project in focus comes from the conversation, not from the folder: a session often starts at the top project and moves to a contained one (a module, an add-in, a feature) by talking about it. When the conversation is about a contained project, pass `--project` with it to every command. When a new topic could belong to more than one project, ask the person, naming the projects. The focus is never stored: two sessions working on different projects at the same time do not interfere.
 - Moving or renaming a project changes its path and breaks the references written with it; `check` reports them, and `check --all` validates every project from the top project down.
 
@@ -58,6 +60,7 @@ A project is a folder with a `questions/` folder. Its parent is the nearest fold
 1. Phrase the topic as a question that a decision can answer.
 2. Run `new "Question?"`, with `--role ROLE` when one role owns the topic.
 3. Fill in Context and Current state in the created file.
+4. When its answer may change decisions already accepted, add the Replaces block, one line per question: its id and what may be replaced (`- C-004 · the format of the ids`, or `the whole decision`). Write it as soon as it is known, also later: until this question is decided, whoever reads the earlier decision is told that it is under review and still in force.
 
 ### Branch
 
@@ -99,22 +102,37 @@ Pending items have two origins, and each answer names the origin of what it list
 
 A Pending task that needs a conversation to be settled is a question, not a task: open it with `new --arises-from` the question that held it, and remove it from Pending.
 
+### Before changing something
+
+Before changing code, an artifact or a configuration, look for the decisions that affect it:
+
+1. Run `find` with one or two words of the topic, and `find --path FOLDER` with the folder of the change. A decision may use other words: when nothing comes up, try a synonym.
+2. Follow the decisions found, with their notices: what was replaced no longer holds, what is under review still does.
+3. When the change contradicts a decision, or what its Reconsider if line says has happened, stop and tell the person: the decision, its reason and what conflicts. Propose a question that replaces it. Do not overturn it in silence.
+4. When reporting the work, name the decisions that shaped it. Do not report the searches that found nothing.
+
 ### Propose a decision
 
 1. Record the answers considered under Positions, with their arguments, when there was more than one.
-2. Write the Decision: one affirmative sentence that answers the question.
+2. Write the Decision: one affirmative sentence that answers the question, and below it two lines:
+   - `- Reason:` why this answer was chosen, so that whoever resumes can explain it without asking;
+   - `- Can be changed by:` the person or role that can change it, in free text. Write it when it is not the role of the question, or when the question has no role; otherwise remove the line and the role holds.
+
+   Two more lines are optional: `- Applies to:`, the folders of the project it affects, separated by commas, so that `find --path` finds it; and `- Reconsider if:`, what would have to change to discuss it again.
 3. Set `status` to `proposed` and add a Log entry.
 4. When the decision changes something whose effect must be checked (a process, a rule, a template), add the Expected effect block: the signal with its starting point, the change, the expected result as an observable condition, and when it is reviewed (a date YYYY-MM-DD or an event). Leave Result empty.
 5. When the decision belongs in another project artifact, such as an architecture decision record or a requirement, propose that artifact and reference it by id in the Decision.
-6. Run `map` and report which questions wait for this decision.
-7. When the discussion turned up findings or open points outside the question, give each one its place before moving on (see Writing rules).
+6. Review which accepted decisions this one replaces, in whole or in part, and complete the Replaces block. The script cannot detect a missing line. When it replaces a decision of a containing project, tell the person before they accept: it changes what holds for every project inside it, unless the line limits it (`- product/C-004 · the format of the ids, only in module-x`).
+7. Run `map` and report which questions wait for this decision.
+8. When the discussion turned up findings or open points outside the question, give each one its place before moving on (see Writing rules).
 
 ### Accept or discard
 
 Only when the person explicitly accepts:
 
 1. Set `status` to `decided` (or `discarded`, with the reason in the Log) and add an "Accepted" Log entry.
-2. Run `map`; the `READY` lines list the waiting questions that can now be resumed. Report them.
+2. When it has a Replaces block, check that each line says what was replaced in the end. The replaced questions stay as they are: the script shows the notice next to their decision.
+3. Run `map`; the `READY` lines list the waiting questions that can now be resumed. Report them.
 
 ### Move a question to another project
 
@@ -152,7 +170,8 @@ Say that nothing remains only after this review.
 | Context | `## Context` / `## Contexto` | Why it arose | Someone who missed the conversation understands why it was raised. |
 | Current state | `## Current state` / `## Estado actual` | Where it was left, what is missing, what it waits for | It can be resumed without reading the previous conversation. Rewritten, not accumulated. |
 | Positions | `## Positions` / `## Posiciones` | Possible answers with arguments | Each position is viable and carries its arguments. Conditional. |
-| Decision | `## Decision` / `## Decisión` | The chosen answer | One affirmative sentence. Conditional: `proposed` or `decided`. |
+| Decision | `## Decision` / `## Decisión`, lines `- Reason:`, `- Can be changed by:` and, optional, `- Applies to:`, `- Reconsider if:` (Spanish: `Motivo`, `La puede cambiar`, `Se aplica a`, `Se reconsidera si`) | The chosen answer, its reason and who can change it | One affirmative sentence; the reason explains the choice without the conversation; who can change it is the `role` when the line is missing. `new` leaves the lines empty. `check` warns when a `proposed` question lacks one. Conditional: `proposed` or `decided`. |
+| Replaces | `## Replaces` / `## Reemplaza`, lines `- C-NNN · what is replaced` | The decisions of other questions that this one replaces, or may replace while it is not decided | Each line starts with the id of an existing question of this project, of one that contains it or of one it contains, and says what part, or the whole decision. Conditional: the answer changes an accepted decision. |
 | Log | `## Log` / `## Registro` | Dated entries `- YYYY-MM-DD: fact` | Each entry reports one fact. Accumulated. |
 | Pending | `## Pending` / `## Pendientes` | Tasks | Each task is a verifiable action. When the project keeps its tasks in a task tool (such as the task-map skill), each item is the id of its task with its title (`- T-004 · Add the exclusion cases`), and the status lives in the task. Optional. |
 | Expected effect | `## Expected effect` / `## Efecto esperado`, lines `- Signal:`, `- Change:`, `- Expected:`, `- Review:`, `- Result:` (Spanish: `Señal`, `Cambio`, `Se espera`, `Se revisa`, `Resultado`) | What the decision should improve and when it is checked | Expected is observable; Review is a date or an event; Result stays empty until the review, then says whether it was met, with the date and what was observed. `overview` lists the pending ones and `check` warns when the review date passed. When it was not met, open a question that arises from the decided one. Optional. |
@@ -166,7 +185,9 @@ A complete example is in `references/example.md`.
 | The project has no `questions/` folder | `new` creates it. When the project is inside another project, declare its key with `project --key KEY`. |
 | The topic belongs to another project | Move it (see Move a question to another project). |
 | The question waits for something external (a person, a vendor, a task) | Leave it `waiting` without `depends-on` and say in Current state what it waits for. When it has an id (a task T-NNN, an artifact), name it: `check` stops warning. Without an id, `check` warns; that is expected. |
-| An accepted decision needs to change | Open a new question that arises from the decided one; the decided one keeps its decision and its Log. |
+| An accepted decision needs to change | Open a new question with the decided one in its Replaces block; it arises from the question that raised the change, which may be the decided one or another. The decided one keeps its decision and its Log. |
+| A decision shown says "Replaced by" | Follow the new decision in what it replaces; the rest stays in force. |
+| A decision shown says "Under review in" | It stays in force. Tell the person when the work depends on it. |
 | A topic touches several questions | Make it arise from the one that raised it and declare the others in `depends-on` as needed. |
 | A short clarification that raises no new question | Do not branch. |
 

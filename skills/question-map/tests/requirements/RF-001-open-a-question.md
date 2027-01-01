@@ -2,7 +2,7 @@
 id: RF-001
 title: Open a question
 status: proposed
-source: C-041
+source: C-041, C-071
 related: [RF-004, RF-006]
 ---
 
@@ -15,7 +15,7 @@ As a person or an agent in a conversation, I want to open a question with one co
 ## Behavior
 
 1. `new "Question?"` assigns the next id after the highest one written in the folder (C-NNN, three digits at least) and writes `C-NNN-slug.md`, the slug taken from the question text.
-2. The file has the header (id, question, status `open`, role, arises-from, depends-on, created) and the blocks Context, Current state and Log, with a Log entry for the opening that names the originating question when there is one.
+2. The file has the header (id, question, status `open`, role, arises-from, depends-on, created) and the blocks Context, Current state, Decision, with its lines for the reason and for who can change it, still empty, and Log, with a Log entry for the opening that names the originating question when there is one.
 3. `--arises-from` and `--depends-on` take ids of the project or `path/C-NNN` of another project; a reference that does not exist, or a dependency on a project that does not contain this one, stops the creation and writes nothing.
 4. After creating, it regenerates the map and prints its warnings.
 5. The language of the headings and of the generated text is the one of `--lang`; without it, the one of the existing questions (read from the heading of their Log), then `QUESTION_MAP_LANG`, then English.
@@ -32,7 +32,7 @@ As a person or an agent in a conversation, I want to open a question with one co
 
 Given an empty project
 When new "Which database do we use?" --role Architecture runs
-Then it writes C-001-which-database-do-we-use.md with status open, the role, the three blocks and the opening entry, and writes MAP.md
+Then it writes C-001-which-database-do-we-use.md with status open, the role, the four blocks, the empty lines Reason and Can be changed by, and the opening entry, and writes MAP.md
 
 ### Next id
 
