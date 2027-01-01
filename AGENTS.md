@@ -8,7 +8,9 @@ This repository is the source of Knowledge Assembly: the framework, its applicat
 - The work, with what is ready, waiting or blocked, is in `tasks/`: run `python skills/task-map/scripts/task_map.py ready`.
 - Before changing something, look for the decisions that affect it: `python skills/question-map/scripts/question_map.py find WORDS`, or `find --path FOLDER`. When the change contradicts one, tell the person and propose a question that replaces it; do not overturn it in silence.
 - The state of the repository comes from git (`git status`, `git log`).
-- `questions/` and `tasks/` are kept out of git: they live in the working copy of the person who maintains the framework.
+- `questions/` and `tasks/` are kept out of this public repository. They are in the private repository `knowledge-assembly-work`, whose git folder is next to this one and whose files are in this working copy. With `W="git --git-dir=../knowledge-assembly-work.git --work-tree=."`, from the root of this repository:
+  - To get them in a new clone, without those folders yet: `git clone --bare https://github.com/egenini/knowledge-assembly-work.git ../knowledge-assembly-work.git`, and `$W checkout main -- questions tasks`.
+  - To save them, at the end of each block of work: `$W add -f -A questions tasks`, `$W commit` and `$W push origin main`. The `-f` is needed because the `.gitignore` of this repository excludes them.
 - Do not copy any of this into a private memory: a copy falls out of date and no other agent reads it.
 
 ## Principles that shape every change
