@@ -35,10 +35,10 @@ When listing what is pending, give each item its kind: a question with its statu
 
 ## Skills
 
-The source of each skill is `skills/<name>/`. `python skills/catalog.py --install` links each skill and subagent into the agent's folders and regenerates `skill-catalog.md` in both languages.
+The source of each skill is `skills/<name>/`. `python skills/catalog.py --install` links the core skills (question-map, task-map, test-cases) into the agent's folders, `--install NAME` any other skill or subagent, and `--uninstall NAME` shows the link it would remove, and removes it with `--yes`; each run regenerates `skill-catalog.md` in both languages.
 
 ## Before a commit
 
-1. Run the checks: `translation_status.py check`, `question_map.py check`, `task_map.py check`, and `tests/run_cases.py` of each skill that has one, plus `hooks/tests/run_cases.py`.
+1. Run the checks: `translation_status.py check`, `question_map.py check`, `task_map.py check`, and `tests/run_cases.py` of each skill that has one, plus `hooks/tests/run_cases.py` and `skills/tests/run_cases.py`.
 2. Commit only when the person asks or approves it, and not while questions or pending items of the work in progress remain open: a block of work ends in one commit.
 3. Work on a temporary branch, commit there, merge it into `main` with `--ff-only`, push `main` and delete the branch.

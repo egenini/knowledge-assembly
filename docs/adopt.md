@@ -160,7 +160,7 @@ Each one exits with 1 when it finds an error, so a hook or continuous integratio
 
 Optional extras for agents that support them. The steps above work without them.
 
-**Claude Code.** In the clone, `python skills/catalog.py --install` links each skill into `~/.claude/skills` and each role subagent into `~/.claude/agents` (a directory junction on Windows, a symbolic link elsewhere). Claude Code reads `AGENTS.md` when `CLAUDE.md` imports it with a line `@AGENTS.md`. The authority hook stops an agent from moving an artifact to an accepted state, and warns when one is accepted without its recipient check; register it in `~/.claude/settings.json`, with the path of your clone:
+**Claude Code.** In the clone, `python skills/catalog.py --install` links the core skills (questions, tasks and cases) into `~/.claude/skills` (a directory junction on Windows, a symbolic link elsewhere). `--install NAME` adds any other skill, or a role subagent, which goes into `~/.claude/agents` with the skills it loads; `--install all` links everything. The [catalog](../skill-catalog.md) lists them in three groups. Install only what the project uses: the agent loads the description of every installed skill in each session. `--uninstall NAME` shows which link it would remove, and removes it with `--yes`; the source stays. Claude Code reads `AGENTS.md` when `CLAUDE.md` imports it with a line `@AGENTS.md`. The authority hook stops an agent from moving an artifact to an accepted state, and warns when one is accepted without its recipient check; register it in `~/.claude/settings.json`, with the path of your clone:
 
 ```json
 {

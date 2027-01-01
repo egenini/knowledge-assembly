@@ -1,4 +1,4 @@
-<!-- source: docs/adopt.md | source-hash: sha256:60b2e049cf13384198574bcfbd0019144af554db3c743e1cadfb4d0f6563f983 -->
+<!-- source: docs/adopt.md | source-hash: sha256:2f20e973dfa2ffb28706f4d3568dc0e3d5b5580282bedfb267684f58f8dc17c6 -->
 # Adoptar Knowledge Assembly en un proyecto
 
 No escribís los artefactos: decís qué necesitás, respondés lo que el agente pregunta y aceptás o rechazás lo que propone. Esta guía te lleva, paso a paso, de un proyecto que no usa el [marco](../knowledge-assembly.md) a uno donde cualquier agente de IA encuentra el conocimiento del sistema, recibe un pedido con sus archivos y hace un primer cambio chico con solo los artefactos que ese cambio necesita. Está escrita para una persona y para un agente: un agente puede seguirla para preparar el proyecto, y vos confirmás cada paso.
@@ -161,7 +161,7 @@ Cada uno termina con 1 cuando encuentra un error, así que un hook o la integrac
 
 Agregados opcionales para los agentes que los admiten. Los pasos anteriores funcionan sin ellos.
 
-**Claude Code.** En el clon, `python skills/catalog.py --install` enlaza cada skill en `~/.claude/skills` y cada subagente de rol en `~/.claude/agents` (una unión de directorio en Windows, un enlace simbólico en los demás sistemas). Claude Code lee `AGENTS.md` cuando `CLAUDE.md` lo importa con una línea `@AGENTS.md`. El hook de autoridad le impide a un agente llevar un artefacto a un estado aceptado, y avisa cuando uno se acepta sin su prueba del receptor; registralo en `~/.claude/settings.json`, con la ruta de tu clon:
+**Claude Code.** En el clon, `python skills/catalog.py --install` enlaza las skills del núcleo (cuestiones, tareas y casos) en `~/.claude/skills` (una unión de directorio en Windows, un enlace simbólico en los demás sistemas). `--install NOMBRE` suma cualquier otra skill, o un subagente de rol, que va a `~/.claude/agents` con las skills que carga; `--install all` enlaza todo. El [catálogo](../skill-catalog.md) las muestra en tres grupos. Instalá solo lo que el proyecto usa: el agente carga la descripción de cada skill instalada en todas las sesiones. `--uninstall NOMBRE` muestra qué enlace quitaría, y lo quita con `--yes`; la fuente queda. Claude Code lee `AGENTS.md` cuando `CLAUDE.md` lo importa con una línea `@AGENTS.md`. El hook de autoridad le impide a un agente llevar un artefacto a un estado aceptado, y avisa cuando uno se acepta sin su prueba del receptor; registralo en `~/.claude/settings.json`, con la ruta de tu clon:
 
 ```json
 {
