@@ -1,4 +1,4 @@
-<!-- source: artifacts/Question.md | source-hash: sha256:f999b8b946ec3370f50e678d64543d8822ee9666e060065b5057cf25a105bf06 -->
+<!-- source: artifacts/Question.md | source-hash: sha256:da0c5105b1821053bce640328724171fde31f4d75be6161c01951fc24d0caf65 -->
 # Cuestión
 
 ## Ficha
@@ -89,6 +89,7 @@ El mapa de cuestiones (`questions/MAP.md`) se genera a partir de los encabezados
 - Abrir una cuestión que surge de otra no cierra la cuestión de origen. Si la cuestión de origen necesita la decisión de la nueva, pasa a en espera y la declara en `depends-on`.
 - La decisión de una cuestión decidida se conserva. Un cambio de decisión es una cuestión nueva que nombra a la anterior en su bloque Reemplaza. La herramienta question-map muestra el aviso junto a la decisión anterior: en revisión, y todavía vigente, mientras la cuestión nueva no está decidida; reemplazada, con la decisión nueva, cuando lo está. La cuestión anterior no se modifica.
 - Antes de cambiar algo, el agente busca las decisiones que lo afectan, por palabras o por carpeta (`find`). Cuando el cambio contradice una, se lo dice a la persona y propone una cuestión que la reemplace.
+- Cuando pide la aceptación, el agente muestra la cuestión y su bloque Decisión completo, con el motivo, no solo la pregunta y su estado.
 - Un agente deja la decisión en estado propuesta; pasa a decidida cuando la acepta una persona con autoridad sobre el tema (sección 5 del marco).
 - El campo `role` nombra el rol dueño del tema, tomado de la tabla de roles del dominio. Quien retoma la cuestión toma el punto de vista de ese rol con su skill (`<rol>-role`) cuando existe, y el aporte de otro rol se rotula en el Registro con el nombre de ese rol. El campo queda vacío cuando el tema no tiene un rol dueño, como las cuestiones sobre el propio marco.
 - La skill question-map funciona fuera del marco: el campo `role` es texto libre y el script no lo valida. Lo propio del marco (la tabla de roles y las skills de rol) está en esta ficha.
@@ -97,6 +98,7 @@ El mapa de cuestiones (`questions/MAP.md`) se genera a partir de los encabezados
 - Una cuestión que pasa a otro proyecto no se mueve: se abre una cuestión nueva en el destino, que surge de ella, y la original queda descartada con el destino en su Registro.
 - Una decisión con Efecto esperado se comprueba en su revisión: el resumen de question-map lista las cuestiones decididas cuyo efecto no tiene resultado, y su chequeo avisa cuando la fecha de revisión pasó. Un efecto que no se cumplió es una señal nueva: surge una cuestión nueva de la decidida, que conserva su decisión.
 - Un pendiente que necesita conversarse para resolverse es una cuestión: se abre como cuestión que surge de la que lo tenía y sale de sus Pendientes.
+- Una idea que se evaluó y se rechazó, y que alguien podría volver a proponer, es una cuestión decidida: su decisión dice qué no se hace y por qué. Cuando la idea vuelve a aparecer, el agente avisa directamente que se rechazó, cuándo y por qué; la persona puede cambiar de parecer, y entonces una cuestión nueva la reemplaza.
 - Todo lo que queda abierto tiene exactamente un lugar: una cuestión si necesita una decisión, un pendiente si es trabajo, o descartado con el motivo en el Registro. Un hallazgo o una observación no queda solo en Posiciones, en el Registro ni en la conversación.
 - Los Pendientes de una cuestión son pendientes de conversación y duran entre sesiones; las tareas de una sesión o de un agente pertenecen a esa sesión. Al responder por lo pendiente, cada categoría se rotula por su origen, cada ítem dice si es una cuestión (con su estado) o un pendiente (con su cuestión), y se muestran los pendientes de las cuestiones activas y de las cerradas.
 

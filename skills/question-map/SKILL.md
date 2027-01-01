@@ -1,10 +1,10 @@
 ---
 name: question-map
-description: Keeps a project's question map, a graph in which each question (topic) arises from another and may wait for the decision of others, so the conversation can switch topics without losing what was decided or polluting the context; a large project splits into contained projects (modules, features) with their own questions, and a check finds broken relations and items left without their place. Use when the conversation changes topic or raises a different question, when the person wants to pick up where they left off (for example "where were we?", "shall we continue?", "¿seguimos?", "¿dónde nos quedamos?", "volvamos a lo de…"), when resuming a topic that was left on hold or waiting, when the person asks what is pending (for example "what's left?", "¿qué falta?", "¿qué quedó pendiente?"), when about to change something an earlier decision may affect, when proposing or accepting a decision other topics wait for, or when asked to show the map of topics or questions.
+description: Keeps a project's question map, a graph in which each question (topic) arises from another and may wait for the decision of others, so the conversation can switch topics without losing what was decided or polluting the context; a large project splits into contained projects (modules, features) with their own questions, and a check finds broken relations and items left without their place. Use when the conversation changes topic or raises a different question, when the person wants to pick up where they left off (for example "where were we?", "shall we continue?", "¿seguimos?", "¿dónde nos quedamos?", "volvamos a lo de…"), when resuming a topic that was left on hold or waiting, when the person asks what is pending (for example "what's left?", "¿qué falta?", "¿qué quedó pendiente?"), when about to change something an earlier decision may affect, when evaluating an idea, a tool or an article, when proposing or accepting a decision other topics wait for, or when asked to show the map of topics or questions.
 license: MIT (scripts) and CC-BY-4.0 (text); see LICENSE and LICENSE-CC-BY-4.0.txt
 compatibility: Requires Python 3.8 or later (standard library only).
 metadata:
-  version: "1.12"
+  version: "1.13"
   derived-from: artifacts/Question.md
 ---
 
@@ -124,15 +124,25 @@ Before changing code, an artifact or a configuration, look for the decisions tha
 5. When the decision belongs in another project artifact, such as an architecture decision record or a requirement, propose that artifact and reference it by id in the Decision.
 6. Review which accepted decisions this one replaces, in whole or in part, and complete the Replaces block. The script cannot detect a missing line. When it replaces a decision of a containing project, tell the person before they accept: it changes what holds for every project inside it, unless the line limits it (`- product/C-004 · the format of the ids, only in module-x`).
 7. Run `map` and report which questions wait for this decision.
-8. When the discussion turned up findings or open points outside the question, give each one its place before moving on (see Writing rules).
+8. Show the person what they are asked to accept: for each question, its text, the whole Decision as it is written, with its reason and its other lines, and what changes if they accept. The question and its status, or a title in a table, are not enough. Do the same when several are presented together and when asking again later.
+9. When the discussion turned up findings or open points outside the question, give each one its place before moving on (see Writing rules).
 
 ### Accept or discard
 
 Only when the person explicitly accepts:
 
-1. Set `status` to `decided` (or `discarded`, with the reason in the Log) and add an "Accepted" Log entry.
+1. Set `status` to `decided` (or `discarded`, with the reason in the Log) and add an "Accepted" Log entry. When the person accepts with a change, write it in the Decision first, and show the final text when reporting.
 2. When it has a Replaces block, check that each line says what was replaced in the end. The replaced questions stay as they are: the script shows the notice next to their decision.
 3. Run `map`; the `READY` lines list the waiting questions that can now be resumed. Report them.
+
+### Evaluate an idea
+
+When an idea comes up to be evaluated (an article, a tool, a proposal of the person or your own):
+
+1. First run `find` with its topic. If it was already rejected, say so directly, before evaluating it: that it was rejected, when, why and in which question. A rejection is a notice, not a prohibition: when the person has changed their mind, open a question that replaces it, without asking them to justify it.
+2. What is adopted follows its usual way: a question, and a task when it is work.
+3. What is rejected, and someone could propose again without knowing it, becomes a short question of its own: the decision says what is not done, with its reason and, when it is known, the `Reconsider if` line. Its status is `decided`, because it was decided not to do it; `discarded` is for a question that is abandoned without an answer. When the rejection is your recommendation and not the person's words, leave it `proposed`.
+4. What another decision already covers is not repeated, and a minor finding is discarded with its reason in the Log.
 
 ### Move a question to another project
 
