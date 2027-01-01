@@ -1,4 +1,4 @@
-<!-- source: artifacts/IntakeReport.md | source-hash: sha256:7346da5ae02ad241c56e0bf21952feb7a157749d37cd58032833afbe55e98bf8 -->
+<!-- source: artifacts/IntakeReport.md | source-hash: sha256:3d5e419325cff3291a4e8d756e1a2062d0a81a7f1d18957c638fe7712b92812a -->
 # InformeIncorporación
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Gestión de configuración y cambios, para el CatálogoArtefactos; Gestión del marco, para lo que no encaja en ninguna ficha |
 | **Configuración predominante** | Narrativa |
 | **Función predominante** | Informativa |
-| **Obligatoriedad** | Condicional: se incorporan artefactos que no se confeccionaron según el marco |
+| **Obligatoriedad** | Opcional: se incorporan artefactos que no se confeccionaron según el marco |
 | **Alcance** | Evento |
 | **Ciclo de vida** | Por estados: en curso, cerrado. No se reescribe: los cambios posteriores se agregan como entradas fechadas. |
 | **Soporte** | Markdown con encabezado YAML, un archivo por incorporación en la carpeta `docs/intake/` del proyecto, con el nombre `INT-NN-scope.md` |

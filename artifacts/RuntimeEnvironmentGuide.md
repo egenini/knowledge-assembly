@@ -12,7 +12,7 @@
 | **Requiring roles** | Construction |
 | **Predominant text type** | Instructive |
 | **Predominant text function** | Appellative |
-| **Obligation** | Mandatory |
+| **Obligation** | Optional: creating the runtime environment takes steps that no script or file of the repository carries out |
 | **Scope** | System |
 | **Life cycle** | Accumulative. |
 | **Medium** | Markdown, a file `docs/runtime-environment.md` in the system's repository; infrastructure as code (Docker Compose, Terraform, Helm or another) when the procedure can be automated |

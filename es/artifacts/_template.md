@@ -1,4 +1,4 @@
-<!-- source: artifacts/_template.md | source-hash: sha256:c013074ddaed6715d5ebc7d2208efd52e8722fcc77d3fa720d45c64c53f58160 -->
+<!-- source: artifacts/_template.md | source-hash: sha256:308121e9f2c67dba32b35affb00390840eb2f1f7f1ffa79776867f9a7bb19719 -->
 # Plantilla de artefacto
 
 Cada artefacto de [Artefactos del desarrollo de software](../domains/software-development.md) tiene un archivo con esta estructura, basada en [Knowledge Assembly](../knowledge-assembly.md). El archivo describe qué contiene el artefacto, cómo se clasifica cada uno de sus bloques, de dónde sale su contenido y cómo se comprueba que está bien. Es la especificación del artefacto: guía a quien lo redacta, sea una persona o un agente, y le dice a quien lo lee qué puede esperar de él. Las reglas comunes a todos los artefactos están en [Reglas de redacción](_writing-rules.md).
@@ -19,7 +19,7 @@ Cada artefacto de [Artefactos del desarrollo de software](../domains/software-de
 | **Roles que lo requieren** | Los roles que lo requieren según la misma tabla; cada uno hace la prueba del receptor (sección 6 del marco) |
 | **Configuración predominante** | La configuración textual que predomina entre sus bloques |
 | **Función predominante** | La función textual que predomina entre sus bloques |
-| **Obligatoriedad** | Obligatorio, condicional (con su condición) u opcional |
+| **Obligatoriedad** | Por omisión, condicional (con su condición) u opcional (con dónde suele aparecer el problema que lo pide) |
 | **Alcance** | Unidad de trabajo, sistema o evento |
 | **Ciclo de vida** | Se integra, acumulativo o por estados (con sus estados) |
 | **Soporte** | Soportes que privilegia |

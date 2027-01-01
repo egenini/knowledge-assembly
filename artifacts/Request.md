@@ -12,7 +12,7 @@
 | **Requiring roles** | The roles that derive artifacts from the request: Analysis first, and whoever the request concerns (Architecture, Design, Security, QA) |
 | **Predominant text type** | Narrative |
 | **Predominant text function** | Informative |
-| **Obligation** | Conditional: work starts from a request with files, or from a request that must be traced |
+| **Obligation** | Optional: work starts from a request with files, or from a request that must be traced |
 | **Scope** | Event |
 | **Life cycle** | By states: received, in-analysis, analyzed, closed, discarded. The originals are not edited; later files are added with their row and a dated entry. |
 | **Medium** | A folder per request in the project folder `requests/`, named `REQ-NNN-title/`, with the record `REQ-NNN.md` (Markdown with a YAML header), the originals in `originals/` and, next to each original that is not plain text, its transcription `FILE.md`. What arrives and is not registered waits in `requests/inbox/`. |

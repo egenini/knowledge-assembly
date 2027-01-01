@@ -12,7 +12,7 @@
 | **Requiring roles** | Construction, Security |
 | **Predominant text type** | Descriptive |
 | **Predominant text function** | Informative |
-| **Obligation** | Conditional: the system persists information |
+| **Obligation** | Optional: the system persists information |
 | **Scope** | System |
 | **Life cycle** | Accumulative. |
 | **Medium** | The organization's modeling tool, with the model's identifier; without it, Markdown with a YAML header and a Mermaid diagram, one file per model in the project's `models/` folder, named `DAT-NN-title.md` |

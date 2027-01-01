@@ -1,4 +1,4 @@
-<!-- source: artifacts/ActivityModel.md | source-hash: sha256:3c2857a838d843ad820bed967914f74a1aec6717f75cdb5a9a8a0f4338cb9b6c -->
+<!-- source: artifacts/ActivityModel.md | source-hash: sha256:2709f6cce012c0f863c16e477e6c516031b7c38f5c4079f8e09f541a36677755 -->
 # Actividades
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Diseño |
 | **Configuración predominante** | Narrativa |
 | **Función predominante** | Informativa |
-| **Obligatoriedad** | Condicional: procesos con varios pasos o actores |
+| **Obligatoriedad** | Opcional: procesos con varios pasos o actores |
 | **Alcance** | Unidad de trabajo |
 | **Ciclo de vida** | Se integra a la GuíaReferencia al entregarse. |
 | **Soporte** | La herramienta de modelado de la organización, con el identificador del modelo; sin ella, Markdown con encabezado YAML y diagrama Mermaid, un archivo por modelo en la carpeta `models/` del proyecto, con el nombre `ACT-NN-título.md` |

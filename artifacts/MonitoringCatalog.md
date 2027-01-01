@@ -12,7 +12,7 @@
 | **Requiring roles** | Operations |
 | **Predominant text type** | Descriptive |
 | **Predominant text function** | Informative |
-| **Obligation** | Conditional: the system is in production |
+| **Obligation** | Optional: the system is in production |
 | **Scope** | System |
 | **Life cycle** | Accumulative. |
 | **Medium** | Markdown, a file `docs/monitoring-catalog.md` in the repository of the system, with a table of metrics, one of logs and one of alerts; the alert rules as code when the monitoring tool supports it |

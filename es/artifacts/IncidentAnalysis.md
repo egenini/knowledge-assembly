@@ -1,4 +1,4 @@
-<!-- source: artifacts/IncidentAnalysis.md | source-hash: sha256:5813c0907a034af9dabe16fa8f6b07a13450503397d5ef59f5432db477f51c2c -->
+<!-- source: artifacts/IncidentAnalysis.md | source-hash: sha256:7070c3c6ae4d2335c411b7a678fb0cbe882d0cd0f970df097799decbf9235125 -->
 # AnálisisIncidente
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Análisis |
 | **Configuración predominante** | Argumentativa |
 | **Función predominante** | Informativa |
-| **Obligatoriedad** | Condicional: incidentes con impacto significativo |
+| **Obligatoriedad** | Opcional: incidentes con impacto significativo |
 | **Alcance** | Evento |
 | **Ciclo de vida** | Por estados: en análisis, cerrado. Sus acciones vuelven a Análisis como requisitos. |
 | **Soporte** | Markdown con encabezado YAML, un archivo por análisis en la carpeta `incidents/` del proyecto, con el nombre `AI-NNN-título.md`, junto al RegistroIncidentes que analiza |

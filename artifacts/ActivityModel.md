@@ -12,7 +12,7 @@
 | **Requiring roles** | Design |
 | **Predominant text type** | Narrative |
 | **Predominant text function** | Informative |
-| **Obligation** | Conditional: processes with several steps or actors |
+| **Obligation** | Optional: processes with several steps or actors |
 | **Scope** | Work unit |
 | **Life cycle** | Integrated into the Reference when delivered. |
 | **Medium** | The modeling tool of the organization, with the identifier of the model; without one, Markdown with a YAML header and a Mermaid diagram, one file per model in the `models/` folder of the project, named `ACT-NN-title.md` |

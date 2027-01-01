@@ -1,4 +1,4 @@
-<!-- source: artifacts/UIModel.md | source-hash: sha256:1c0d3721138ceede0d4953ab5ea46fc5c1e09a117113bbeaf0bd6529e8f4e0d3 -->
+<!-- source: artifacts/UIModel.md | source-hash: sha256:4c8263a8136f839ae845287c91599752e1e5bfbba4755426fd4f5ed0fd8d9515 -->
 # UI
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Construcción |
 | **Configuración predominante** | Descriptiva |
 | **Función predominante** | Informativa |
-| **Obligatoriedad** | Condicional: el sistema tiene interfaz de usuario |
+| **Obligatoriedad** | Opcional: el sistema tiene interfaz de usuario |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo. |
 | **Soporte** | La herramienta de modelado de la organización, con el identificador del modelo; sin ella, Markdown con encabezado YAML y diagrama Mermaid, un archivo por modelo en la carpeta `models/` del proyecto, con el nombre `UI-NN-título.md` |

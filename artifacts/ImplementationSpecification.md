@@ -12,7 +12,7 @@
 | **Requiring roles** | Construction, QA |
 | **Predominant text type** | Descriptive |
 | **Predominant text function** | Declarative |
-| **Obligation** | Mandatory for each component that is coded |
+| **Obligation** | Optional: whoever codes a component needs to gather what several artifacts say about it |
 | **Scope** | System, per component |
 | **Life cycle** | Accumulative, with versions. Each work unit updates its coverage. |
 | **Medium** | Markdown with references by identifier to the artifacts it gathers, one file per component in the component's folder, named `implementation-spec.md` unless the project sets another name |

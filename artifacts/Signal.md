@@ -12,7 +12,7 @@
 | **Requiring roles** | The role that provides the artifact, which resolves it; Framework Management, which counts the ones that repeat |
 | **Predominant text type** | Narrative |
 | **Predominant text function** | Informative |
-| **Obligation** | Conditional: a role finds a problem in an artifact of another role and does not resolve it in the moment |
+| **Obligation** | Optional: a role finds a problem in an artifact of another role and does not resolve it in the moment |
 | **Scope** | Event |
 | **Life cycle** | By states: open, resolved, discarded. It is kept after it is resolved or discarded. |
 | **Medium** | Markdown with a YAML header, one file per signal in the `signals/` folder of the project, named `S-NNN-title.md`; or an issue of the organization's tool with labels for its kind, its artifact and its role |

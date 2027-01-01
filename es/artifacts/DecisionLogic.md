@@ -1,4 +1,4 @@
-<!-- source: artifacts/DecisionLogic.md | source-hash: sha256:768b0e48241f3cfdb72120271024cddc22eb487c114f1c3cf42c5ef2a483b2b4 -->
+<!-- source: artifacts/DecisionLogic.md | source-hash: sha256:390d595ec41b213fe3ba14f5faa527220364eac608dfc0cd8b16d50fa9cdfb56 -->
 # LógicaDecisión
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Análisis (la de fuentes externas), Diseño, QA |
 | **Configuración predominante** | Descriptiva |
 | **Función predominante** | Declarativa o apelativa |
-| **Obligatoriedad** | Condicional: decisiones que dependen de condiciones |
+| **Obligatoriedad** | Condicional: el cambio toca un resultado que depende de una combinación de condiciones |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo. Cada regla conserva su origen. Cada decisión pasa por los estados propuesta, aceptada, reemplazada y descartada. |
 | **Soporte** | Markdown con encabezado YAML, un archivo por decisión en la carpeta `decision-logic/` del proyecto, con el nombre `LD-NN-título.md`. Cuando la organización usa una herramienta DMN, la decisión vive en un archivo `.dmn` con el mismo identificador |

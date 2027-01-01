@@ -1,4 +1,4 @@
-<!-- source: artifacts/RuntimeEnvironmentGuide.md | source-hash: sha256:9cbdf7368105c52fe39fa8293b9f669c2262afc4381bc400a5cfe5d2b5691016 -->
+<!-- source: artifacts/RuntimeEnvironmentGuide.md | source-hash: sha256:996635756577dd6f713a017479201f9d3aa1b08e5c596c10bbf00a4ee3919f38 -->
 # GuíaEntornoEjecución
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Construcción |
 | **Configuración predominante** | Instructivo |
 | **Función predominante** | Apelativa |
-| **Obligatoriedad** | Obligatorio |
+| **Obligatoriedad** | Opcional: crear el entorno de ejecución lleva pasos que ningún script ni archivo del repositorio ejecuta |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo. |
 | **Soporte** | Markdown, un archivo `docs/runtime-environment.md` en el repositorio del sistema; infraestructura como código (Docker Compose, Terraform, Helm u otra) cuando el procedimiento es automatizable |

@@ -1,4 +1,4 @@
-<!-- source: artifacts/DomainModel.md | source-hash: sha256:4fa4327da57f8fd70315c98f3f8f580064d15d6ad6a1dc004f4669fa0aa290df -->
+<!-- source: artifacts/DomainModel.md | source-hash: sha256:c41b132742aef6a3d550d50d69e54f1cc568ab90413e37c89f1e27fb9ace5bf3 -->
 # Dominio
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Arquitectura, Diseño |
 | **Configuración predominante** | Expositiva |
 | **Función predominante** | Informativa |
-| **Obligatoriedad** | Obligatorio |
+| **Obligatoriedad** | Opcional: los conceptos del negocio se confunden, o el código no muestra cómo se relacionan |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo. |
 | **Soporte** | La herramienta de modelado de la organización, con el identificador del modelo; sin ella, Markdown con encabezado YAML y diagrama Mermaid, un archivo por modelo en la carpeta `models/` del proyecto, con el nombre `DOM-NN-título.md` |

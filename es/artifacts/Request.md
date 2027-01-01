@@ -1,4 +1,4 @@
-<!-- source: artifacts/Request.md | source-hash: sha256:f8ef056ac59656afcde4bfdff61f9e7aee42c3a507a8b9f8c33dc54147e23dce -->
+<!-- source: artifacts/Request.md | source-hash: sha256:9438638aa3219f7ba6e612f3c8c018852d4cf6912c8eac76545e0c100867ea97 -->
 # Pedido
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Los roles que derivan artefactos del pedido: primero Análisis, y los que el pedido toca (Arquitectura, Diseño, Seguridad, QA) |
 | **Configuración predominante** | Narrativa |
 | **Función predominante** | Informativa |
-| **Obligatoriedad** | Condicional: el trabajo empieza con un pedido que trae archivos, o con un pedido que hay que poder rastrear |
+| **Obligatoriedad** | Opcional: el trabajo empieza con un pedido que trae archivos, o con un pedido que hay que poder rastrear |
 | **Alcance** | Evento |
 | **Ciclo de vida** | Por estados: recibido, en análisis, analizado, cerrado, descartado. Los originales no se editan; los archivos que llegan después se agregan con su fila y una entrada fechada. |
 | **Soporte** | Una carpeta por pedido en la carpeta `requests/` del proyecto, con el nombre `REQ-NNN-titulo/`, con el registro `REQ-NNN.md` (Markdown con encabezado YAML), los originales en `originals/` y, junto a cada original que no es texto plano, su transcripción `ARCHIVO.md`. Lo que llega y no está registrado espera en `requests/inbox/`. |

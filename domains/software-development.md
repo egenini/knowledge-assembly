@@ -6,6 +6,8 @@ This document applies [Knowledge Assembly](../knowledge-assembly.md) to software
 
 ## 1. Roles of the development cycle
 
+The roles and their artifacts are a catalog, and using them is optional: by default a person and an agent work with questions, tasks and executable cases, without assigning roles (section 3). A role is added when a real problem asks for its point of view. What holds with or without roles is that the agent proposes and a person decides.
+
 The set of roles takes as reference the technical processes of ISO/IEC/IEEE 12207 and the disciplines of RUP. A person or an agent can exercise each role; when an agent exercises it, what the framework sets in its section 5 applies: the agent proposes and a person decides. The same roles carry out the modification of an existing system: Analysis defines the change, Design solves it, Construction implements it and QA verifies it.
 
 | Role | Focus |
@@ -112,66 +114,75 @@ Each artifact has its own file, in the `artifacts/` folder, that describes its b
 
 ## 3. Attributes by artifact
 
+The obligation puts each artifact in one of the three groups of the framework (section 6, Obligation):
+
+- **By default:** the Question, the TestExecutionGuide as executable cases, and the task, which is the work unit and not an artifact.
+- **Conditional:** the StateModel, the DecisionLogic, the contracts with other systems, that is, the API and the SharedResource, and the ThreatModel. The change creates or updates them when it meets their condition.
+- **Optional:** the rest. The text after the word says where the problem that asks for the artifact usually appears; meeting it is not enough, the problem has to have happened or be asked for.
+
 | Artifact | Obligation | Scope | Life cycle | Medium |
 |---|---|---|---|---|
-| **FunctionalRequirement** | Conditional: the change adds or modifies a capability | Work unit | Integrated into the Specification when delivered. | Text |
-| **NonFunctionalRequirement** | Mandatory | System | Accumulative. | Table |
-| **ActivityModel** | Conditional: processes with several steps or actors | Work unit | Integrated into the Reference when delivered. | Activity diagram or BPMN |
-| **DomainModel** | Mandatory | System | Accumulative. | Class diagram |
-| **DecisionLogic** | Conditional: decisions that depend on conditions | System | Accumulative. Each rule keeps its origin. | DMN decision table; text with few conditions |
-| **ArchitectureDecision** | Mandatory for each architecture decision | Event | By states: proposed, accepted, deprecated, superseded (Nygard). | Markdown with a YAML header and ADR structure, one file per decision in `architecture-decisions/` |
-| **StateModel** | Conditional: entities with relevant states | System | Accumulative. | State diagram |
-| **DataModel** | Conditional: the system persists information | System | Accumulative. | Class or entity-relationship diagram; database schema |
-| **UIModel** | Conditional: the system has a user interface | System | Accumulative. | Prototype or mockup |
-| **API** | Conditional: the system exposes an interface to other systems | System | Accumulative. Each version is recorded in the Changelog. | Machine-readable specification: OpenAPI, AsyncAPI, Protocol Buffers, WSDL |
-| **SharedResource** | Conditional: the system shares a resource with other systems without an interface contract | System | Accumulative. Each change that breaks the consumers is recorded in the Changelog. | Markdown with a YAML header, one file per SharedResource in the `shared-resources/` folder |
-| **SequenceModel** | Conditional: interactions between several participants | Work unit | Integrated into the Reference when delivered. | Sequence diagram |
-| **ClassModel** | Optional | System | Accumulative. | Class diagram |
-| **UserGuide** | Conditional: the system has end users | System | Accumulative. | Text with images |
-| **Presentation** | Conditional: the system is used or adopted by people who did not build it | System | Accumulative. It is reviewed with each version that adds, changes or removes a capability. | `README.md` at the root of the repository |
-| **DevelopmentEnvironmentGuide** | Mandatory | System | Accumulative. | Step-by-step text; executable script when the procedure can be automated |
-| **RuntimeEnvironmentGuide** | Mandatory | System | Accumulative. | Step-by-step text; executable script when the procedure can be automated |
-| **ConfigurationGuide** | Conditional: the system requires configuration | System | Accumulative. | Step-by-step text; commented configuration file |
-| **TestExecutionGuide** | Mandatory | Work unit | Integrated into the regression cases of the system when delivered. | Executable tests; text for the manual tests |
-| **ThreatModel** | Conditional: the system handles sensitive data or is exposed to other systems | System | Accumulative. It is reviewed with each change that modifies what is exposed. | Data flow diagram with a threat table |
-| **Changelog** | Mandatory | Event | By states: each version adds its entry. | Text in dated entries |
-| **DeploymentModel** | Mandatory | System | Accumulative. | Deployment diagram |
-| **OperationsGuide** | Conditional: the system is in production | System | Accumulative. | Step-by-step text; activity diagram with conditions; executable script |
-| **MonitoringCatalog** | Conditional: the system is in production | System | Accumulative. | Table |
-| **ServiceObjectives** | Conditional: there are committed service levels | System | Accumulative. It changes through a new agreement. | Table |
-| **ConsumerRegistry** | Conditional: there are integrations between systems | System | Accumulative. The history stays in version control. | The model, when the organization models; otherwise, Markdown with a YAML header in a shared Architecture repository, one file per component |
-| **IncidentLog** | Conditional: the system is in production | Event | By states: open, resolved, analyzed. | Text in dated entries |
-| **Question** | Conditional: a topic remains open when a work session ends, gives rise to another or depends on another | Work unit | By states: open, waiting, proposed, decided, discarded. Its decision is integrated into the corresponding artifact. | Markdown with a YAML header; derived map in Mermaid |
-| **IncidentAnalysis** | Conditional: incidents with significant impact | Event | By states: in analysis, closed. Its actions return to Analysis as requirements. | Text with a timeline |
-| **Specification** | Mandatory | System | Accumulative. It receives the requirements of each delivered feature. | Composed of the media of the artifacts it contains |
-| **Glossary** | Mandatory | System | Accumulative. | Glossary as a table |
-| **GoodPracticesGuide** | Mandatory | System | Accumulative. | Text with examples |
-| **ArtifactCatalog** | Conditional: agents work on the system | System | Accumulative. It is updated with each new, moved, incorporated or retired artifact. | Table; machine-readable file, such as AGENTS.md or llms.txt |
-| **IntakeReport** | Conditional: artifacts that were not made according to the framework are taken in | Event | By states: in progress, closed. | Markdown with a YAML header, one file per intake in `docs/intake/` |
-| **Request** | Conditional: work starts from a request with files, or from a request that must be traced | Event | By states: received, in analysis, analyzed, closed, discarded. The originals are not edited. | A folder per request in `requests/`, with the record in Markdown with a YAML header, the originals and their transcriptions |
-| **Signal** | Conditional: a role finds a problem in an artifact of another role and does not resolve it in the moment | Event | By states: open, resolved, discarded. It is kept after it is resolved. | Markdown with a YAML header, one file per signal in `signals/`, or an issue of the organization's tool with labels |
-| **Example** | Conditional: agents work on the system | System | Accumulative. | The medium of the artifact it exemplifies |
-| **Tutorial** | Optional | System | Accumulative. | Text with code |
-| **Explanation** | Optional | System | Accumulative. | Text |
-| **ImplementationSpecification** | Mandatory for each component that is coded | System, by component | Accumulative, with versions. Each work unit updates its coverage. | Text with references by identifier; TODO.md as a view generated from the open work of the component |
-| **Skill** | Conditional: an agent produces the artifact or performs the task | System | Accumulative, with versions. It is regenerated when the sheet it derives from changes. | Folder with `SKILL.md`, following the Agent Skills specification |
-| **Role** | Conditional: an agent exercises the role | System | Accumulative, with versions. The role skill and its subagent are regenerated when it changes. | Markdown, one file per role in the `roles/` folder of the framework |
+| **FunctionalRequirement** | Optional: the change adds or modifies a capability | Work unit | Integrated into the Specification when delivered. | Text |
+| **NonFunctionalRequirement** | Optional: a quality condition has to be met and measured | System | Accumulative. | Table |
+| **ActivityModel** | Optional: processes with several steps or actors | Work unit | Integrated into the Reference when delivered. | Activity diagram or BPMN |
+| **DomainModel** | Optional: the business concepts are confused, or the code does not show how they relate | System | Accumulative. | Class diagram |
+| **DecisionLogic** | Conditional: the change touches a result that depends on a combination of conditions | System | Accumulative. Each rule keeps its origin. | DMN decision table; text with few conditions |
+| **ArchitectureDecision** | Optional: an architecture decision must be read apart from the questions, such as by other teams | Event | By states: proposed, accepted, deprecated, superseded (Nygard). | Markdown with a YAML header and ADR structure, one file per decision in `architecture-decisions/` |
+| **StateModel** | Conditional: the change touches an entity whose state limits what can be done with it | System | Accumulative. | State diagram |
+| **DataModel** | Optional: the system persists information | System | Accumulative. | Class or entity-relationship diagram; database schema |
+| **UIModel** | Optional: the system has a user interface | System | Accumulative. | Prototype or mockup |
+| **API** | Conditional: the change exposes or modifies an interface that other systems consume | System | Accumulative. Each version is recorded in the Changelog. | Machine-readable specification: OpenAPI, AsyncAPI, Protocol Buffers, WSDL |
+| **SharedResource** | Conditional: the change touches a resource shared with other systems without an interface contract, such as a file, a table or an element that others copy | System | Accumulative. Each change that breaks the consumers is recorded in the Changelog. | Markdown with a YAML header, one file per SharedResource in the `shared-resources/` folder |
+| **SequenceModel** | Optional: interactions between several participants | Work unit | Integrated into the Reference when delivered. | Sequence diagram |
+| **ClassModel** | Optional: the structure of a component is hard to follow in its code | System | Accumulative. | Class diagram |
+| **UserGuide** | Optional: the system has end users | System | Accumulative. | Text with images |
+| **Presentation** | Optional: the system is used or adopted by people who did not build it | System | Accumulative. It is reviewed with each version that adds, changes or removes a capability. | `README.md` at the root of the repository |
+| **DevelopmentEnvironmentGuide** | Optional: preparing the development environment takes steps that no script or file of the repository carries out | System | Accumulative. | Step-by-step text; executable script when the procedure can be automated |
+| **RuntimeEnvironmentGuide** | Optional: creating the runtime environment takes steps that no script or file of the repository carries out | System | Accumulative. | Step-by-step text; executable script when the procedure can be automated |
+| **ConfigurationGuide** | Optional: the system requires configuration | System | Accumulative. | Step-by-step text; commented configuration file |
+| **TestExecutionGuide** | By default: every change that modifies a behavior has at least one executable case | Work unit | Integrated into the regression cases of the system when delivered. | Executable tests; text for the manual tests |
+| **ThreatModel** | Conditional: the change exposes personal or sensitive data through a new entry point or to a new recipient, or a regulation requires a risk analysis | System | Accumulative. It is reviewed with each change that modifies what is exposed. | Data flow diagram with a threat table |
+| **Changelog** | Optional: others use the versions of the system and need to know what changed | Event | By states: each version adds its entry. | Text in dated entries |
+| **DeploymentModel** | Optional: the system runs on several nodes or environments | System | Accumulative. | Deployment diagram |
+| **OperationsGuide** | Optional: the system is in production | System | Accumulative. | Step-by-step text; activity diagram with conditions; executable script |
+| **MonitoringCatalog** | Optional: the system is in production | System | Accumulative. | Table |
+| **ServiceObjectives** | Optional: there are committed service levels | System | Accumulative. It changes through a new agreement. | Table |
+| **ConsumerRegistry** | Optional: there are integrations between systems | System | Accumulative. The history stays in version control. | The model, when the organization models; otherwise, Markdown with a YAML header in a shared Architecture repository, one file per component |
+| **IncidentLog** | Optional: the system is in production | Event | By states: open, resolved, analyzed. | Text in dated entries |
+| **Question** | By default: a topic needs a decision, or stays open when a work session ends | Work unit | By states: open, waiting, proposed, decided, discarded. Its decision is integrated into the corresponding artifact. | Markdown with a YAML header; derived map in Mermaid |
+| **IncidentAnalysis** | Optional: incidents with significant impact | Event | By states: in analysis, closed. Its actions return to Analysis as requirements. | Text with a timeline |
+| **Specification** | Optional: the requirements and the models have to be handed over as a whole | System | Accumulative. It receives the requirements of each delivered feature. | Composed of the media of the artifacts it contains |
+| **Glossary** | Optional: a term is understood in different ways | System | Accumulative. | Glossary as a table |
+| **GoodPracticesGuide** | Optional: the same problem repeats in the code and no automatic check finds it | System | Accumulative. | Text with examples |
+| **ArtifactCatalog** | Optional: agents work on the system | System | Accumulative. It is updated with each new, moved, incorporated or retired artifact. | Table; machine-readable file, such as AGENTS.md or llms.txt |
+| **IntakeReport** | Optional: artifacts that were not made according to the framework are taken in | Event | By states: in progress, closed. | Markdown with a YAML header, one file per intake in `docs/intake/` |
+| **Request** | Optional: work starts from a request with files, or from a request that must be traced | Event | By states: received, in analysis, analyzed, closed, discarded. The originals are not edited. | A folder per request in `requests/`, with the record in Markdown with a YAML header, the originals and their transcriptions |
+| **Signal** | Optional: a role finds a problem in an artifact of another role and does not resolve it in the moment | Event | By states: open, resolved, discarded. It is kept after it is resolved. | Markdown with a YAML header, one file per signal in `signals/`, or an issue of the organization's tool with labels |
+| **Example** | Optional: agents work on the system | System | Accumulative. | The medium of the artifact it exemplifies |
+| **Tutorial** | Optional: people have to learn the system by using it | System | Accumulative. | Text with code |
+| **Explanation** | Optional: a topic has to be understood and the decisions do not explain it | System | Accumulative. | Text |
+| **ImplementationSpecification** | Optional: whoever codes a component needs to gather what several artifacts say about it | System, by component | Accumulative, with versions. Each work unit updates its coverage. | Text with references by identifier; TODO.md as a view generated from the open work of the component |
+| **Skill** | Optional: an agent produces the artifact or performs the task | System | Accumulative, with versions. It is regenerated when the sheet it derives from changes. | Folder with `SKILL.md`, following the Agent Skills specification |
+| **Role** | Optional: an agent exercises the role | System | Accumulative, with versions. The role skill and its subagent are regenerated when it changes. | Markdown, one file per role in the `roles/` folder of the framework |
 
 Currency belongs to each concrete artifact and changes over time: it is recorded in each artifact, with the mechanisms of section 5.
 
 ### What a change produces
 
-Every change has the floor of the framework (section 6, What a change produces): its origin, cited by identifier (a Request, a Question or an incident of the IncidentLog); at least one case of the TestExecutionGuide that verifies it, or the recipient check when it changes no behavior, as in the correction of a guide; and its entry in the Changelog. Beyond the floor:
+Every change has the floor of the framework (section 6, What a change produces): its task, which cites where the change comes from (a question, a request of a person, an idea under evaluation or a failure); the decisions taken, each in its Question with its reason; and at least one executable case that verifies it, or, when it changes no behavior, as in the correction of a guide, the check that was done, in the evidence of the task. Beyond the floor:
 
-- It updates the existing artifacts it touches: the impact query of the artifact-index skill lists them from what the change modifies.
-- It creates the artifacts whose condition in the table above it activates: a new screen activates the UIModel; exposing an interface to another system activates the API, its entry in the ConsumerRegistry and the review of the ThreatModel; a decision about the structure activates an ArchitectureDecision.
-- It creates or updates a FunctionalRequirement when it adds or modifies a capability. A fix of a behavior that an accepted requirement already asks for cites that requirement and adds the case that was missing.
+- It creates or updates the StateModel, the DecisionLogic, the API, the SharedResource or the ThreatModel when it meets the condition of the table above.
+- When it handles personal or sensitive data, its task has the treatment of those data, and the agent warns about the regulations that may apply (framework, section 6, Personal or sensitive data).
+- It updates the artifacts the project already has and the change touches, so that none is left saying something that no longer holds. They are found by searching the project; when it uses the artifact-index skill, its impact query lists them.
+- It adds an optional artifact only when a real problem asks for it: someone could not act, or something failed, for lack of it; or a person, a contract or a regulation asks for it. The task records the problem next to the artifact.
 
-Analysis, when it takes the change, writes in the work unit a section **Artifacts**: a table with each artifact, whether it is created or updated, and the reason (the floor, the impact or the condition it activates). The work unit is the task of the task tool (task-map) or the issue of the organization's tool. The other roles add what their triggers find. The rigor grows through the triggers of the roles, not by a scale of complexity: the recipient check when an artifact is accepted (section 5, Recipient check) and the review of Security when the change touches what is exposed or sensitive data.
+When the change creates or updates an artifact other than questions and cases, its task has a section **Artifacts**: a table with each one, whether it is created or updated, and the reason (the condition it meets, the change that touches it or the problem that asked for it). Whoever takes the change writes it, and a person can review it there. The work unit is the task of the task tool (task-map) or the issue of the organization's tool.
 
 ### How a component is built
 
-A component is built from its ImplementationSpecification once its Coverage is complete, or with the gaps a person accepted. Each role creates its own tasks in the work unit of the change:
+By default a component is built from its task: the order, the decisions it cites and its cases, written before the code when the behavior is already decided. Whoever codes stops the task with its cause (missing, contradiction, ambiguity) when something is not said, instead of assuming it. What follows applies when the project uses the ImplementationSpecification and the roles.
+
+A component is then built from its ImplementationSpecification once its Coverage is complete, or with the gaps a person accepted. Each role creates its own tasks in the work unit of the change:
 
 - **QA** writes the acceptance cases of the TestExecutionGuide from the requirements, the decision logic and the contracts, before the code. What a generator already verifies with its own tests counts as solved; whoever codes writes the internal unit tests.
 - **Construction** splits the component into construction tasks, subtasks of the work unit. Each one is a stretch that ends with cases passing: its order references by identifier the acceptance criteria, rules and operations of the specification it covers, and its done criterion names the cases. Every criterion, rule and operation of the specification is assigned to a task. The dependencies give the waves of the plan.
@@ -216,11 +227,11 @@ Published interfaces, that is, the APIs that other systems consume, are the most
 
 ### Branches
 
-When the project works with more than one branch, its branching strategy is an ArchitectureDecision: which branch is the delivery branch, when a work unit opens its own branch and how it is integrated. Configuration and Change Management applies it. The work unit records the branch where it lives: the task in the task tool (the `branch` field of task-map) or the issue of the organization's tool. Including the work unit in a branch created for another one is decided by Configuration and Change Management and recorded in the work unit that joins, with the branch and the reason. What is integrated into the delivery branch is current; what lives only in a work branch is proposed (section 6 of the framework, Currency and branches).
+When the project works with more than one branch, its branching strategy is a decision, in a Question or, when the project uses them, in an ArchitectureDecision: which branch is the delivery branch, when a work unit opens its own branch and how it is integrated. Configuration and Change Management applies it. The work unit records the branch where it lives: the task in the task tool (the `branch` field of task-map) or the issue of the organization's tool. Including the work unit in a branch created for another one is decided by Configuration and Change Management and recorded in the work unit that joins, with the branch and the reason. What is integrated into the delivery branch is current; what lives only in a work branch is proposed (section 6 of the framework, Currency and branches).
 
 ### Recipient check
 
-The recipient check of the framework (section 6) applies in this domain to the ArchitectureDecision, the FunctionalRequirement, the NonFunctionalRequirement and the DecisionLogic when they move to `accepted`, and to the triggered review of the accumulative artifacts. In the four types by states it is recorded in the header fields `recipient-check`, with the date, and `recipient-roles`, with the requiring roles that found no open lack; in the accumulative artifacts, its result goes with the review. The authority hook (`hooks/authority_guard.py`) warns the person when an artifact moves to `accepted` without `recipient-check`, and does not block the change. The recipient-check skill runs it with one agent of each requiring role.
+The recipient check of the framework (section 6) is optional, like the artifacts it checks. When the project uses it, it applies in this domain to the ArchitectureDecision, the FunctionalRequirement, the NonFunctionalRequirement and the DecisionLogic when they move to `accepted`, and to the triggered review of the accumulative artifacts. In the four types by states it is recorded in the header fields `recipient-check`, with the date, and `recipient-roles`, with the requiring roles that found no open lack; in the accumulative artifacts, its result goes with the review. The authority hook (`hooks/authority_guard.py`) warns the person when an artifact moves to `accepted` without `recipient-check`, and does not block the change. The recipient-check skill runs it with one agent of each requiring role.
 
 ---
 

@@ -46,7 +46,7 @@ The terms of Knowledge Assembly, with their Spanish name in the working version 
 | Monitoring catalog | CatálogoMonitoreo | Reference of what is observed of the system: metrics, logs and alerts with their thresholds and procedures. |  | Domain table | Service objectives, Operations guide |
 | Need | Necesidad | What a recipient needs from an artifact: learn, accomplish a task, look up, understand, know what happened, know the limits, verify the result. | Purpose (alone) | Framework, section 2 | General type |
 | Non-functional requirement | RequisitoNoFuncional | One measurable quality condition, written as a quality attribute scenario. |  | Domain table | Service objectives |
-| Obligation | Obligatoriedad | Whether an artifact or block is mandatory, conditional or optional. |  | Framework, section 6 |  |
+| Obligation | Obligatoriedad | Whether a project uses an artifact by default, on a condition or optionally; inside an artifact, whether a block is mandatory, conditional or optional. |  | Framework, section 6 |  |
 | Operations | Operación | Role that owns the daily running of the system, its observation and its service levels. |  | Domain table, section 1 |  |
 | Operations guide | GuíaOperación | How-to guide with the operations procedures, one per situation (runbook). | Runbook (as the artifact name) | Domain table | Monitoring catalog |
 | Presentation | Presentación | Explanation that tells a person who does not know a system what problem it solves, how it looks in use, what they can do with it, what it does not do and how to start; it is the README of the repository. | README (as the artifact name) | Domain table | User guide, Skill |

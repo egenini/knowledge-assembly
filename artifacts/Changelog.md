@@ -12,7 +12,7 @@
 | **Requiring roles** | Deployment, Operations |
 | **Predominant text type** | Narrative |
 | **Predominant text function** | Informative |
-| **Obligation** | Mandatory |
+| **Obligation** | Optional: others use the versions of the system and need to know what changed |
 | **Scope** | Event |
 | **Life cycle** | By states: each version adds its entry; the Unreleased section accumulates the changes until the delivery. |
 | **Medium** | Markdown, a file `CHANGELOG.md` at the root of the repository of the system, following *Keep a Changelog* |

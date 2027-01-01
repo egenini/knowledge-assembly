@@ -1,4 +1,4 @@
-<!-- source: artifacts/Tutorial.md | source-hash: sha256:dbc29a7a8632d46a3021675a4edb469f4e623f1bd9168f91b5457a7a30911c04 -->
+<!-- source: artifacts/Tutorial.md | source-hash: sha256:ff10453eb854a99009d15e730af280ab711f785e210365ffbb9f415b2df86377 -->
 # Tutorial
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Ningún rol fijo: quien empieza con el tema, por ejemplo alguien nuevo en el equipo o quien adopta el sistema |
 | **Configuración predominante** | Instructiva |
 | **Función predominante** | Apelativa |
-| **Obligatoriedad** | Opcional |
+| **Obligatoriedad** | Opcional: hay personas que tienen que aprender el sistema usándolo |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo. Se revisa cuando cambia un comando, una pantalla o un resultado de uno de sus pasos. |
 | **Soporte** | Texto Markdown con comandos y código, en el repositorio del sistema (por ejemplo `docs/`) o en el sistema de ayuda de la organización |

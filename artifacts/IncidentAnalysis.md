@@ -12,7 +12,7 @@
 | **Requiring roles** | Analysis |
 | **Predominant text type** | Argumentative |
 | **Predominant text function** | Informative |
-| **Obligation** | Conditional: incidents with significant impact |
+| **Obligation** | Optional: incidents with significant impact |
 | **Scope** | Event |
 | **Life cycle** | By states: in analysis, closed. Its actions return to Analysis as requirements. |
 | **Medium** | Markdown with a YAML header, one file per analysis in the `incidents/` folder of the project, named `AI-NNN-title.md`, next to the IncidentLog it analyzes |

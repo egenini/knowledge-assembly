@@ -287,7 +287,7 @@ The function tells whoever receives the artifact, a person or an agent, how to t
 
 ## 5. Role
 
-The role is the addresser of an artifact. Each role has its focus, that is, what it attends to, and authority over what it originates. Each role requires some artifacts and provides others. Each domain defines its own set of roles.
+The role is the addresser of an artifact. Each role has its focus, that is, what it attends to, and authority over what it originates. Each role requires some artifacts and provides others. Each domain defines its own set of roles. Using the roles is optional (section 6, Obligation); what the subsection Agents that exercise a role sets, that the agent proposes and a person decides, holds also without them.
 
 ### Role and actor
 
@@ -332,7 +332,7 @@ Each signal reaches the role that resolves it:
 
 The signal is resolved with a direct fix, recorded in the life cycle of the artifact, when what is missing or wrong is evident and changes nothing that someone else uses. It is resolved with a Question when a choice between alternatives is needed or when the change affects other roles or other systems.
 
-A signal that a role finds in an artifact another role provides, and that is not resolved in the moment, is recorded as a Signal (`signals/S-NNN-title.md`, sheet in `artifacts/Signal.md`), an issue addressed to the role that provides the artifact: its kind from the table above, the artifact and the block, what was observed, who found it and in which task. The role that finds it does not change the artifact of another role, and the task that needs it waits for it. The role that resolves it chooses a direct fix, a task of its own, a Question or a discard with its reason, and the resolution stays in the signal. Signals are kept after they are resolved: Framework Management counts the ones that repeat by kind, artifact type and role, and a repetition is the signal that the problem is in a sheet, a role or a skill. Each role consults its tasks and its signals when its work starts; notifications (a chat, a mail, the issue tool) can be added later as one more reader of the same signals. Tasks and signals are assigned to a role, with the name the domain gives it, and, when the organization assigns one, to a person; the project declares who exercises each role. The signal-log skill records, lists, counts and checks signals.
+A signal that a role finds in an artifact another role provides, and that is not resolved in the moment, becomes a question or a task; in the projects that use signals, which are optional, it is recorded as a Signal (`signals/S-NNN-title.md`, sheet in `artifacts/Signal.md`), an issue addressed to the role that provides the artifact: its kind from the table above, the artifact and the block, what was observed, who found it and in which task. The role that finds it does not change the artifact of another role, and the task that needs it waits for it. The role that resolves it chooses a direct fix, a task of its own, a Question or a discard with its reason, and the resolution stays in the signal. Signals are kept after they are resolved: Framework Management counts the ones that repeat by kind, artifact type and role, and a repetition is the signal that the problem is in a sheet, a role or a skill. Each role consults its tasks and its signals when its work starts; notifications (a chat, a mail, the issue tool) can be added later as one more reader of the same signals. Tasks and signals are assigned to a role, with the name the domain gives it, and, when the organization assigns one, to a person; the project declares who exercises each role. The signal-log skill records, lists, counts and checks signals.
 
 What is learned in a conversation is written in the corresponding artifact. Only that agent consults an agent's private memory; any actor receives the artifact.
 
@@ -351,7 +351,7 @@ Each role incorporates the artifacts it provides. The artifact-intake skill carr
 
 ### Requests
 
-Work starts from a request: someone asks for a capability, a change or a correction, often with files of different formats, such as a mail, a document, a spreadsheet, the recording of a meeting, a mockup or a regulation. The request is an artifact, a Request (`requests/REQ-NNN-title/`, sheet in `artifacts/Request.md`), that Analysis provides:
+Work starts in different ways: someone asks for a capability, a change or a correction, an idea or an article is evaluated, or something fails. By default its origin is written in the question or the task it opens. When requests arrive with files of different formats, such as a mail, a document, a spreadsheet, the recording of a meeting, a mockup or a regulation, and they have to be kept and traced, the project can use an optional artifact, the Request (`requests/REQ-NNN-title/`, sheet in `artifacts/Request.md`), that Analysis provides:
 
 - **Arrival.** The person leaves the files in `requests/inbox/` or gives their paths to an agent. A script assigns the identifier, so nobody numbers by hand, and keeps the originals unedited, with their hash. Any format is accepted: an archive is extracted and each file follows its own format, and an original that should not be copied (too big, with data that must not be copied, or living in another system) is registered by reference, with its location and its hash.
 - **Trigger.** What is in the inbox and every request in status received are pending. The trigger is in the files and not in a tool, so it works with any agent: the project's instructions for agents (AGENTS.md or equivalent) say to look at them at the start of a session, and the check of the requests reports them.
@@ -382,11 +382,25 @@ Each artifact has five attributes that indicate when it must exist, what it is a
 
 ### Obligation
 
-- **Mandatory:** the artifact always exists.
-- **Conditional:** the artifact exists when a condition is met. The requirement grows with what is at stake.
-- **Optional:** the artifact exists when it adds value for its recipients.
+Each artifact belongs to one of three groups:
 
-**What a change produces.** Obligation says which artifacts a system has; a change creates or updates only the ones its scope asks for, never a fixed set. Every change has a common floor: its origin (the request, the question or the incident it comes from), its verification (at least one test case, or the recipient check when it changes no behavior) and its entry in the record of changes of the system. Beyond the floor, the change updates the existing artifacts it touches, which the impact analysis lists ([retrieval-and-composition.md](retrieval-and-composition.md), section 5), and creates the ones whose condition it activates. The role that takes the change writes that list in the work unit, each artifact with whether it is created or updated and the reason, so that the other roles and the person can review it. What grows with what is at stake is the rigor, through the triggers of the roles and the recipient check, not a scale of complexity. The application of the framework to each domain says which artifacts make up the floor.
+- **By default:** every project uses it, from the first change. They are few, because each artifact costs writing, reading and upkeep: the questions, with each decision and its reason; the tasks; and the cases that verify the result.
+- **Conditional:** the change creates or updates it when it meets its condition.
+- **Optional:** it belongs to a catalog, and a project adds it when a real problem asks for it: someone could not act, or something failed, for lack of it; or a person, a contract or a regulation asks for it. The problem is recorded in the task that adds the artifact.
+
+The roles, the signals, the requests, the intake of existing artifacts (section 5) and the recipient check also belong to the catalog. Being optional does not remove anything: each sheet stays available, and a project that already uses an artifact keeps it up to date.
+
+Inside an artifact, each block is mandatory, conditional or optional, as its sheet says.
+
+**What a change produces.** A change creates or updates only what its scope asks for. Every change has a common floor: where it comes from (a question, a request, an idea under evaluation or a failure), written in its task; the decisions taken, with their reason; and its verification (at least one case, or the check that was done when it changes no behavior). Beyond the floor, the change creates or updates the conditional artifacts whose condition it meets, updates the artifacts the project already has and the change touches ([retrieval-and-composition.md](retrieval-and-composition.md), section 5), and adds an optional one only with the problem that asks for it. Whoever takes the change writes in the work unit each artifact beyond the floor, with whether it is created or updated and the reason, so that a person can review it. The application of the framework to each domain says which artifacts are in each group.
+
+**Personal or sensitive data.** When a change collects, stores, shows or sends personal or sensitive data, the agent says so without being asked and proposes how to treat them, before doing it. A failure with these data cannot be undone, so this does not wait for the problem to appear.
+
+- **Treatment.** The task records which data need not be asked for, who accesses them, how they are protected when stored and when sent, how long they are kept and how they are deleted. Real data do not go into tests, system logs or external services.
+- **Regulation.** When a regulation requires something, or may require it, the agent says it in a separate and clear message: which data, which regulation, what it requires, what the change lacks to comply and who has to confirm it. It cites the source it consulted and separates what it checked from what it assumes. When it does not know in which country or sector the system is used, it asks.
+- **Decision.** The person decides; the agent warns and does not prevent. When the person decides not to follow something of the warning, it is recorded with its reason.
+
+The warning helps and has a limit: the agent may not recognize a datum or not know a regulation, and it does not replace whoever answers for compliance.
 
 ### Scope
 
@@ -459,13 +473,13 @@ Artifacts of event scope record something that happened and keep their content; 
 
 The framework follows a principle of **minimal sufficient artifacts**: an artifact exists when some recipient needs it to act, and it is maintained while it can be verified that its content matches the system. An artifact without defined verification becomes optional, and ceases to exist when no recipient needs it. An artifact that is not verified loses accuracy over time and misleads whoever reads it, above all an agent. Martraire (*Living Documentation*) sets out this criterion: the knowledge that is maintained is the knowledge that is verified, preferably automatically, against the system.
 
-Obligation applies this principle: conditional and optional artifacts exist when their condition or their value justifies it.
+Obligation applies this principle: a conditional artifact exists when its condition is met, and an optional one when a real problem asked for it.
 
 ### Recipient check
 
 The acceptance criteria of a sheet check each block on its own. The **recipient check** checks the whole artifact against the purpose that makes it exist: that each role that requires it can act on it.
 
-- **When.** When an artifact with a life cycle by states moves to the state in which it is accepted, and in the triggered review of an accumulative artifact. Like obligation, it grows with what is at stake: the application of the framework to each domain says which artifact types take it.
+- **When.** When an artifact with a life cycle by states moves to the state in which it is accepted, and in the triggered review of an accumulative artifact, in the projects that use the check, which is optional. The application of the framework to each domain says which artifact types take it.
 - **Who.** For each requiring role of the sheet, an actor of that role who did not write the artifact. An agent receives only the artifact and the context its references give (section 7), so that it does not fill with the conversation what the artifact leaves unsaid.
 - **What it answers.** What it would do with the artifact and what it lacks to do it, each lack with its block. A concrete plan, rather than a yes or a no, shows what the recipient understood.
 - **Result.** Each lack is corrected by the providing role or becomes a question. The artifact records the date of the check and the roles that found no open lack. The check informs the acceptance and does not replace it: the person with authority sees the result and decides, and can accept with open lacks.

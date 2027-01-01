@@ -1,4 +1,4 @@
-<!-- source: artifacts/ArtifactCatalog.md | source-hash: sha256:d8ad14f6604ac00d1276bfa14f5376929cf014157ddc31cb2f8dfe797b6946f6 -->
+<!-- source: artifacts/ArtifactCatalog.md | source-hash: sha256:e6db40b698c35a921730ffc5e71b3238b2ac9fb69f054ccdd9e3810ccd0152b0 -->
 # CatálogoArtefactos
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Todos los roles, para encontrar los artefactos del sistema |
 | **Configuración predominante** | Descriptiva |
 | **Función predominante** | Informativa |
-| **Obligatoriedad** | Condicional: trabajan agentes |
+| **Obligatoriedad** | Opcional: trabajan agentes |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo. Se actualiza con cada artefacto nuevo, movido, incorporado o retirado. |
 | **Soporte** | Markdown, un archivo `docs/artifact-catalog.md` en el repositorio del sistema, con una tabla; un soporte derivado legible por máquina, como AGENTS.md o llms.txt, que lo referencia |

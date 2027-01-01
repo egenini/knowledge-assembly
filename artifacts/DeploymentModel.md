@@ -12,7 +12,7 @@
 | **Requiring roles** | Architecture, Security, Deployment, Operations |
 | **Predominant text type** | Descriptive |
 | **Predominant text function** | Informative |
-| **Obligation** | Mandatory |
+| **Obligation** | Optional: the system runs on several nodes or environments |
 | **Scope** | System |
 | **Life cycle** | Accumulative. |
 | **Medium** | The organization's modeling tool, with the model's identifier; without it, Markdown with a YAML header and a Mermaid diagram, one file per model in the project's `models/` folder, named `DM-NN-title.md` |

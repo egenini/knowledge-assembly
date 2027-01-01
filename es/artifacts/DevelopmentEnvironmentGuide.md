@@ -1,4 +1,4 @@
-<!-- source: artifacts/DevelopmentEnvironmentGuide.md | source-hash: sha256:2547fba7b3ed893ae9fee1af299d1214fa6722bd07d22b9cfb22b08c3f7fefa9 -->
+<!-- source: artifacts/DevelopmentEnvironmentGuide.md | source-hash: sha256:d6ed675001f30de0256f82c059ee2c8f2aa63da9408b0637166809cda74b02d6 -->
 # GuíaEntornoDesarrollo
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Construcción |
 | **Configuración predominante** | Instructivo |
 | **Función predominante** | Apelativa |
-| **Obligatoriedad** | Obligatorio |
+| **Obligatoriedad** | Opcional: preparar el entorno de desarrollo lleva pasos que ningún script ni archivo del repositorio ejecuta |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo. |
 | **Soporte** | Markdown, un archivo `docs/development-environment.md` en el repositorio del sistema; script ejecutable o definición de contenedor de desarrollo (*Dev Container*) cuando el procedimiento es automatizable |

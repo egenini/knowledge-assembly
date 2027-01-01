@@ -1,4 +1,4 @@
-<!-- source: artifacts/ServiceObjectives.md | source-hash: sha256:6fc2a492050d5dc4b8433bc09e92608ad813421aff4ff5cf02814b4448b27d6a -->
+<!-- source: artifacts/ServiceObjectives.md | source-hash: sha256:7d9524e029ee076520ada574a0385045aca109b6f5d4e7973b8df46d26a541bc -->
 # ObjetivosServicio
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Arquitectura, QA |
 | **Configuración predominante** | Descriptiva |
 | **Función predominante** | Obligativa |
-| **Obligatoriedad** | Condicional: hay niveles de servicio comprometidos |
+| **Obligatoriedad** | Opcional: hay niveles de servicio comprometidos |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo. Cambia por un nuevo acuerdo. |
 | **Soporte** | Markdown, un archivo `docs/service-objectives.md` en el repositorio del sistema, con una fila por objetivo; en formato OpenSLO cuando la herramienta de monitoreo lo admite |

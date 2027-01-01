@@ -12,7 +12,7 @@
 | **Requiring roles** | Any role that an agent exercises |
 | **Predominant text type** | Instructive |
 | **Predominant text function** | Appellative |
-| **Obligation** | Conditional: an agent produces the artifact or performs the task |
+| **Obligation** | Optional: an agent produces the artifact or performs the task |
 | **Scope** | System |
 | **Life cycle** | Accumulative, with versions |
 | **Medium** | Folder with the `SKILL.md` file, according to the Agent Skills specification |

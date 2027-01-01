@@ -1,4 +1,4 @@
-<!-- source: artifacts/TestExecutionGuide.md | source-hash: sha256:f8e790cb34421d41681c86f1fa3246ce7e66329929a30a5d006328f6019d167c -->
+<!-- source: artifacts/TestExecutionGuide.md | source-hash: sha256:7dbde9803882306fa816ba08df2117de54cfe01930d19a2c0d7158b919384b09 -->
 # GuíaEjecuciónCasos
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Construcción |
 | **Configuración predominante** | Instructivo |
 | **Función predominante** | Apelativa |
-| **Obligatoriedad** | Obligatorio |
+| **Obligatoriedad** | Por omisión: todo cambio que modifica un comportamiento tiene al menos un caso ejecutable |
 | **Alcance** | Unidad de trabajo |
 | **Ciclo de vida** | Se integra a los casos de regresión del sistema al entregarse. |
 | **Soporte** | Pruebas ejecutables en el repositorio del sistema; Markdown con encabezado YAML para las pruebas manuales, un archivo por conjunto de casos en la carpeta `test-cases/`, con el nombre `GEC-NN-título.md` |

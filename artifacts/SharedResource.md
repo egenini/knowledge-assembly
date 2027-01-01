@@ -12,7 +12,7 @@
 | **Requiring roles** | Architecture, Construction, QA, Security |
 | **Predominant text type** | Descriptive |
 | **Predominant text function** | Binding |
-| **Obligation** | Conditional: the system shares with other systems a resource that has no interface contract, such as a file, a table or an element that others copy |
+| **Obligation** | Conditional: the change touches a resource shared with other systems without an interface contract, such as a file, a table or an element that others copy |
 | **Scope** | System |
 | **Life cycle** | Accumulative. Each change that breaks the consumers is recorded in the Changelog. |
 | **Medium** | Markdown with a YAML header, one file per SharedResource in the folder `shared-resources/` of the producer project, named `RC-NN-purpose.md` |

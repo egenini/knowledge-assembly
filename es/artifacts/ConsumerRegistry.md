@@ -1,4 +1,4 @@
-<!-- source: artifacts/ConsumerRegistry.md | source-hash: sha256:8c1f338181dc5717f5eedc7ec4fc285f181b42e46633cefb358718edd60699ed -->
+<!-- source: artifacts/ConsumerRegistry.md | source-hash: sha256:a95e97cab07846ac92154594ca2f692cb47aa0dbb43a2e3c310355f4320240e4 -->
 # RegistroConsumidores
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Arquitectura, Diseño, Construcción, QA |
 | **Configuración predominante** | *Descriptiva* |
 | **Función predominante** | Informativa |
-| **Obligatoriedad** | Condicional: hay integraciones entre sistemas |
+| **Obligatoriedad** | Opcional: hay integraciones entre sistemas |
 | **Alcance** | Sistema: cada archivo describe un componente, y el registro reúne los componentes de todos los sistemas de la organización |
 | **Ciclo de vida** | Acumulativo. Cada integración nueva agrega una entrada; una integración que se retira se quita, y el historial queda en el control de versiones. |
 | **Soporte** | Con herramienta de modelado, el modelo: componentes con interfaces requeridas vinculadas a las interfaces provistas, y valores etiquetados para lo que se usa. Sin herramienta de modelado, Markdown con encabezado YAML en un repositorio compartido de Arquitectura, un archivo por componente en la carpeta `components/` |

@@ -1,4 +1,4 @@
-<!-- source: domains/software-development.md | source-hash: sha256:7f3e3f1ceaea2445d94ef6550940bbf033a687de26b73b42afa3e3c3fcb1b101 -->
+<!-- source: domains/software-development.md | source-hash: sha256:f1afa0dbaf67f6a7fa7917f48915ce7a041b473c8264659c1696de2cdac41caf -->
 # Artefactos del desarrollo de software
 
 Este documento aplica [Knowledge Assembly](../knowledge-assembly.md) al desarrollo de software. Define los roles del ciclo de desarrollo, los artefactos concretos que proveen y requieren, sus atributos y las técnicas propias del dominio. Los conceptos de receptor, propósito, configuración textual, función textual, bloque, técnica, rol y atributos son los del marco.
@@ -6,6 +6,8 @@ Este documento aplica [Knowledge Assembly](../knowledge-assembly.md) al desarrol
 ---
 
 ## 1. Roles del ciclo de desarrollo
+
+Los roles y sus artefactos son un catálogo, y usarlos es opcional: por omisión, una persona y un agente trabajan con cuestiones, tareas y casos ejecutables, sin asignar roles (sección 3). Un rol se suma cuando un problema real pide su punto de vista. Lo que rige con o sin roles es que el agente propone y una persona decide.
 
 El conjunto de roles toma como referencia los procesos técnicos de ISO/IEC/IEEE 12207 y las disciplinas de RUP. Cada rol puede ejercerlo una persona o un agente; cuando lo ejerce un agente, rige lo que establece el marco en su sección 5: el agente propone y una persona decide. La modificación de un sistema existente la realizan los mismos roles: Análisis define el cambio, Diseño lo resuelve, Construcción lo implementa y QA lo verifica.
 
@@ -113,66 +115,75 @@ Cada artefacto tiene un archivo propio, en la carpeta `artefactos/`, que describ
 
 ## 3. Atributos por artefacto
 
+La obligatoriedad ubica cada artefacto en uno de los tres grupos del marco (sección 6, Obligatoriedad):
+
+- **Por omisión:** la Cuestión, la GuíaEjecuciónCasos como casos ejecutables, y la tarea, que es la unidad de trabajo y no un artefacto.
+- **Condicional:** el modelo de Estado, la LógicaDecisión, los contratos con otros sistemas, es decir, la API y el RecursoCompartido, y el ModeloAmenazas. El cambio los crea o los actualiza cuando cumple su condición.
+- **Opcional:** los demás. El texto que sigue a la palabra dice dónde suele aparecer el problema que pide el artefacto; que se cumpla no alcanza: el problema tiene que haber ocurrido, o alguien tiene que pedir el artefacto.
+
 | Artefacto | Obligatoriedad | Alcance | Ciclo de vida | Soporte |
 |---|---|---|---|---|
-| **RequisitoFuncional** | Condicional: el cambio agrega o modifica una capacidad | Unidad de trabajo | Se integra a la Especificación al entregarse. | Texto |
-| **RequisitoNoFuncional** | Obligatorio | Sistema | Acumulativo. | Tabla |
-| **Actividades** | Condicional: procesos con varios pasos o actores | Unidad de trabajo | Se integra a la GuíaReferencia al entregarse. | Diagrama de actividades o BPMN |
-| **Dominio** | Obligatorio | Sistema | Acumulativo. | Diagrama de clases |
-| **LógicaDecisión** | Condicional: decisiones que dependen de condiciones | Sistema | Acumulativo. Cada regla conserva su origen. | Tabla de decisión DMN; texto con pocas condiciones |
-| **DecisiónArquitectura** | Obligatorio ante cada decisión de arquitectura | Evento | Por estados: propuesta, aceptada, obsoleta, reemplazada (Nygard). | Markdown con encabezado YAML y estructura ADR, un archivo por decisión en `architecture-decisions/` |
-| **Estado** | Condicional: entidades con estados relevantes | Sistema | Acumulativo. | Diagrama de estados |
-| **Datos** | Condicional: el sistema persiste información | Sistema | Acumulativo. | Diagrama de clases o entidad-relación; esquema de base de datos |
-| **UI** | Condicional: el sistema tiene interfaz de usuario | Sistema | Acumulativo. | Prototipo o maqueta |
-| **API** | Condicional: el sistema expone una interfaz a otros sistemas | Sistema | Acumulativo. Cada versión queda en el RegistroCambios. | Especificación legible por máquina: OpenAPI, AsyncAPI, Protocol Buffers, WSDL |
-| **RecursoCompartido** | Condicional: el sistema comparte con otros sistemas un recurso sin contrato de interfaz | Sistema | Acumulativo. Cada cambio que rompe a los consumidores queda en el RegistroCambios. | Markdown con encabezado YAML, un archivo por RecursoCompartido en la carpeta `shared-resources/` |
-| **Secuencia** | Condicional: interacciones entre varios participantes | Unidad de trabajo | Se integra a la GuíaReferencia al entregarse. | Diagrama de secuencia |
-| **Clase** | Opcional | Sistema | Acumulativo. | Diagrama de clases |
-| **GuíaDeUso** | Condicional: el sistema tiene usuarios finales | Sistema | Acumulativo. | Texto con imágenes |
-| **Presentación** | Condicional: el sistema lo usan o lo adoptan personas que no lo construyeron | Sistema | Acumulativo. Se revisa con cada versión que agrega, cambia o quita una capacidad. | `README.md` en la raíz del repositorio |
-| **GuíaEntornoDesarrollo** | Obligatorio | Sistema | Acumulativo. | Texto paso a paso; script ejecutable cuando el procedimiento es automatizable |
-| **GuíaEntornoEjecución** | Obligatorio | Sistema | Acumulativo. | Texto paso a paso; script ejecutable cuando el procedimiento es automatizable |
-| **GuíaConfiguración** | Condicional: el sistema requiere configuración | Sistema | Acumulativo. | Texto paso a paso; archivo de configuración comentado |
-| **GuíaEjecuciónCasos** | Obligatorio | Unidad de trabajo | Se integra a los casos de regresión del sistema al entregarse. | Pruebas ejecutables; texto para las pruebas manuales |
-| **ModeloAmenazas** | Condicional: el sistema maneja datos sensibles o está expuesto a otros sistemas | Sistema | Acumulativo. Se revisa con cada cambio que modifica lo expuesto. | Diagrama de flujo de datos con tabla de amenazas |
-| **RegistroCambios** | Obligatorio | Evento | Por estados: cada versión agrega su entrada. | Texto en entradas fechadas |
-| **Despliegue (modelo)** | Obligatorio | Sistema | Acumulativo. | Diagrama de despliegue |
-| **GuíaOperación** | Condicional: el sistema está en producción | Sistema | Acumulativo. | Texto paso a paso; diagrama de actividades con condiciones; script ejecutable |
-| **CatálogoMonitoreo** | Condicional: el sistema está en producción | Sistema | Acumulativo. | Tabla |
-| **ObjetivosServicio** | Condicional: hay niveles de servicio comprometidos | Sistema | Acumulativo. Cambia por un nuevo acuerdo. | Tabla |
-| **RegistroConsumidores** | Condicional: hay integraciones entre sistemas | Sistema | Acumulativo. El historial queda en el control de versiones. | El modelo, cuando la organización modela; si no, Markdown con encabezado YAML en un repositorio compartido de Arquitectura, un archivo por componente |
-| **RegistroIncidentes** | Condicional: el sistema está en producción | Evento | Por estados: abierto, resuelto, analizado. | Texto en entradas fechadas |
-| **Cuestión** | Condicional: un tema queda abierto al terminar una sesión de trabajo, da lugar a otro o depende de otro | Unidad de trabajo | Por estados: abierta, en espera, propuesta, decidida, descartada. Su decisión se integra al artefacto que corresponda. | Markdown con encabezado YAML; mapa derivado en Mermaid |
-| **AnálisisIncidente** | Condicional: incidentes con impacto significativo | Evento | Por estados: en análisis, cerrado. Sus acciones vuelven a Análisis como requisitos. | Texto con línea de tiempo |
-| **Especificación** | Obligatorio | Sistema | Acumulativo. Recibe los requisitos de cada funcionalidad entregada. | Compuesto por los soportes de los artefactos que contiene |
-| **Diccionario** | Obligatorio | Sistema | Acumulativo. | Glosario en tabla |
-| **GuíaBuenasPrácticas** | Obligatorio | Sistema | Acumulativo. | Texto con ejemplos |
-| **CatálogoArtefactos** | Condicional: trabajan agentes | Sistema | Acumulativo. Se actualiza con cada artefacto nuevo, movido, incorporado o retirado. | Tabla; archivo legible por máquina, como AGENTS.md o llms.txt |
-| **InformeIncorporación** | Condicional: se incorporan artefactos que no se confeccionaron según el marco | Evento | Por estados: en curso, cerrado. | Markdown con encabezado YAML, un archivo por incorporación en `docs/intake/` |
-| **Pedido** | Condicional: el trabajo empieza con un pedido que trae archivos, o con un pedido que hay que poder rastrear | Evento | Por estados: recibido, en análisis, analizado, cerrado, descartado. Los originales no se editan. | Una carpeta por pedido en `requests/`, con el registro en Markdown con encabezado YAML, los originales y sus transcripciones |
-| **Señal** | Condicional: un rol encuentra un problema en un artefacto de otro rol y no lo resuelve en el momento | Evento | Por estados: abierta, resuelta, descartada. Se conserva después de resolverse. | Markdown con encabezado YAML, un archivo por señal en `signals/`, o un issue de la herramienta de la organización con etiquetas |
-| **Ejemplo** | Condicional: trabajan agentes | Sistema | Acumulativo. | El soporte del artefacto que ejemplifica |
-| **Tutorial** | Opcional | Sistema | Acumulativo. | Texto con código |
-| **Explicación** | Opcional | Sistema | Acumulativo. | Texto |
-| **EspecificaciónImplementación** | Obligatorio para cada componente que se codifica | Sistema, por componente | Acumulativo, con versiones. Cada unidad de trabajo actualiza su cobertura. | Texto con referencias por identificador; TODO.md como vista generada del trabajo abierto del componente |
-| **Skill** | Condicional: un agente produce el artefacto o realiza la tarea | Sistema | Acumulativo, con versiones. Se regenera cuando cambia la ficha de la que deriva. | Carpeta con `SKILL.md`, según la especificación Agent Skills |
-| **Rol** | Condicional: un agente ejerce el rol | Sistema | Acumulativo, con versiones. La skill del rol y su subagente se regeneran cuando cambia. | Markdown, un archivo por rol en la carpeta `roles/` del marco |
+| **RequisitoFuncional** | Opcional: el cambio agrega o modifica una capacidad | Unidad de trabajo | Se integra a la Especificación al entregarse. | Texto |
+| **RequisitoNoFuncional** | Opcional: hay que cumplir y medir una condición de calidad | Sistema | Acumulativo. | Tabla |
+| **Actividades** | Opcional: procesos con varios pasos o actores | Unidad de trabajo | Se integra a la GuíaReferencia al entregarse. | Diagrama de actividades o BPMN |
+| **Dominio** | Opcional: los conceptos del negocio se confunden, o el código no muestra cómo se relacionan | Sistema | Acumulativo. | Diagrama de clases |
+| **LógicaDecisión** | Condicional: el cambio toca un resultado que depende de una combinación de condiciones | Sistema | Acumulativo. Cada regla conserva su origen. | Tabla de decisión DMN; texto con pocas condiciones |
+| **DecisiónArquitectura** | Opcional: una decisión de arquitectura se tiene que leer aparte de las cuestiones, por ejemplo por otros equipos | Evento | Por estados: propuesta, aceptada, obsoleta, reemplazada (Nygard). | Markdown con encabezado YAML y estructura ADR, un archivo por decisión en `architecture-decisions/` |
+| **Estado** | Condicional: el cambio toca una entidad cuyo estado limita lo que se puede hacer con ella | Sistema | Acumulativo. | Diagrama de estados |
+| **Datos** | Opcional: el sistema persiste información | Sistema | Acumulativo. | Diagrama de clases o entidad-relación; esquema de base de datos |
+| **UI** | Opcional: el sistema tiene interfaz de usuario | Sistema | Acumulativo. | Prototipo o maqueta |
+| **API** | Condicional: el cambio expone o modifica una interfaz que consumen otros sistemas | Sistema | Acumulativo. Cada versión queda en el RegistroCambios. | Especificación legible por máquina: OpenAPI, AsyncAPI, Protocol Buffers, WSDL |
+| **RecursoCompartido** | Condicional: el cambio toca un recurso compartido con otros sistemas sin contrato de interfaz, como un archivo, una tabla o un elemento que otros copian | Sistema | Acumulativo. Cada cambio que rompe a los consumidores queda en el RegistroCambios. | Markdown con encabezado YAML, un archivo por RecursoCompartido en la carpeta `shared-resources/` |
+| **Secuencia** | Opcional: interacciones entre varios participantes | Unidad de trabajo | Se integra a la GuíaReferencia al entregarse. | Diagrama de secuencia |
+| **Clase** | Opcional: la estructura de un componente es difícil de seguir en su código | Sistema | Acumulativo. | Diagrama de clases |
+| **GuíaDeUso** | Opcional: el sistema tiene usuarios finales | Sistema | Acumulativo. | Texto con imágenes |
+| **Presentación** | Opcional: el sistema lo usan o lo adoptan personas que no lo construyeron | Sistema | Acumulativo. Se revisa con cada versión que agrega, cambia o quita una capacidad. | `README.md` en la raíz del repositorio |
+| **GuíaEntornoDesarrollo** | Opcional: preparar el entorno de desarrollo lleva pasos que ningún script ni archivo del repositorio ejecuta | Sistema | Acumulativo. | Texto paso a paso; script ejecutable cuando el procedimiento es automatizable |
+| **GuíaEntornoEjecución** | Opcional: crear el entorno de ejecución lleva pasos que ningún script ni archivo del repositorio ejecuta | Sistema | Acumulativo. | Texto paso a paso; script ejecutable cuando el procedimiento es automatizable |
+| **GuíaConfiguración** | Opcional: el sistema requiere configuración | Sistema | Acumulativo. | Texto paso a paso; archivo de configuración comentado |
+| **GuíaEjecuciónCasos** | Por omisión: todo cambio que modifica un comportamiento tiene al menos un caso ejecutable | Unidad de trabajo | Se integra a los casos de regresión del sistema al entregarse. | Pruebas ejecutables; texto para las pruebas manuales |
+| **ModeloAmenazas** | Condicional: el cambio expone datos personales o sensibles por una entrada nueva o a un destinatario nuevo, o una norma exige un análisis de riesgos | Sistema | Acumulativo. Se revisa con cada cambio que modifica lo expuesto. | Diagrama de flujo de datos con tabla de amenazas |
+| **RegistroCambios** | Opcional: otros usan las versiones del sistema y necesitan saber qué cambió | Evento | Por estados: cada versión agrega su entrada. | Texto en entradas fechadas |
+| **Despliegue (modelo)** | Opcional: el sistema corre en varios nodos o entornos | Sistema | Acumulativo. | Diagrama de despliegue |
+| **GuíaOperación** | Opcional: el sistema está en producción | Sistema | Acumulativo. | Texto paso a paso; diagrama de actividades con condiciones; script ejecutable |
+| **CatálogoMonitoreo** | Opcional: el sistema está en producción | Sistema | Acumulativo. | Tabla |
+| **ObjetivosServicio** | Opcional: hay niveles de servicio comprometidos | Sistema | Acumulativo. Cambia por un nuevo acuerdo. | Tabla |
+| **RegistroConsumidores** | Opcional: hay integraciones entre sistemas | Sistema | Acumulativo. El historial queda en el control de versiones. | El modelo, cuando la organización modela; si no, Markdown con encabezado YAML en un repositorio compartido de Arquitectura, un archivo por componente |
+| **RegistroIncidentes** | Opcional: el sistema está en producción | Evento | Por estados: abierto, resuelto, analizado. | Texto en entradas fechadas |
+| **Cuestión** | Por omisión: un tema necesita una decisión, o queda abierto al terminar una sesión de trabajo | Unidad de trabajo | Por estados: abierta, en espera, propuesta, decidida, descartada. Su decisión se integra al artefacto que corresponda. | Markdown con encabezado YAML; mapa derivado en Mermaid |
+| **AnálisisIncidente** | Opcional: incidentes con impacto significativo | Evento | Por estados: en análisis, cerrado. Sus acciones vuelven a Análisis como requisitos. | Texto con línea de tiempo |
+| **Especificación** | Opcional: hay que entregar los requisitos y los modelos como un conjunto | Sistema | Acumulativo. Recibe los requisitos de cada funcionalidad entregada. | Compuesto por los soportes de los artefactos que contiene |
+| **Diccionario** | Opcional: un término se entiende de distintas maneras | Sistema | Acumulativo. | Glosario en tabla |
+| **GuíaBuenasPrácticas** | Opcional: el mismo problema se repite en el código y ningún control automático lo encuentra | Sistema | Acumulativo. | Texto con ejemplos |
+| **CatálogoArtefactos** | Opcional: trabajan agentes | Sistema | Acumulativo. Se actualiza con cada artefacto nuevo, movido, incorporado o retirado. | Tabla; archivo legible por máquina, como AGENTS.md o llms.txt |
+| **InformeIncorporación** | Opcional: se incorporan artefactos que no se confeccionaron según el marco | Evento | Por estados: en curso, cerrado. | Markdown con encabezado YAML, un archivo por incorporación en `docs/intake/` |
+| **Pedido** | Opcional: el trabajo empieza con un pedido que trae archivos, o con un pedido que hay que poder rastrear | Evento | Por estados: recibido, en análisis, analizado, cerrado, descartado. Los originales no se editan. | Una carpeta por pedido en `requests/`, con el registro en Markdown con encabezado YAML, los originales y sus transcripciones |
+| **Señal** | Opcional: un rol encuentra un problema en un artefacto de otro rol y no lo resuelve en el momento | Evento | Por estados: abierta, resuelta, descartada. Se conserva después de resolverse. | Markdown con encabezado YAML, un archivo por señal en `signals/`, o un issue de la herramienta de la organización con etiquetas |
+| **Ejemplo** | Opcional: trabajan agentes | Sistema | Acumulativo. | El soporte del artefacto que ejemplifica |
+| **Tutorial** | Opcional: hay personas que tienen que aprender el sistema usándolo | Sistema | Acumulativo. | Texto con código |
+| **Explicación** | Opcional: hay que entender un tema y las decisiones no lo explican | Sistema | Acumulativo. | Texto |
+| **EspecificaciónImplementación** | Opcional: quien codifica un componente necesita reunir lo que dicen de él varios artefactos | Sistema, por componente | Acumulativo, con versiones. Cada unidad de trabajo actualiza su cobertura. | Texto con referencias por identificador; TODO.md como vista generada del trabajo abierto del componente |
+| **Skill** | Opcional: un agente produce el artefacto o realiza la tarea | Sistema | Acumulativo, con versiones. Se regenera cuando cambia la ficha de la que deriva. | Carpeta con `SKILL.md`, según la especificación Agent Skills |
+| **Rol** | Opcional: un agente ejerce el rol | Sistema | Acumulativo, con versiones. La skill del rol y su subagente se regeneran cuando cambia. | Markdown, un archivo por rol en la carpeta `roles/` del marco |
 
 La vigencia es propia de cada artefacto concreto y cambia con el tiempo: se registra en cada artefacto, con los mecanismos de la sección 5.
 
 ### Qué produce un cambio
 
-Todo cambio tiene el piso del marco (sección 6, Qué produce un cambio): su origen, citado por identificador (un Pedido, una Cuestión o un incidente del RegistroIncidentes); al menos un caso de la GuíaEjecuciónCasos que lo verifica, o la prueba del receptor cuando no cambia comportamiento, como en la corrección de una guía; y su entrada en el RegistroCambios. Además del piso:
+Todo cambio tiene el piso del marco (sección 6, Qué produce un cambio): su tarea, que cita de dónde viene el cambio (una cuestión, el pedido de una persona, una idea que se evalúa o una falla); las decisiones que se tomaron, cada una en su Cuestión con su motivo; y al menos un caso ejecutable que lo verifica o, cuando no cambia comportamiento, como en la corrección de una guía, la comprobación que se hizo, en la evidencia de la tarea. Además del piso:
 
-- Actualiza los artefactos existentes que toca: la consulta de impacto de la skill artifact-index los lista a partir de lo que el cambio modifica.
-- Crea los artefactos cuya condición de la tabla anterior activa: una pantalla nueva activa la UI; exponer una interfaz a otro sistema activa la API, su entrada en el RegistroConsumidores y la revisión del ModeloAmenazas; una decisión sobre la estructura activa una DecisiónArquitectura.
-- Crea o actualiza un RequisitoFuncional cuando agrega o modifica una capacidad. El arreglo de un comportamiento que un requisito aceptado ya pide cita ese requisito y agrega el caso que faltaba.
+- Crea o actualiza el modelo de Estado, la LógicaDecisión, la API, el RecursoCompartido o el ModeloAmenazas cuando cumple la condición de la tabla anterior.
+- Cuando trata datos personales o sensibles, su tarea tiene el tratamiento de esos datos, y el agente avisa de las normas que pueden aplicar (marco, sección 6, Datos personales o sensibles).
+- Actualiza los artefactos que el proyecto ya tiene y el cambio toca, para que ninguno quede diciendo algo que ya no vale. Se encuentran buscando en el proyecto; cuando usa la skill artifact-index, su consulta de impacto los lista.
+- Suma un artefacto opcional solo cuando un problema real lo pide: alguien no pudo actuar, o algo falló, porque faltaba; o lo pide una persona, un contrato o una norma. La tarea registra el problema junto al artefacto.
 
-Análisis, al tomar el cambio, escribe en la unidad de trabajo una sección **Artefactos**: una tabla con cada artefacto, si se crea o se actualiza, y el motivo (el piso, el impacto o la condición que activa). La unidad de trabajo es la tarea de la herramienta de tareas (task-map) o el ítem de la herramienta de la organización. Los demás roles agregan lo que encuentran sus disparadores. El rigor crece por los disparadores de los roles, no por una escala de complejidad: la prueba del receptor cuando se acepta un artefacto (sección 5, Prueba del receptor) y la revisión de Seguridad cuando el cambio toca lo expuesto o datos sensibles.
+Cuando el cambio crea o actualiza un artefacto que no es una cuestión ni un caso, su tarea tiene una sección **Artefactos**: una tabla con cada uno, si se crea o se actualiza, y el motivo (la condición que cumple, el cambio que lo toca o el problema que lo pidió). La escribe quien toma el cambio, y una persona puede revisarla ahí. La unidad de trabajo es la tarea de la herramienta de tareas (task-map) o el ítem de la herramienta de la organización.
 
 ### Cómo se construye un componente
 
-Un componente se construye a partir de su EspecificaciónImplementación cuando su Cobertura está completa, o con los faltantes que aceptó una persona. Cada rol crea sus propias tareas en la unidad de trabajo del cambio:
+Por omisión, un componente se construye a partir de su tarea: la orden, las decisiones que cita y sus casos, escritos antes del código cuando el comportamiento ya está decidido. Quien codifica detiene la tarea con su causa (falta, contradicción, ambigüedad) cuando algo no está dicho, en vez de suponerlo. Lo que sigue aplica cuando el proyecto usa la EspecificaciónImplementación y los roles.
+
+En ese caso, un componente se construye a partir de su EspecificaciónImplementación cuando su Cobertura está completa, o con los faltantes que aceptó una persona. Cada rol crea sus propias tareas en la unidad de trabajo del cambio:
 
 - **QA** escribe los casos de aceptación de la GuíaEjecuciónCasos a partir de los requisitos, la lógica de decisión y los contratos, antes del código. Lo que un generador ya verifica con sus propias pruebas cuenta como resuelto; las pruebas unitarias internas las escribe quien codifica.
 - **Construcción** divide el componente en tareas de construcción, subtareas de la unidad de trabajo. Cada una es un tramo que termina con casos pasando: su orden referencia por identificador los criterios de aceptación, reglas y operaciones de la especificación que cubre, y su criterio de terminada nombra los casos. Cada criterio, regla y operación de la especificación queda asignado a una tarea. Las dependencias dan las tandas del plan.
@@ -217,11 +228,11 @@ Las interfaces publicadas, es decir, las API que otros sistemas consumen, son el
 
 ### Ramas
 
-Cuando el proyecto trabaja con más de una rama, su estrategia de ramas es una DecisiónArquitectura: cuál es la rama de entrega, cuándo una unidad de trabajo abre su propia rama y cómo se integra. La aplica Gestión de configuración y cambios. La unidad de trabajo registra la rama en la que vive: la tarea en la herramienta de tareas (el campo `branch` de task-map) o el ítem de la herramienta de la organización. Incluir la unidad de trabajo en una rama creada para otra lo decide Gestión de configuración y cambios y se registra en la unidad que se incorpora, con la rama y el motivo. Lo integrado en la rama de entrega es vigente; lo que vive solo en una rama de trabajo es propuesto (sección 6 del marco, Vigencia y ramas).
+Cuando el proyecto trabaja con más de una rama, su estrategia de ramas es una decisión, en una Cuestión o, cuando el proyecto las usa, en una DecisiónArquitectura: cuál es la rama de entrega, cuándo una unidad de trabajo abre su propia rama y cómo se integra. La aplica Gestión de configuración y cambios. La unidad de trabajo registra la rama en la que vive: la tarea en la herramienta de tareas (el campo `branch` de task-map) o el ítem de la herramienta de la organización. Incluir la unidad de trabajo en una rama creada para otra lo decide Gestión de configuración y cambios y se registra en la unidad que se incorpora, con la rama y el motivo. Lo integrado en la rama de entrega es vigente; lo que vive solo en una rama de trabajo es propuesto (sección 6 del marco, Vigencia y ramas).
 
 ### Prueba del receptor
 
-La prueba del receptor del marco (sección 6) aplica en este dominio a la DecisiónArquitectura, el RequisitoFuncional, el RequisitoNoFuncional y la LógicaDecisión cuando pasan a `accepted`, y a la revisión disparada de los artefactos acumulativos. En los cuatro tipos por estados se registra en los campos del encabezado `recipient-check`, con la fecha, y `recipient-roles`, con los roles que lo requieren y no encontraron faltas abiertas; en los artefactos acumulativos, su resultado acompaña a la revisión. El hook de autoridad (`hooks/authority_guard.py`) le avisa a la persona cuando un artefacto pasa a `accepted` sin `recipient-check`, y no bloquea el cambio. La skill recipient-check la ejecuta con un agente de cada rol que lo requiere.
+La prueba del receptor del marco (sección 6) es opcional, como los artefactos que comprueba. Cuando el proyecto la usa, aplica en este dominio a la DecisiónArquitectura, el RequisitoFuncional, el RequisitoNoFuncional y la LógicaDecisión cuando pasan a `accepted`, y a la revisión disparada de los artefactos acumulativos. En los cuatro tipos por estados se registra en los campos del encabezado `recipient-check`, con la fecha, y `recipient-roles`, con los roles que lo requieren y no encontraron faltas abiertas; en los artefactos acumulativos, su resultado acompaña a la revisión. El hook de autoridad (`hooks/authority_guard.py`) le avisa a la persona cuando un artefacto pasa a `accepted` sin `recipient-check`, y no bloquea el cambio. La skill recipient-check la ejecuta con un agente de cada rol que lo requiere.
 
 ---
 

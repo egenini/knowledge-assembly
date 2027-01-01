@@ -26,6 +26,7 @@ This repository is the source of Knowledge Assembly: the framework, its applicat
 ## Languages
 
 - English is the source. The Spanish translation of each text is at the same path under `es/`, with the hash of its source in its first line: after updating a translation, run `python skills/translation_status.py stamp es/PATH`; `python skills/translation_status.py check` must report every translation as current.
+- In Spanish, *by default* is "por omisión"; "defecto" means only a fault.
 - Code, identifiers, log and error messages are in English.
 
 ## Pending work

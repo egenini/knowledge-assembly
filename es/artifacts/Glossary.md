@@ -1,4 +1,4 @@
-<!-- source: artifacts/Glossary.md | source-hash: sha256:ea9a0beb4aec78255c8a25a2e8464bd633e242b7c70fe258211e61d6424dd959 -->
+<!-- source: artifacts/Glossary.md | source-hash: sha256:4dd5351f64c0c7aea8dc656f131843e074bfd47cb83877092c143e9f2cb23919 -->
 # Diccionario
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Arquitectura, Diseño, Construcción, QA, Seguridad, Gestión de configuración y cambios, Despliegue y Operación, para usar cada término con su definición |
 | **Configuración predominante** | Descriptiva |
 | **Función predominante** | Informativa |
-| **Obligatoriedad** | Obligatorio |
+| **Obligatoriedad** | Opcional: un término se entiende de distintas maneras |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo. |
 | **Soporte** | Markdown, un archivo `glossary.md` en la raíz de la carpeta que contiene los artefactos del proyecto, con un glosario en tabla |

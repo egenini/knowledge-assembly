@@ -1,4 +1,4 @@
-<!-- source: glossary.md | source-hash: sha256:efa8ee716f38e6d4c10158450890094d1e3637e754c29ad49ee1fe609ddbdf4b -->
+<!-- source: glossary.md | source-hash: sha256:e5adddcd73391462a1f3a2ea49cb1ce531896d27b8bee2c45d044d7edc667717 -->
 # Diccionario
 
 Los términos de Knowledge Assembly, con su nombre en inglés. Es el Diccionario (Glossary) propio del marco: cada traducción, ficha, rol y skill usa estos términos. Los nombres en castellano surgen de la decisión de traducción registrada en la cuestión C-009 del marco.
@@ -53,7 +53,7 @@ Los términos de Knowledge Assembly, con su nombre en inglés. Es el Diccionario
 | ModeloAmenazas | Threat model | Referencia de los activos, las amenazas sobre ellos (STRIDE) y los controles que los protegen. |  | Tabla del dominio | RequisitoNoFuncional |
 | Necesidad | Need | Lo que un receptor necesita de un artefacto: aprender, realizar una tarea, consultar, entender, saber qué pasó, conocer los límites, verificar el resultado. | Propósito (solo) | Knowledge Assembly, sección 2 | Tipo general |
 | ObjetivosServicio | Service objectives | Niveles de servicio comprometidos (SLI, SLO, SLA) con sus metas y presupuestos de error. |  | Tabla del dominio | CatálogoMonitoreo |
-| Obligatoriedad | Obligation | Si un artefacto o bloque es obligatorio, condicional u opcional. |  | Knowledge Assembly, sección 6 |  |
+| Obligatoriedad | Obligation | Si un proyecto usa un artefacto por omisión, con una condición u opcionalmente; dentro de un artefacto, si un bloque es obligatorio, condicional u opcional. |  | Knowledge Assembly, sección 6 |  |
 | Operación | Operations | Rol responsable del funcionamiento diario del sistema, su observación y sus niveles de servicio. |  | Tabla del dominio, sección 1 |  |
 | Presentación | Presentation | Explicación que le cuenta a una persona que no conoce un sistema qué problema resuelve, cómo se ve en uso, qué puede hacer con él, qué no hace y cómo empezar; es el README del repositorio. | README (como nombre del artefacto) | Tabla del dominio | GuíaDeUso, Skill |
 | Prueba del receptor | Recipient check | Comprobación de que cada rol que requiere un artefacto puede actuar con él, hecha por un actor de ese rol que no lo redactó, antes de que el artefacto se acepte. | Revisión (sola) | Knowledge Assembly, sección 6 | Receptor, Autoridad, Suficiencia |

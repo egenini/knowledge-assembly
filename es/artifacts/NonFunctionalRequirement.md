@@ -1,4 +1,4 @@
-<!-- source: artifacts/NonFunctionalRequirement.md | source-hash: sha256:e08c5d21e25f9d49eb0a9bb7248b8594242929f3fe7784cef10689e78582bd09 -->
+<!-- source: artifacts/NonFunctionalRequirement.md | source-hash: sha256:783681d395f551101b4266f7db9daf8e3cbb04bcead5bb03070a9e59901144b0 -->
 # RequisitoNoFuncional
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Arquitectura, QA, Seguridad, Operación |
 | **Configuración predominante** | Descriptiva |
 | **Función predominante** | Declarativa |
-| **Obligatoriedad** | Obligatorio |
+| **Obligatoriedad** | Opcional: hay que cumplir y medir una condición de calidad |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo. Cada requisito pasa por los estados propuesto, aceptado, reemplazado y descartado. |
 | **Soporte** | Markdown con encabezado YAML, un archivo por requisito en la carpeta `requirements/` del proyecto, con el nombre `RNF-NNN-título.md`. Cuando la organización usa una herramienta de requisitos o de modelado, el requisito vive en ella con el mismo identificador |

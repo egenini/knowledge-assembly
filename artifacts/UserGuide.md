@@ -12,7 +12,7 @@
 | **Requiring roles** | Analysis, QA |
 | **Predominant text type** | Instructive |
 | **Predominant text function** | Appellative |
-| **Obligation** | Conditional: the system has end users |
+| **Obligation** | Optional: the system has end users |
 | **Scope** | System |
 | **Life cycle** | Accumulative. |
 | **Medium** | Markdown with images, one file per task in the folder `docs/user-guide/` of the project, or the organization's help system |

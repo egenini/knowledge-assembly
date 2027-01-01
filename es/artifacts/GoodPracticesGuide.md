@@ -1,4 +1,4 @@
-<!-- source: artifacts/GoodPracticesGuide.md | source-hash: sha256:0889130ac03d1632cb102375fa603bc6b52e83dce00cf192261e9c858ddc61c2 -->
+<!-- source: artifacts/GoodPracticesGuide.md | source-hash: sha256:710f1cb47f583230cec7e0b492a07edb7d303dff9a238902c87ec2564bf9e347 -->
 # GuíaBuenasPrácticas
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Construcción |
 | **Configuración predominante** | Instructivo |
 | **Función predominante** | Apelativa |
-| **Obligatoriedad** | Obligatorio |
+| **Obligatoriedad** | Opcional: el mismo problema se repite en el código y ningún control automático lo encuentra |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo. |
 | **Soporte** | Markdown, un archivo por tecnología en la carpeta `docs/practices/` del proyecto o de la organización, con el nombre de la tecnología; las reglas que un linter verifica, en su configuración |

@@ -12,7 +12,7 @@
 | **Requiring roles** | Architecture, Design, Construction, QA, Security, Configuration and Change Management, Deployment and Operations, to use each term with its definition |
 | **Predominant text type** | Descriptive |
 | **Predominant text function** | Informative |
-| **Obligation** | Mandatory |
+| **Obligation** | Optional: a term is understood in different ways |
 | **Scope** | System |
 | **Life cycle** | Accumulative. |
 | **Medium** | Markdown, one `glossary.md` file at the root of the folder that holds the project's artifacts, with a glossary as a table |

@@ -12,7 +12,7 @@
 | **Requiring roles** | Any person who arrives at the system: a possible user, a new member of the team, whoever decides to adopt it |
 | **Predominant text type** | Expository |
 | **Predominant text function** | Informative |
-| **Obligation** | Conditional: the system is used or adopted by people who did not build it |
+| **Obligation** | Optional: the system is used or adopted by people who did not build it |
 | **Scope** | System |
 | **Life cycle** | Accumulative. It is reviewed with each version that adds, changes or removes a capability. |
 | **Medium** | Markdown, the file `README.md` at the root of the repository of the system, which the hosting service shows on entering |

@@ -1,4 +1,4 @@
-<!-- source: artifacts/ConfigurationGuide.md | source-hash: sha256:d9e52d3b248674156a703a24612be75d99e63620fcb74d357032b0df5329e014 -->
+<!-- source: artifacts/ConfigurationGuide.md | source-hash: sha256:1bb2f7f997a81bfa01fff631cd79c16c4f7a354e257db50f177874562a870d4d -->
 # GuíaConfiguración
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Despliegue, Operación |
 | **Configuración predominante** | Instructivo |
 | **Función predominante** | Apelativa |
-| **Obligatoriedad** | Condicional: el sistema requiere configuración |
+| **Obligatoriedad** | Opcional: el sistema requiere configuración |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo. |
 | **Soporte** | Markdown, un archivo `docs/configuration.md` en el repositorio del sistema, con una tabla de parámetros; archivo de configuración comentado |

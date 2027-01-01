@@ -12,7 +12,7 @@
 | **Requiring roles** | All roles, to find the artifacts of the system |
 | **Predominant text type** | Descriptive |
 | **Predominant text function** | Informative |
-| **Obligation** | Conditional: agents work on the system |
+| **Obligation** | Optional: agents work on the system |
 | **Scope** | System |
 | **Life cycle** | Accumulative. It is updated with each artifact that is new, moved, incorporated or retired. |
 | **Medium** | Markdown, a file `docs/artifact-catalog.md` in the repository of the system, with a table; a derived machine-readable medium, such as AGENTS.md or llms.txt, that references it |

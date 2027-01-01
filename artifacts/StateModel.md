@@ -12,7 +12,7 @@
 | **Requiring roles** | Construction |
 | **Predominant text type** | Descriptive |
 | **Predominant text function** | Informative |
-| **Obligation** | Conditional: entities with relevant states |
+| **Obligation** | Conditional: the change touches an entity whose state limits what can be done with it |
 | **Scope** | System |
 | **Life cycle** | Accumulative. |
 | **Medium** | The organization's modeling tool, with the model's identifier; without it, Markdown with a YAML header and a Mermaid diagram, one file per model in the project's `models/` folder, named `EST-NN-title.md` |

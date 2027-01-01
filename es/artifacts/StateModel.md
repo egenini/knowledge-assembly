@@ -1,4 +1,4 @@
-<!-- source: artifacts/StateModel.md | source-hash: sha256:e3d8736ccd30f5cae26c5a17cd252219b34d687fd32dc879cd49fdaa7a06ab24 -->
+<!-- source: artifacts/StateModel.md | source-hash: sha256:22cc23f95807495fec79934725add655224fa118325c4ef68a886eb5b94a4cbc -->
 # Estado
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Construcción |
 | **Configuración predominante** | Descriptiva |
 | **Función predominante** | Informativa |
-| **Obligatoriedad** | Condicional: entidades con estados relevantes |
+| **Obligatoriedad** | Condicional: el cambio toca una entidad cuyo estado limita lo que se puede hacer con ella |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo. |
 | **Soporte** | La herramienta de modelado de la organización, con el identificador del modelo; sin ella, Markdown con encabezado YAML y diagrama Mermaid, un archivo por modelo en la carpeta `models/` del proyecto, con el nombre `EST-NN-título.md` |

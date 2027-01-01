@@ -1,4 +1,4 @@
-<!-- source: artifacts/OperationsGuide.md | source-hash: sha256:219fca5d199588d71e29638435c6bf9758a24e17530350123537d32870cba3e9 -->
+<!-- source: artifacts/OperationsGuide.md | source-hash: sha256:dc1ea5ba6eecfb758cc95859c4a9197a927b9803a3803a27ff0f2ce8199502b2 -->
 # GuíaOperación
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Operación |
 | **Configuración predominante** | Instructivo |
 | **Función predominante** | Apelativa |
-| **Obligatoriedad** | Condicional: el sistema está en producción |
+| **Obligatoriedad** | Opcional: el sistema está en producción |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo |
 | **Soporte** | Markdown con encabezado YAML, un archivo por procedimiento en la carpeta `runbooks/` del proyecto, con el nombre `GO-NN-acción.md`; dentro, texto paso a paso, diagrama de actividades con condiciones o script ejecutable |

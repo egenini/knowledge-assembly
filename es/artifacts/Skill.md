@@ -1,4 +1,4 @@
-<!-- source: artifacts/Skill.md | source-hash: sha256:fdd48564d88c8a336f932e8b8cd132541d68da554c6e97f0838a126d0f563c5c -->
+<!-- source: artifacts/Skill.md | source-hash: sha256:a296765720752c53e082fe4cc904820e815e736f383fdcb150f5f2ba0354d4ea -->
 # Skill
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Cualquier rol que un agente ejerce |
 | **Configuración predominante** | Instructivo |
 | **Función predominante** | Apelativa |
-| **Obligatoriedad** | Condicional: un agente produce el artefacto o realiza la tarea |
+| **Obligatoriedad** | Opcional: un agente produce el artefacto o realiza la tarea |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo, con versiones |
 | **Soporte** | Carpeta con el archivo `SKILL.md`, según la especificación Agent Skills |

@@ -1,4 +1,4 @@
-<!-- source: artifacts/ImplementationSpecification.md | source-hash: sha256:56b08a60842d949929700f1ffdf97ac45e9674c1ee95501c78e9f7e9d916cebc -->
+<!-- source: artifacts/ImplementationSpecification.md | source-hash: sha256:02c0c21402cbe64680071138bae2595445ce2033082a6a723182295903964ccf -->
 # EspecificaciónImplementación
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Construcción, QA |
 | **Configuración predominante** | Descriptiva |
 | **Función predominante** | Declarativa |
-| **Obligatoriedad** | Obligatorio para cada componente que se codifica |
+| **Obligatoriedad** | Opcional: quien codifica un componente necesita reunir lo que dicen de él varios artefactos |
 | **Alcance** | Sistema, por componente |
 | **Ciclo de vida** | Acumulativo, con versiones. Cada unidad de trabajo actualiza su cobertura. |
 | **Soporte** | Markdown con referencias por identificador a los artefactos que reúne, un archivo por componente en la carpeta del componente, con el nombre `implementation-spec.md` salvo que el proyecto fije otro |

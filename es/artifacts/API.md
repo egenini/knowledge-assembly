@@ -1,4 +1,4 @@
-<!-- source: artifacts/API.md | source-hash: sha256:43beb8f5caa089ee147edd528465c79a3d218cf780493913770431849b2175d3 -->
+<!-- source: artifacts/API.md | source-hash: sha256:8781f4dc5385f9b81b0155801c58259fd91ec21e2b096aa64454fc5619b9de7b -->
 # API
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Arquitectura, Construcción, QA, Seguridad |
 | **Configuración predominante** | Descriptiva |
 | **Función predominante** | Obligativa |
-| **Obligatoriedad** | Condicional: el sistema expone una interfaz a otros sistemas |
+| **Obligatoriedad** | Condicional: el cambio expone o modifica una interfaz que consumen otros sistemas |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo. Cada versión queda en el RegistroCambios. |
 | **Soporte** | Especificación legible por máquina: OpenAPI, AsyncAPI, Protocol Buffers, WSDL |

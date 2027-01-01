@@ -12,7 +12,7 @@
 | **Requiring roles** | Analysis (the logic of external sources), Design, QA |
 | **Predominant text type** | Descriptive |
 | **Predominant text function** | Declarative or appellative |
-| **Obligation** | Conditional: decisions that depend on conditions |
+| **Obligation** | Conditional: the change touches a result that depends on a combination of conditions |
 | **Scope** | System |
 | **Life cycle** | Accumulative. Each rule keeps its origin. Each decision goes through the states proposed, accepted, superseded and discarded. |
 | **Medium** | Markdown with a YAML header, one file per decision in the project folder `decision-logic/`, named `LD-NN-title.md`. When the organization uses a DMN tool, the decision lives in a `.dmn` file with the same identifier |

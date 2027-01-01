@@ -4,7 +4,7 @@ description: Keeps a project's tasks - each a piece of work with a verifiable re
 license: MIT (scripts) and CC-BY-4.0 (text); see LICENSE and LICENSE-CC-BY-4.0.txt
 compatibility: Requires Python 3.8 or later (standard library only).
 metadata:
-  version: "0.5"
+  version: "0.6"
 ---
 
 # Task map
@@ -75,9 +75,13 @@ When work in a role starts, run `ready --role ROLE`; `ready --person NAME` lists
    - What the sources answer (the trigger, the decisions, the code), write it in the order or in Done when, with a Log entry.
    - What they do not answer, ask whoever gave the order, in a single message. When the answer does not come in the conversation, block the task (`ambiguity` or `missing`; see When a task stops).
    - When there is nothing to clarify, start without reporting the review.
-2. Set `status` to `in-progress` and add a Log entry.
-3. Follow the order; tick the steps as they are done.
-4. When it is done, write the Evidence, set `status` to `done` and add a Log entry. `check` rejects `done` without evidence.
+2. When the task collects, stores, shows or sends personal or sensitive data, say so before doing it, even if nobody asked:
+   - Propose the treatment and write it in the order: which data need not be asked for, who accesses them, how they are protected when stored and when sent, how long they are kept and how they are deleted. Keep real data out of tests, system logs and external services.
+   - When a regulation requires something, or may require it, say it in a separate and clear message: which data, which regulation, what it requires, what is missing to comply and who has to confirm it. Look for the official source and cite it; separate what you checked from what you assume. When you do not know in which country or sector the system is used, ask.
+   - The person decides. Warn, do not prevent; when they decide not to follow something, record it with its reason.
+3. Set `status` to `in-progress` and add a Log entry.
+4. Follow the order; tick the steps as they are done.
+5. When it is done, write the Evidence, set `status` to `done` and add a Log entry. `check` rejects `done` without evidence.
 
 ### When a task stops
 
@@ -142,4 +146,4 @@ The agent creates, splits and chains tasks, and closes a task with its evidence:
 - State things positively: each sentence says what something is or does.
 - Write the content in the language of the conversation; the headings exist in English and Spanish.
 - One task per file.
-- Reference by id: T-NNN for tasks, the id of the question or the artifact for everything else.
+- In the files, reference by id: T-NNN for tasks, the id of the question or the artifact for everything else. With the person, name a task by its title and say in a sentence what it changes or what it is for; the number goes after, as a reference. Do the same when asking whether to start or continue one: the person does not know the tasks by number.

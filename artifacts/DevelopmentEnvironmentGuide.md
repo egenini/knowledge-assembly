@@ -12,7 +12,7 @@
 | **Requiring roles** | Construction |
 | **Predominant text type** | Instructive |
 | **Predominant text function** | Appellative |
-| **Obligation** | Mandatory |
+| **Obligation** | Optional: preparing the development environment takes steps that no script or file of the repository carries out |
 | **Scope** | System |
 | **Life cycle** | Accumulative. |
 | **Medium** | Markdown, a file `docs/development-environment.md` in the system's repository; executable script or development container definition (*Dev Container*) when the procedure can be automated |

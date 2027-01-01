@@ -12,7 +12,7 @@
 | **Requiring roles** | Analysis, Architecture, QA |
 | **Predominant text type** | Descriptive |
 | **Predominant text function** | Informative |
-| **Obligation** | Conditional: the system handles sensitive data or is exposed to other systems |
+| **Obligation** | Conditional: the change exposes personal or sensitive data through a new entry point or to a new recipient, or a regulation requires a risk analysis |
 | **Scope** | System |
 | **Life cycle** | Accumulative. It is reviewed with each change that modifies what is exposed. |
 | **Medium** | Markdown with a YAML header, a file `threat-model.md` in the project folder `security/`, with the diagram in Mermaid or in the organization's threat modeling tool. It is sensitive: it is kept where the organization defines |

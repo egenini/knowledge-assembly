@@ -12,7 +12,7 @@
 | **Requiring roles** | Construction |
 | **Predominant text type** | Instructive |
 | **Predominant text function** | Appellative |
-| **Obligation** | Mandatory |
+| **Obligation** | Optional: the same problem repeats in the code and no automatic check finds it |
 | **Scope** | System |
 | **Life cycle** | Accumulative. |
 | **Medium** | Markdown, one file per technology in the folder `docs/practices/` of the project or the organization, named after the technology; the rules a linter verifies, in its configuration |

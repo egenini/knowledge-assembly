@@ -12,7 +12,7 @@
 | **Requiring roles** | Construction |
 | **Predominant text type** | Instructive |
 | **Predominant text function** | Appellative |
-| **Obligation** | Mandatory |
+| **Obligation** | By default: every change that modifies a behavior has at least one executable case |
 | **Scope** | Work unit |
 | **Life cycle** | Integrated into the system's regression cases when delivered. |
 | **Medium** | Executable tests in the system's repository; Markdown with a YAML header for the manual tests, one file per set of cases in the folder `test-cases/`, named `GEC-NN-title.md` |

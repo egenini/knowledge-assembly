@@ -2,7 +2,7 @@
 name: threat-model
 description: Drafts and reviews the threat model (ThreatModel) - the assets of the system, a data flow diagram with its trust boundaries, the threats to each element by STRIDE with likelihood and impact, the controls that mitigate them and the accepted risks. Use when a new asset, sensitive data or entry point appears, when an API, shared resource, external actor or deployment model changes, when an architecture decision affects exposure or data, when an incident compromises security, or when the threat model must be reviewed.
 metadata:
-  version: "1.0"
+  version: "1.1"
   derived-from: artifacts/ThreatModel.md
 ---
 
@@ -14,6 +14,10 @@ The ThreatModel describes the assets of the system, the threats that affect them
 
 Whoever drafts acts in the Security role; the security-role skill says when Security steps in and with what authority. You deliver the model and every revision as a proposal; a person with authority over Security accepts it.
 Accepting a risk is a person's decision: you propose it, and a person with authority over Security records it.
+
+## When it is needed
+
+The change exposes personal or sensitive data through a new entry point or to a new recipient, or a regulation requires a risk analysis. In other cases it is made when a person asks for it. A project that already has the model keeps it up to date with each change of what is exposed.
 
 ## Draft or revise the model
 

@@ -12,7 +12,7 @@
 | **Requiring roles** | Architecture, QA |
 | **Predominant text type** | Descriptive |
 | **Predominant text function** | Binding |
-| **Obligation** | Conditional: there are committed service levels |
+| **Obligation** | Optional: there are committed service levels |
 | **Scope** | System |
 | **Life cycle** | Accumulative. It changes through a new agreement. |
 | **Medium** | Markdown, a file `docs/service-objectives.md` in the repository of the system, with one row per objective; in OpenSLO format when the monitoring tool supports it |

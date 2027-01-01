@@ -12,7 +12,7 @@
 | **Requiring roles** | Construction |
 | **Predominant text type** | Narrative |
 | **Predominant text function** | Informative |
-| **Obligation** | Conditional: interactions between several participants |
+| **Obligation** | Optional: interactions between several participants |
 | **Scope** | Work unit |
 | **Life cycle** | Integrated into the Reference when delivered. |
 | **Medium** | The organization's modeling tool, with the model's identifier; without one, Markdown with a YAML header and a Mermaid diagram, one file per model in the project's `models/` folder, named `SEC-NN-title.md` |

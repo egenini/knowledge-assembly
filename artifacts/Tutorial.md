@@ -12,7 +12,7 @@
 | **Requiring roles** | No fixed role: whoever starts with the topic, for example a new member of the team or whoever adopts the system |
 | **Predominant text type** | Instructive |
 | **Predominant text function** | Appellative |
-| **Obligation** | Optional |
+| **Obligation** | Optional: people have to learn the system by using it |
 | **Scope** | System |
 | **Life cycle** | Accumulative. It is reviewed when a command, a screen or a result of one of its steps changes. |
 | **Medium** | Markdown text with commands and code, in the repository of the system (for example `docs/`) or in the help system of the organization |

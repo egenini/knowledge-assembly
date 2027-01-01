@@ -1,4 +1,4 @@
-<!-- source: artifacts/ArchitectureDecision.md | source-hash: sha256:51ef704707505571f3619b2f43b6e67f6333d15ec6687d51b2ccc92c56123f97 -->
+<!-- source: artifacts/ArchitectureDecision.md | source-hash: sha256:2acb5cbd12d4b9c51cd8f3b098b0a2fc237313e2372d92d78554f87dbb80a142 -->
 # DecisiónArquitectura
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Arquitectura, Diseño, Construcción, Seguridad, Gestión de configuración y cambios |
 | **Configuración predominante** | Argumentativa |
 | **Función predominante** | Declarativa |
-| **Obligatoriedad** | Obligatorio ante cada decisión de arquitectura |
+| **Obligatoriedad** | Opcional: una decisión de arquitectura se tiene que leer aparte de las cuestiones, por ejemplo por otros equipos |
 | **Alcance** | Evento |
 | **Ciclo de vida** | Por estados: propuesta, aceptada, obsoleta, reemplazada (en el archivo: `proposed`, `accepted`, `deprecated`, `superseded`) |
 | **Soporte** | Markdown con encabezado YAML y estructura ADR, un archivo por decisión en la carpeta `architecture-decisions/` del proyecto, con el nombre `DA-NN-título.md` |

@@ -1,4 +1,4 @@
-<!-- source: artifacts/UserGuide.md | source-hash: sha256:b970280c14c64ddbdc715661db464ef772ee864c5f2d3a7eaa48918705500a2e -->
+<!-- source: artifacts/UserGuide.md | source-hash: sha256:6377b37dc26d369a89e869b1a5ea90f5b15ebdb9ca03d87484f0d0f302c5691a -->
 # GuíaDeUso
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Análisis, QA |
 | **Configuración predominante** | Instructivo |
 | **Función predominante** | Apelativa |
-| **Obligatoriedad** | Condicional: el sistema tiene usuarios finales |
+| **Obligatoriedad** | Opcional: el sistema tiene usuarios finales |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo. |
 | **Soporte** | Markdown con imágenes, un archivo por tarea en la carpeta `docs/user-guide/` del proyecto, o el sistema de ayuda de la organización |

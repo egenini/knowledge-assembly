@@ -18,7 +18,7 @@ Each artifact of [Software development artifacts](../domains/software-developmen
 | **Requiring roles** | The roles that require it according to the same table; each one takes the recipient check (section 6 of the framework) |
 | **Predominant text type** | The text type that predominates among its blocks |
 | **Predominant text function** | The text function that predominates among its blocks |
-| **Obligation** | Mandatory, conditional (with its condition) or optional |
+| **Obligation** | By default, conditional (with its condition) or optional (with where the problem that asks for it usually appears) |
 | **Scope** | Work unit, system or event |
 | **Life cycle** | Integrated, accumulative or by states (with its states) |
 | **Medium** | Media it favors |

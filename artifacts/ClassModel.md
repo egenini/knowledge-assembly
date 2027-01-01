@@ -12,7 +12,7 @@
 | **Requiring roles** | Construction |
 | **Predominant text type** | Descriptive |
 | **Predominant text function** | Informative |
-| **Obligation** | Optional |
+| **Obligation** | Optional: the structure of a component is hard to follow in its code |
 | **Scope** | System |
 | **Life cycle** | Accumulative. |
 | **Medium** | The modeling tool of the organization, with the identifier of the model; without one, Markdown with a YAML header and a Mermaid diagram, one file per model in the `models/` folder of the project, named `CLA-NN-title.md` |

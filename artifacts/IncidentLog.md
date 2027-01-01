@@ -12,7 +12,7 @@
 | **Requiring roles** | Analysis |
 | **Predominant text type** | Narrative |
 | **Predominant text function** | Informative |
-| **Obligation** | Conditional: the system is in production |
+| **Obligation** | Optional: the system is in production |
 | **Scope** | Event |
 | **Life cycle** | By states: open, resolved, analyzed. |
 | **Medium** | Markdown with a YAML header, one file per incident in the project's `incidents/` folder, named `INC-NNN-title.md`; or the organization's incident management tool, with the same identifier |

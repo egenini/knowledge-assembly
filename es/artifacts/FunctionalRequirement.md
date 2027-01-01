@@ -1,4 +1,4 @@
-<!-- source: artifacts/FunctionalRequirement.md | source-hash: sha256:c633de89a2d51a0695ad8d7b11952a3abb511f6d1fb7f09f98e624c82771cf90 -->
+<!-- source: artifacts/FunctionalRequirement.md | source-hash: sha256:b34bb8ae607cf1f4b5b62f72a9c2e1ed84cb34ced140ceae38f9a563b9d222ae -->
 # RequisitoFuncional
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Arquitectura, Diseño, QA |
 | **Configuración predominante** | Descriptiva |
 | **Función predominante** | Declarativa |
-| **Obligatoriedad** | Condicional: el cambio agrega o modifica una capacidad. El arreglo de un comportamiento que un requisito aceptado ya pide cita ese requisito y agrega el caso de prueba que faltaba |
+| **Obligatoriedad** | Opcional: el cambio agrega o modifica una capacidad |
 | **Alcance** | Unidad de trabajo |
 | **Ciclo de vida** | Por estados: propuesto, aceptado, reemplazado, descartado. Se integra a la Especificación al entregarse. |
 | **Soporte** | Markdown con encabezado YAML, un archivo por requisito en la carpeta `requirements/` del proyecto, con el nombre `RF-NNN-título.md`. Cuando la organización usa una herramienta de requisitos o de modelado, el requisito vive en ella con el mismo identificador |

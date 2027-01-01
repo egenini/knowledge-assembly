@@ -12,7 +12,7 @@
 | **Requiring roles** | Configuration and Change Management, for the ArtifactCatalog; Framework Management, for what fits no sheet |
 | **Predominant text type** | Narrative |
 | **Predominant text function** | Informative |
-| **Obligation** | Conditional: artifacts that were not made according to the framework are incorporated |
+| **Obligation** | Optional: artifacts that were not made according to the framework are taken in |
 | **Scope** | Event |
 | **Life cycle** | By states: in progress, closed. It is not rewritten: later changes are added as dated entries. |
 | **Medium** | Markdown with a YAML header, one file per intake in the project folder `docs/intake/`, named `INT-NN-scope.md` |

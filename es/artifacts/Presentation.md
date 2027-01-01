@@ -1,4 +1,4 @@
-<!-- source: artifacts/Presentation.md | source-hash: sha256:46d2c1eebb7f3584490e54925ca65b6215b03a18e3615f3e7dd4900fead666f8 -->
+<!-- source: artifacts/Presentation.md | source-hash: sha256:64c9a2f6f55533c43a11322c3f89b47cc4141a82386d5e766acfaf9ceeab1ce2 -->
 # Presentación
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Cualquier persona que llega al sistema: un posible usuario, alguien nuevo en el equipo, quien decide adoptarlo |
 | **Configuración predominante** | Expositiva |
 | **Función predominante** | Informativa |
-| **Obligatoriedad** | Condicional: el sistema lo usan o lo adoptan personas que no lo construyeron |
+| **Obligatoriedad** | Opcional: el sistema lo usan o lo adoptan personas que no lo construyeron |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo. Se revisa con cada versión que agrega, cambia o quita una capacidad. |
 | **Soporte** | Markdown, el archivo `README.md` en la raíz del repositorio del sistema, que el servicio de alojamiento muestra al entrar |

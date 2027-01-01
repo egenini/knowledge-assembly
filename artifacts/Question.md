@@ -12,7 +12,7 @@
 | **Requiring roles** | The role that resumes it and the roles whose questions depend on its decision |
 | **Predominant text type** | Narrative |
 | **Predominant text function** | Informative |
-| **Obligation** | Conditional: a topic stays open at the end of a work session, gives rise to another or depends on another |
+| **Obligation** | By default: a topic needs a decision, or stays open when a work session ends |
 | **Scope** | Work unit |
 | **Life cycle** | By states: open, waiting, proposed, decided, discarded. When it is decided, its decision is integrated into the corresponding artifact, such as an ArchitectureDecision or a requirement, and the question keeps its log |
 | **Medium** | Markdown with a YAML header, one file per question in the `questions/` folder of the project. Projects nest: each one has its `questions/` folder and its key. The question map is a derived medium, in Mermaid |

@@ -1,4 +1,4 @@
-<!-- source: artifacts/SequenceModel.md | source-hash: sha256:2051defb8f383fe54ed83edbf2f8ff7fd77f5376f10acae0fa63f3dd80a371b3 -->
+<!-- source: artifacts/SequenceModel.md | source-hash: sha256:61b5f535ee1cfcb1fccf4fe4bf5ca984fede49f1cd01486b775285cd409005b6 -->
 # Secuencia
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Construcción |
 | **Configuración predominante** | Narrativa |
 | **Función predominante** | Informativa |
-| **Obligatoriedad** | Condicional: interacciones entre varios participantes |
+| **Obligatoriedad** | Opcional: interacciones entre varios participantes |
 | **Alcance** | Unidad de trabajo |
 | **Ciclo de vida** | Se integra a la GuíaReferencia al entregarse. |
 | **Soporte** | La herramienta de modelado de la organización, con el identificador del modelo; sin ella, Markdown con encabezado YAML y diagrama Mermaid, un archivo por modelo en la carpeta `models/` del proyecto, con el nombre `SEC-NN-título.md` |

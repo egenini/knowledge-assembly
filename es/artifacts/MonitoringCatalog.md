@@ -1,4 +1,4 @@
-<!-- source: artifacts/MonitoringCatalog.md | source-hash: sha256:464c37cf1436657255f0dc7638f000caed6ad018ab0ec002962efacdd67f1db8 -->
+<!-- source: artifacts/MonitoringCatalog.md | source-hash: sha256:5638e633d013c43519abf9202caae17233cb483161868e401cd854e527d8fff0 -->
 # CatálogoMonitoreo
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Operación |
 | **Configuración predominante** | Descriptiva |
 | **Función predominante** | Informativa |
-| **Obligatoriedad** | Condicional: el sistema está en producción |
+| **Obligatoriedad** | Opcional: el sistema está en producción |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo. |
 | **Soporte** | Markdown, un archivo `docs/monitoring-catalog.md` en el repositorio del sistema, con una tabla de métricas, una de registros y una de alertas; las reglas de alerta como código cuando la herramienta de monitoreo lo admite |

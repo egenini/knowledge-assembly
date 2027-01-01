@@ -12,7 +12,7 @@
 | **Requiring roles** | Architecture, Design, Construction, QA |
 | **Predominant text type** | *Descriptive* |
 | **Predominant text function** | Informative |
-| **Obligation** | Conditional: there are integrations between systems |
+| **Obligation** | Optional: there are integrations between systems |
 | **Scope** | System: each file describes a component, and the registry gathers the components of all the systems of the organization |
 | **Life cycle** | Accumulative. Each new integration adds an entry; an integration that is retired is removed, and the history stays in version control. |
 | **Medium** | With a modeling tool, the model: components with required interfaces linked to the provided interfaces, and tagged values for what is used. Without a modeling tool, Markdown with a YAML header in a shared Architecture repository, one file per component in the folder `components/` |

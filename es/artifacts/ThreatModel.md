@@ -1,4 +1,4 @@
-<!-- source: artifacts/ThreatModel.md | source-hash: sha256:db9f49829cde7deec868614fdb1c2d0f80cbcee56466b271313ba236a0f55a6a -->
+<!-- source: artifacts/ThreatModel.md | source-hash: sha256:6e9565b0f4328b38e5422d3e6f5b321c0794c5bcf4821e64cbed0e8dcb8d283e -->
 # ModeloAmenazas
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Análisis, Arquitectura, QA |
 | **Configuración predominante** | Descriptiva |
 | **Función predominante** | Informativa |
-| **Obligatoriedad** | Condicional: el sistema maneja datos sensibles o está expuesto a otros sistemas |
+| **Obligatoriedad** | Condicional: el cambio expone datos personales o sensibles por una entrada nueva o a un destinatario nuevo, o una norma exige un análisis de riesgos |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo. Se revisa con cada cambio que modifica lo expuesto. |
 | **Soporte** | Markdown con encabezado YAML, un archivo `threat-model.md` en la carpeta `security/` del proyecto, con el diagrama en Mermaid o en la herramienta de modelado de amenazas de la organización. Es sensible: se guarda donde la organización lo define |

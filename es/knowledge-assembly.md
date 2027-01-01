@@ -1,4 +1,4 @@
-<!-- source: knowledge-assembly.md | source-hash: sha256:80cb54d614fb37fc4053a6f95c8af58dbe1e46efa789adc6ffc2d0727ca6f51c -->
+<!-- source: knowledge-assembly.md | source-hash: sha256:2b5cde321681cab600416976c5e065f632b29391e30ffa8a8919322feaaeae85 -->
 # Knowledge Assembly
 
 Este marco clasifica los artefactos de comunicación que llevan el conocimiento sobre un sistema. Su objetivo es comunicar, no documentar: tiene éxito cuando quien recibe un artefacto, persona o agente, actúa correctamente con él (sección 1, Éxito de la comunicación). *Sistema* designa aquí, en sentido amplio, aquello sobre lo que tratan los artefactos: un sistema de software, un proceso de una organización o una normativa. La aplicación del marco al desarrollo de software está en [Artefactos del desarrollo de software](domains/software-development.md).
@@ -288,7 +288,7 @@ La función le indica a quien recibe el artefacto, sea una persona o un agente, 
 
 ## 5. Rol
 
-El rol es el emisor de un artefacto. Cada rol tiene su foco, es decir, aquello que atiende, y la autoridad sobre lo que origina. Cada rol requiere artefactos y provee otros. Cada dominio define su propio conjunto de roles.
+El rol es el emisor de un artefacto. Cada rol tiene su foco, es decir, aquello que atiende, y la autoridad sobre lo que origina. Cada rol requiere artefactos y provee otros. Cada dominio define su propio conjunto de roles. Usar los roles es opcional (sección 6, Obligatoriedad); lo que establece la subsección Agentes que ejercen un rol, que el agente propone y una persona decide, rige también sin ellos.
 
 ### Rol y actor
 
@@ -333,7 +333,7 @@ Cada señal llega al rol que la resuelve:
 
 La señal se resuelve con un arreglo directo, registrado en el ciclo de vida del artefacto, cuando lo que falta o está mal es evidente y no cambia nada que otro use. Se resuelve con una Cuestión cuando hay que elegir entre alternativas o cuando el cambio afecta a otros roles o a otros sistemas.
 
-Una señal que un rol encuentra en un artefacto que provee otro rol, y que no se resuelve en el momento, se registra como una Señal (`signals/S-NNN-titulo.md`, ficha en `artifacts/Signal.md`), un issue dirigido al rol que provee el artefacto: su tipo de la tabla anterior, el artefacto y el bloque, lo observado, quién la encontró y en qué tarea. El rol que la encuentra no cambia el artefacto de otro rol, y la tarea que la necesita la espera. El rol que la resuelve elige un arreglo directo, una tarea propia, una Cuestión o un descarte con su motivo, y la resolución queda en la señal. Las señales se conservan después de resolverse: Gestión del marco cuenta las que se repiten por tipo, tipo de artefacto y rol, y una repetición es la señal de que el problema está en una ficha, un rol o una skill. Cada rol consulta sus tareas y sus señales cuando empieza su trabajo; los avisos (un chat, un correo, la herramienta de issues) pueden agregarse más adelante como un lector más de las mismas señales. Las tareas y las señales se asignan a un rol, con el nombre que le da el dominio, y, cuando la organización asigna a alguien, a una persona; el proyecto declara quién ejerce cada rol. La skill signal-log registra, lista, cuenta y chequea señales.
+Una señal que un rol encuentra en un artefacto que provee otro rol, y que no se resuelve en el momento, pasa a ser una cuestión o una tarea; en los proyectos que usan señales, que son opcionales, se registra como una Señal (`signals/S-NNN-titulo.md`, ficha en `artifacts/Signal.md`), un issue dirigido al rol que provee el artefacto: su tipo de la tabla anterior, el artefacto y el bloque, lo observado, quién la encontró y en qué tarea. El rol que la encuentra no cambia el artefacto de otro rol, y la tarea que la necesita la espera. El rol que la resuelve elige un arreglo directo, una tarea propia, una Cuestión o un descarte con su motivo, y la resolución queda en la señal. Las señales se conservan después de resolverse: Gestión del marco cuenta las que se repiten por tipo, tipo de artefacto y rol, y una repetición es la señal de que el problema está en una ficha, un rol o una skill. Cada rol consulta sus tareas y sus señales cuando empieza su trabajo; los avisos (un chat, un correo, la herramienta de issues) pueden agregarse más adelante como un lector más de las mismas señales. Las tareas y las señales se asignan a un rol, con el nombre que le da el dominio, y, cuando la organización asigna a alguien, a una persona; el proyecto declara quién ejerce cada rol. La skill signal-log registra, lista, cuenta y chequea señales.
 
 Lo que se aprende en una conversación se escribe en el artefacto que corresponde. La memoria privada de un agente la consulta solo ese agente; el artefacto lo recibe cualquier actor.
 
@@ -352,7 +352,7 @@ Cada rol incorpora los artefactos que provee. La skill artifact-intake realiza e
 
 ### Pedidos
 
-El trabajo empieza con un pedido: alguien pide una capacidad, un cambio o una corrección, muchas veces con archivos de distinto formato, como un mail, un documento, una planilla, la grabación de una reunión, una maqueta o una norma. El pedido es un artefacto, un Pedido (`requests/REQ-NNN-titulo/`, ficha en `artifacts/Request.md`), que provee Análisis:
+El trabajo empieza de distintas maneras: alguien pide una capacidad, un cambio o una corrección, se evalúa una idea o una nota, o algo falla. Por omisión, su origen se escribe en la cuestión o en la tarea que abre. Cuando los pedidos llegan con archivos de distinto formato, como un mail, un documento, una planilla, la grabación de una reunión, una maqueta o una norma, y hay que conservarlos y poder rastrearlos, el proyecto puede usar un artefacto opcional, el Pedido (`requests/REQ-NNN-titulo/`, ficha en `artifacts/Request.md`), que provee Análisis:
 
 - **Llegada.** La persona deja los archivos en `requests/inbox/` o le da sus rutas a un agente. Un script asigna el identificador, así nadie numera a mano, y guarda los originales sin editar, con su hash. Se acepta cualquier formato: un comprimido se extrae y cada archivo sigue la regla de su formato, y un original que no conviene copiar (demasiado grande, con datos que no deben copiarse o que vive en otro sistema) se registra por referencia, con su ubicación y su hash.
 - **Disparador.** Lo que hay en la bandeja y cada pedido en estado recibido están pendientes. El disparador está en los archivos y no en una herramienta, así funciona con cualquier agente: las instrucciones del proyecto para agentes (AGENTS.md o equivalente) mandan mirarlos al empezar una sesión, y el chequeo de los pedidos los informa.
@@ -366,7 +366,7 @@ La skill request-intake realiza el proceso. Esta subsección surge de la cuesti�
 Un artefacto externo tiene otro dueño: una política de la organización, una norma, un artefacto de otro sistema. El agente propone tratarlo como externo cuando tiene otro dueño, aunque se pueda modificar; lo decide la persona. Un artefacto externo se referencia y no se incorpora:
 
 - **Registro.** Figura en el bloque Fuentes externas del CatálogoArtefactos, con su identificador EXT-NN, su dueño, su ubicación, el hash de su contenido, la fecha de la consulta, su verificación y los artefactos propios que se apoyan en él. Cada artefacto propio cita por identificador las fuentes externas que usa.
-- **Uso.** Lo que impone se transcribe a artefactos propios —un RequisitoNoFuncional, una LógicaDecisión, una regla de la GuíaBuenasPrácticas— con su origen, y lo que se verifica es lo propio; lo que explica se cita desde los bloques que se apoyan en él. Por defecto se referencia; se copia una versión fija solo si la fuente puede desaparecer o su acceso está restringido, como copia de solo lectura con su origen.
+- **Uso.** Lo que impone se transcribe a artefactos propios —un RequisitoNoFuncional, una LógicaDecisión, una regla de la GuíaBuenasPrácticas— con su origen, y lo que se verifica es lo propio; lo que explica se cita desde los bloques que se apoyan en él. Por omisión se referencia; se copia una versión fija solo si la fuente puede desaparecer o su acceso está restringido, como copia de solo lectura con su origen.
 - **Verificación.** Antes de usar una fuente se recalcula el hash de su contenido. Un hash distinto significa revisar, no que la fuente sea inválida: se avisa a los roles cuyos artefactos se apoyan en ella. Si no hay acceso y hace falta verificarla, se avisa a la persona, que provee el acceso o una copia, cuyo hash pasa a ser el de referencia. La persona puede decidir que una fuente no necesita volver a consultarse y darla por buena; queda registrado quién lo decidió y cuándo, y la verificación la omite.
 
 La skill artifact-catalog mantiene el bloque y su script calcula y compara los hashes. Esta subsección surge de la cuestión C-030 (`questions/C-030-como-se-tratan-los-artefactos-externos-que-el-sist.md`).
@@ -383,11 +383,25 @@ Cada artefacto tiene cinco atributos que indican cuándo debe existir, a qué es
 
 ### Obligatoriedad
 
-- **Obligatorio:** el artefacto existe siempre.
-- **Condicional:** el artefacto existe cuando se cumple una condición. La exigencia crece con lo que está en juego.
-- **Opcional:** el artefacto existe cuando aporta valor a sus receptores.
+Cada artefacto pertenece a uno de tres grupos:
 
-**Qué produce un cambio.** La obligatoriedad dice qué artefactos tiene un sistema; un cambio crea o actualiza solo los que pide su alcance, nunca un conjunto fijo. Todo cambio tiene un piso común: su origen (el pedido, la cuestión o el incidente del que viene), su verificación (al menos un caso de prueba, o la prueba del receptor cuando no cambia comportamiento) y su entrada en el registro de cambios del sistema. Además del piso, el cambio actualiza los artefactos existentes que toca, que lista el análisis de impacto ([retrieval-and-composition.md](retrieval-and-composition.md), sección 5), y crea aquellos cuya condición activa. El rol que toma el cambio escribe esa lista en la unidad de trabajo, cada artefacto con si se crea o se actualiza y el motivo, para que los demás roles y la persona puedan revisarla. Lo que crece con lo que está en juego es el rigor, por los disparadores de los roles y la prueba del receptor, no una escala de complejidad. La aplicación del marco a cada dominio dice qué artefactos forman el piso.
+- **Por omisión:** todo proyecto lo usa, desde el primer cambio. Son pocos, porque cada artefacto cuesta escribirlo, leerlo y mantenerlo: las cuestiones, con cada decisión y su motivo; las tareas; y los casos que verifican el resultado.
+- **Condicional:** el cambio lo crea o lo actualiza cuando cumple su condición.
+- **Opcional:** pertenece a un catálogo, y un proyecto lo suma cuando un problema real lo pide: alguien no pudo actuar, o algo falló, porque faltaba; o lo pide una persona, un contrato o una norma. El problema se registra en la tarea que suma el artefacto.
+
+Los roles, las señales, los pedidos, la incorporación de artefactos existentes (sección 5) y la prueba del receptor también pertenecen al catálogo. Que algo sea opcional no lo elimina: cada ficha sigue disponible, y un proyecto que ya usa un artefacto lo mantiene al día.
+
+Dentro de un artefacto, cada bloque es obligatorio, condicional u opcional, como dice su ficha.
+
+**Qué produce un cambio.** Un cambio crea o actualiza solo lo que pide su alcance. Todo cambio tiene un piso común: de dónde viene (una cuestión, un pedido, una idea que se evalúa o una falla), escrito en su tarea; las decisiones que se tomaron, con su motivo; y su verificación (al menos un caso, o la comprobación que se hizo cuando no cambia comportamiento). Además del piso, el cambio crea o actualiza los artefactos condicionales cuya condición cumple, actualiza los que el proyecto ya tiene y el cambio toca ([retrieval-and-composition.md](retrieval-and-composition.md), sección 5), y suma uno opcional solo con el problema que lo pide. Quien toma el cambio escribe en la unidad de trabajo cada artefacto que no es del piso, con si se crea o se actualiza y el motivo, para que una persona pueda revisarlo. La aplicación del marco a cada dominio dice qué artefactos hay en cada grupo.
+
+**Datos personales o sensibles.** Cuando un cambio recoge, guarda, muestra o envía datos personales o sensibles, el agente lo avisa sin que se lo pidan y propone cómo tratarlos, antes de hacerlo. Una falla con estos datos no se puede deshacer, así que esto no espera a que el problema aparezca.
+
+- **Tratamiento.** La tarea registra qué datos no hace falta pedir, quién accede a ellos, cómo se protegen al guardarlos y al enviarlos, cuánto se conservan y cómo se borran. Los datos reales no van a pruebas, registros del sistema ni servicios externos.
+- **Regulación.** Cuando una norma obliga, o puede obligar, el agente lo dice en un mensaje aparte y claro: qué datos son, qué norma es, qué exige, qué le falta al cambio para cumplirla y quién tiene que confirmarlo. Cita la fuente que consultó y separa lo que comprobó de lo que supone. Cuando no sabe en qué país o sector se usa el sistema, lo pregunta.
+- **Decisión.** Decide la persona; el agente avisa y no impide. Cuando la persona decide no seguir algo de lo avisado, queda registrado con su motivo.
+
+El aviso ayuda y tiene un límite: el agente puede no reconocer un dato o no conocer una norma, y no reemplaza a quien responde por el cumplimiento.
 
 ### Alcance
 
@@ -460,13 +474,13 @@ Los artefactos de alcance evento registran algo que ocurrió y conservan su cont
 
 El marco sigue un principio de **artefactos mínimos suficientes**: un artefacto existe cuando algún receptor lo necesita para actuar, y se mantiene mientras pueda verificarse que su contenido coincide con el sistema. Un artefacto sin verificación definida pasa a opcional, y deja de existir cuando ningún receptor lo necesita. Un artefacto que no se verifica pierde exactitud con el tiempo y engaña a quien lo lee, sobre todo a un agente. Martraire (*Living Documentation*) plantea este criterio: el conocimiento que se mantiene es el que se verifica, preferentemente de forma automática, contra el sistema.
 
-La obligatoriedad aplica este principio: los artefactos condicionales y opcionales existen cuando su condición o su valor lo justifican.
+La obligatoriedad aplica este principio: un artefacto condicional existe cuando se cumple su condición, y uno opcional, cuando un problema real lo pidió.
 
 ### Prueba del receptor
 
 Los criterios de aceptación de una ficha comprueban cada bloque por separado. La **prueba del receptor** comprueba el artefacto entero contra el propósito que lo hace existir: que cada rol que lo requiere pueda actuar con él.
 
-- **Cuándo.** Cuando un artefacto con ciclo de vida por estados pasa al estado en que queda aceptado, y en la revisión disparada de un artefacto acumulativo. Como la obligatoriedad, crece con lo que está en juego: la aplicación del marco a cada dominio dice qué tipos de artefacto la llevan.
+- **Cuándo.** Cuando un artefacto con ciclo de vida por estados pasa al estado en que queda aceptado, y en la revisión disparada de un artefacto acumulativo, en los proyectos que usan la prueba, que es opcional. La aplicación del marco a cada dominio dice qué tipos de artefacto la llevan.
 - **Quién.** Por cada rol que lo requiere según la ficha, un actor de ese rol que no redactó el artefacto. Un agente recibe solo el artefacto y el contexto que dan sus referencias (sección 7), para que no complete con la conversación lo que el artefacto deja sin decir.
 - **Qué responde.** Qué haría con el artefacto y qué le falta para hacerlo, cada falta con su bloque. Un plan concreto, en lugar de un sí o un no, muestra qué entendió el receptor.
 - **Resultado.** Cada falta la corrige el rol que provee el artefacto o se convierte en una cuestión. El artefacto registra la fecha de la prueba y los roles que no encontraron faltas abiertas. La prueba informa la aceptación y no la reemplaza: la persona con autoridad ve el resultado y decide, y puede aceptar con faltas abiertas.

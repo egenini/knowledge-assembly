@@ -12,7 +12,7 @@
 | **Requiring roles** | Architecture, Construction, QA, Security |
 | **Predominant text type** | Descriptive |
 | **Predominant text function** | Binding |
-| **Obligation** | Conditional: the system exposes an interface to other systems |
+| **Obligation** | Conditional: the change exposes or modifies an interface that other systems consume |
 | **Scope** | System |
 | **Life cycle** | Accumulative. Each version is recorded in the Changelog. |
 | **Medium** | Machine-readable specification: OpenAPI, AsyncAPI, Protocol Buffers, WSDL |

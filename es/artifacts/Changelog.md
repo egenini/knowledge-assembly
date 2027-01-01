@@ -1,4 +1,4 @@
-<!-- source: artifacts/Changelog.md | source-hash: sha256:b27dcc1f58e1533d08cf01b1318b20a7f18acdbb7de714eb12e2892af5d08393 -->
+<!-- source: artifacts/Changelog.md | source-hash: sha256:3339addd59a1c95cac2dea51baa7156055ad430c95cd162ffb632b0b3cf31b59 -->
 # RegistroCambios
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Despliegue, Operación |
 | **Configuración predominante** | Narrativa |
 | **Función predominante** | Informativa |
-| **Obligatoriedad** | Obligatorio |
+| **Obligatoriedad** | Opcional: otros usan las versiones del sistema y necesitan saber qué cambió |
 | **Alcance** | Evento |
 | **Ciclo de vida** | Por estados: cada versión agrega su entrada; la sección Sin publicar acumula los cambios hasta la entrega. |
 | **Soporte** | Markdown, un archivo `CHANGELOG.md` en la raíz del repositorio del sistema, según *Keep a Changelog* |

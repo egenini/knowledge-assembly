@@ -1,4 +1,4 @@
-<!-- source: docs/adopt.md | source-hash: sha256:78f4428f9fa7a8680d18e1f7aa2baa935e9b110c5eae22df930fa96ea4915afb -->
+<!-- source: docs/adopt.md | source-hash: sha256:88053cdaff416833db1194daf5de4223fd9705926b35cbe70b2d2b10ee626d7f -->
 # Adoptar Knowledge Assembly en un proyecto
 
 No escribís los artefactos: decís qué necesitás, respondés lo que el agente pregunta y aceptás o rechazás lo que propone. Esta guía te lleva, paso a paso, de un proyecto que no usa el [marco](../knowledge-assembly.md) a uno donde cualquier agente de IA encuentra el conocimiento del sistema, recibe un pedido con sus archivos y hace un primer cambio chico con solo los artefactos que ese cambio necesita. Está escrita para una persona y para un agente: un agente puede seguirla para preparar el proyecto, y vos confirmás cada paso.
@@ -41,6 +41,7 @@ This project uses Knowledge Assembly, in <clone>. Its skills are in <clone>/skil
 - Before changing something, run `python <clone>/skills/question-map/scripts/question_map.py find WORDS` with the topic, and `find --path FOLDER` with the folder of the change. When the change contradicts a decision, tell the person and propose a question that replaces it; do not overturn it in silence.
 - When work in a role starts, run `python <clone>/skills/task-map/scripts/task_map.py ready --role <role>` and `python <clone>/skills/signal-log/scripts/signal_log.py list --role <role>`. A problem found in an artifact that another role provides is recorded as a signal for that role with the signal-log skill.
 - Each change lists in its task, in a section Artifacts, the artifacts it creates or updates and the reason of each one (<clone>/domains/software-development.md, section 3, What a change produces).
+- When a change collects, stores, shows or sends personal or sensitive data, say so before doing it and propose how to treat them; when a regulation may apply, say it in a separate and clear message, with its source and who has to confirm it (<clone>/knowledge-assembly.md, section 6, Personal or sensitive data).
 - Agents propose; only a person accepts a decision or moves an artifact to accepted.
 ```
 

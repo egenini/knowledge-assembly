@@ -1,4 +1,4 @@
-<!-- source: artifacts/ClassModel.md | source-hash: sha256:a75888d0bbebe94f6496086fb43994e372622c8c82bdb07166c99f6fef329003 -->
+<!-- source: artifacts/ClassModel.md | source-hash: sha256:e0df542ed45956b8604ff7737f1058f88f5d8bd876ad78d2a6d0c0f3571cb361 -->
 # Clase
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Construcción |
 | **Configuración predominante** | Descriptiva |
 | **Función predominante** | Informativa |
-| **Obligatoriedad** | Opcional |
+| **Obligatoriedad** | Opcional: la estructura de un componente es difícil de seguir en su código |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo. |
 | **Soporte** | La herramienta de modelado de la organización, con el identificador del modelo; sin ella, Markdown con encabezado YAML y diagrama Mermaid, un archivo por modelo en la carpeta `models/` del proyecto, con el nombre `CLA-NN-título.md` |

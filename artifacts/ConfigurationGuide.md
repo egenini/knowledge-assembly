@@ -12,7 +12,7 @@
 | **Requiring roles** | Deployment, Operations |
 | **Predominant text type** | Instructive |
 | **Predominant text function** | Appellative |
-| **Obligation** | Conditional: the system requires configuration |
+| **Obligation** | Optional: the system requires configuration |
 | **Scope** | System |
 | **Life cycle** | Accumulative. |
 | **Medium** | Markdown, a file `docs/configuration.md` in the system's repository, with a table of parameters; commented configuration file |

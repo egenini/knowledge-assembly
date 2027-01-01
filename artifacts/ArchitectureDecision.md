@@ -12,7 +12,7 @@
 | **Requiring roles** | Architecture, Design, Construction, Security, Configuration and Change Management |
 | **Predominant text type** | Argumentative |
 | **Predominant text function** | Declarative |
-| **Obligation** | Mandatory for each architecture decision |
+| **Obligation** | Optional: an architecture decision must be read apart from the questions, such as by other teams |
 | **Scope** | Event |
 | **Life cycle** | By states: proposed, accepted, deprecated, superseded (in the file: `proposed`, `accepted`, `deprecated`, `superseded`) |
 | **Medium** | Markdown with a YAML header and ADR structure, one file per decision in the project's `architecture-decisions/` folder, named `DA-NN-title.md` |

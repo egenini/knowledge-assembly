@@ -12,7 +12,7 @@
 | **Requiring roles** | Architecture, QA, Security, Operations |
 | **Predominant text type** | Descriptive |
 | **Predominant text function** | Declarative |
-| **Obligation** | Mandatory |
+| **Obligation** | Optional: a quality condition has to be met and measured |
 | **Scope** | System |
 | **Life cycle** | Accumulative. Each requirement goes through the states proposed, accepted, superseded and discarded. |
 | **Medium** | Markdown with a YAML header, one file per requirement in the project's `requirements/` folder, named `RNF-NNN-title.md`. When the organization uses a requirements or modeling tool, the requirement lives in it with the same identifier |

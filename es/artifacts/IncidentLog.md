@@ -1,4 +1,4 @@
-<!-- source: artifacts/IncidentLog.md | source-hash: sha256:b3c620599b9afe5fba27e479f05ebdb1e1648ae587c7ab66eed85d5c439a56c9 -->
+<!-- source: artifacts/IncidentLog.md | source-hash: sha256:3a9a7e208665bbb97ac978dc17656e9e1501785ec14ed4f01de54bb89edf7ec0 -->
 # RegistroIncidentes
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Análisis |
 | **Configuración predominante** | Narrativa |
 | **Función predominante** | Informativa |
-| **Obligatoriedad** | Condicional: el sistema está en producción |
+| **Obligatoriedad** | Opcional: el sistema está en producción |
 | **Alcance** | Evento |
 | **Ciclo de vida** | Por estados: abierto, resuelto, analizado. |
 | **Soporte** | Markdown con encabezado YAML, un archivo por incidente en la carpeta `incidents/` del proyecto, con el nombre `INC-NNN-título.md`; o la herramienta de gestión de incidentes de la organización, con el mismo identificador |

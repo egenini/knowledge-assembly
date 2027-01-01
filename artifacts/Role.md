@@ -12,7 +12,7 @@
 | **Requiring roles** | The role it describes, for any actor that exercises it; the other roles, to know what to expect from it |
 | **Predominant text type** | Descriptive |
 | **Predominant text function** | Appellative |
-| **Obligation** | Conditional: an agent exercises the role |
+| **Obligation** | Optional: an agent exercises the role |
 | **Scope** | System: it describes a role of the organization and grows with its practice |
 | **Life cycle** | Accumulative, with versions |
 | **Medium** | Markdown, one file per role in the framework's `roles/` folder, named after the role. The role skill and its subagent are derived media |

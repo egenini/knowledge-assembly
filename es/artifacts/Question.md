@@ -1,4 +1,4 @@
-<!-- source: artifacts/Question.md | source-hash: sha256:da0c5105b1821053bce640328724171fde31f4d75be6161c01951fc24d0caf65 -->
+<!-- source: artifacts/Question.md | source-hash: sha256:36b00ab5c2540c4dad22358b44635cf1663ab6212077163f05d702082c3f3485 -->
 # Cuestión
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | El rol que la retoma y los roles cuyas cuestiones dependen de su decisión |
 | **Configuración predominante** | Narrativa |
 | **Función predominante** | Informativa |
-| **Obligatoriedad** | Condicional: un tema queda abierto al terminar una sesión de trabajo, da lugar a otro o depende de otro |
+| **Obligatoriedad** | Por omisión: un tema necesita una decisión, o queda abierto al terminar una sesión de trabajo |
 | **Alcance** | Unidad de trabajo |
 | **Ciclo de vida** | Por estados: abierta, en espera, propuesta, decidida, descartada. Al decidirse, su decisión se integra al artefacto que corresponda, como una DecisiónArquitectura o un requisito, y la cuestión conserva su registro |
 | **Soporte** | Markdown con encabezado YAML, un archivo por cuestión en la carpeta `questions/` del proyecto. Los proyectos se anidan: cada uno tiene su carpeta `questions/` y su clave. El mapa de cuestiones es un soporte derivado, en Mermaid |

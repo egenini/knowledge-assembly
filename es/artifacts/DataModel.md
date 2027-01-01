@@ -1,4 +1,4 @@
-<!-- source: artifacts/DataModel.md | source-hash: sha256:af75af3390a0ebc817c9054a288443efbb6b74f0720da0aabe072d73356ec039 -->
+<!-- source: artifacts/DataModel.md | source-hash: sha256:a915178abb7214cd6b3365e18dcea974dbe5d6c4fc035fd354d8a83aa3785503 -->
 # Datos
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Construcción, Seguridad |
 | **Configuración predominante** | Descriptiva |
 | **Función predominante** | Informativa |
-| **Obligatoriedad** | Condicional: el sistema persiste información |
+| **Obligatoriedad** | Opcional: el sistema persiste información |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo. |
 | **Soporte** | La herramienta de modelado de la organización, con el identificador del modelo; sin ella, Markdown con encabezado YAML y diagrama Mermaid, un archivo por modelo en la carpeta `models/` del proyecto, con el nombre `DAT-NN-título.md` |

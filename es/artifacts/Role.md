@@ -1,4 +1,4 @@
-<!-- source: artifacts/Role.md | source-hash: sha256:0de71ab90c5aa87f7e70e5a1c23c35c73f8fdb812ed7754892c3c367bfc7a685 -->
+<!-- source: artifacts/Role.md | source-hash: sha256:97708e5eb41d2a79ec88e45b1aa98bc9fb0bdb6296b6890c89cfe7e21cc78b6a -->
 # Rol
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | El rol que describe, para cualquier actor que lo ejerce; los demás roles, para saber qué esperar de él |
 | **Configuración predominante** | Descriptiva |
 | **Función predominante** | Apelativa |
-| **Obligatoriedad** | Condicional: un agente ejerce el rol |
+| **Obligatoriedad** | Opcional: un agente ejerce el rol |
 | **Alcance** | Sistema: describe un rol de la organización y crece con su práctica |
 | **Ciclo de vida** | Acumulativo, con versiones |
 | **Soporte** | Markdown, un archivo por rol en la carpeta `roles/` del marco, con el nombre del rol. La skill del rol y su subagente son soportes derivados |

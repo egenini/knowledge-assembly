@@ -1,4 +1,4 @@
-<!-- source: artifacts/Signal.md | source-hash: sha256:10e4e0f3e3308f1093cfea14230ccba56b40cbe254a2f541f04ad695f04c0312 -->
+<!-- source: artifacts/Signal.md | source-hash: sha256:b3ffd7f4857738cb02ad4e5fee60554db80b627959ce8d5c8add4e0fafd08933 -->
 # Señal
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | El rol que provee el artefacto, que la resuelve; Gestión del marco, que cuenta las que se repiten |
 | **Configuración predominante** | Narrativa |
 | **Función predominante** | Informativa |
-| **Obligatoriedad** | Condicional: un rol encuentra un problema en un artefacto de otro rol y no lo resuelve en el momento |
+| **Obligatoriedad** | Opcional: un rol encuentra un problema en un artefacto de otro rol y no lo resuelve en el momento |
 | **Alcance** | Evento |
 | **Ciclo de vida** | Por estados: abierta, resuelta, descartada. Se conserva después de resolverse o descartarse. |
 | **Soporte** | Markdown con encabezado YAML, un archivo por señal en la carpeta `signals/` del proyecto, con nombre `S-NNN-titulo.md`; o un issue de la herramienta de la organización con etiquetas para su tipo, su artefacto y su rol |

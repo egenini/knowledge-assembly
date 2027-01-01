@@ -1,4 +1,4 @@
-<!-- source: artifacts/SharedResource.md | source-hash: sha256:c8e69d5b2a9b93361584be91b7c3389989a19301739612fc70e09f45b84fc77c -->
+<!-- source: artifacts/SharedResource.md | source-hash: sha256:dca3575f3a2ecd8de64095b11d2c02f18294da4d8497085969adb31bd725bd9d -->
 # RecursoCompartido
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Arquitectura, Construcción, QA, Seguridad |
 | **Configuración predominante** | Descriptiva |
 | **Función predominante** | Obligativa |
-| **Obligatoriedad** | Condicional: el sistema comparte con otros sistemas un recurso que no tiene un contrato de interfaz, como un archivo, una tabla o un elemento que otros copian |
+| **Obligatoriedad** | Condicional: el cambio toca un recurso compartido con otros sistemas sin contrato de interfaz, como un archivo, una tabla o un elemento que otros copian |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo. Cada cambio que rompe a los consumidores queda en el RegistroCambios. |
 | **Soporte** | Markdown con encabezado YAML, un archivo por RecursoCompartido en la carpeta `shared-resources/` del proyecto productor, con el nombre `RC-NN-propósito.md` |

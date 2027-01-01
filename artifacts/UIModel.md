@@ -12,7 +12,7 @@
 | **Requiring roles** | Construction |
 | **Predominant text type** | Descriptive |
 | **Predominant text function** | Informative |
-| **Obligation** | Conditional: the system has a user interface |
+| **Obligation** | Optional: the system has a user interface |
 | **Scope** | System |
 | **Life cycle** | Accumulative. |
 | **Medium** | The organization's modeling tool, with the model's identifier; without one, Markdown with a YAML header and a Mermaid diagram, one file per model in the project's `models/` folder, named `UI-NN-title.md` |

@@ -1,4 +1,4 @@
-<!-- source: artifacts/DeploymentModel.md | source-hash: sha256:20c1b65c0441a1cbd60727edaceb2cd82b95de9350aca789ff17649153ed3c3c -->
+<!-- source: artifacts/DeploymentModel.md | source-hash: sha256:1312ef612ad40994c0b030b382055165d7a2b7c8df6202c70cb18cd17ded9cf3 -->
 # Despliegue (modelo)
 
 ## Ficha
@@ -13,7 +13,7 @@
 | **Roles que lo requieren** | Arquitectura, Seguridad, Despliegue, Operación |
 | **Configuración predominante** | Descriptiva |
 | **Función predominante** | Informativa |
-| **Obligatoriedad** | Obligatorio |
+| **Obligatoriedad** | Opcional: el sistema corre en varios nodos o entornos |
 | **Alcance** | Sistema |
 | **Ciclo de vida** | Acumulativo. |
 | **Soporte** | La herramienta de modelado de la organización, con el identificador del modelo; sin ella, Markdown con encabezado YAML y diagrama Mermaid, un archivo por modelo en la carpeta `models/` del proyecto, con el nombre `DM-NN-título.md` |

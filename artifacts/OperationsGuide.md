@@ -12,7 +12,7 @@
 | **Requiring roles** | Operations |
 | **Predominant text type** | Instructive |
 | **Predominant text function** | Appellative |
-| **Obligation** | Conditional: the system is in production |
+| **Obligation** | Optional: the system is in production |
 | **Scope** | System |
 | **Life cycle** | Accumulative |
 | **Medium** | Markdown with a YAML header, one file per procedure in the folder `runbooks/` of the project, named `GO-NN-action.md`; inside, step-by-step text, an activity diagram with conditions or an executable script |
